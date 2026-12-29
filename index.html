@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="예금일반 기출" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>예금일반 기출유형 학습 · 전 단원 목차</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-muted: #f0f3f8;
+      --surface-accent: #eef4ff;
+      --text: #161b26;
+      --text-secondary: #525d73;
+      --text-muted: #768299;
+      --border: #dfe5f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #e8f0fe;
+      --correct: #0f9d58;
+      --correct-bg: #e7f6ee;
+      --correct-border: #34a853;
+      --wrong: #dc2626;
+      --wrong-bg: #fdecec;
+      --wrong-border: #ef4444;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #f59e0b;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --header-bg: rgba(244, 246, 250, 0.92);
+      --footer-bg: rgba(255, 255, 255, 0.95);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0e1117;
+      --surface: #171c26;
+      --surface-muted: #1f2633;
+      --surface-accent: #1a263f;
+      --text: #eef2f9;
+      --text-secondary: #b4bfd3;
+      --text-muted: #8895ad;
+      --border: #2a3344;
+      --primary: #4f8cff;
+      --primary-hover: #6da0ff;
+      --primary-soft: #1b2c4e;
+      --correct: #34d399;
+      --correct-bg: #0f2c22;
+      --correct-border: #10b981;
+      --wrong: #f87171;
+      --wrong-bg: #321619;
+      --wrong-border: #ef4444;
+      --amber: #fbbf24;
+      --amber-bg: #31250e;
+      --amber-border: #d97706;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      --header-bg: rgba(14, 17, 23, 0.92);
+      --footer-bg: rgba(23, 28, 38, 0.96);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--bg);
+    }
+
+    /* Sticky Top Header & Summary Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Global Summary Bar */
+    .summary-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .summary-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      min-height: 44px;
+    }
+
+    .summary-pill.has-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .summary-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .summary-pill.has-wrong .summary-label {
+      color: var(--wrong);
+    }
+
+    .summary-value {
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .summary-pill.wrong-pill .summary-value {
+      background: var(--surface-muted);
+      color: var(--text-muted);
+    }
+
+    .summary-pill.has-wrong .summary-value {
+      background: var(--surface);
+      color: var(--wrong);
+    }
+
+    /* Main Content */
+    .content {
+      flex: 1;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .section-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
+    }
+
+    .section-meta {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Unit Touch Card */
+    .unit-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      min-height: 78px;
+      padding: 15px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .unit-card:active {
+      transform: scale(0.98);
+      background: var(--surface-muted);
+    }
+
+    .unit-card.featured {
+      background: var(--surface-accent);
+      border: 1.5px solid var(--primary);
+      padding: 17px 16px;
+    }
+
+    .unit-card.featured:active {
+      background: var(--primary-soft);
+    }
+
+    .unit-body {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .chip.chapter {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+    }
+
+    .unit-card.featured .chip.chapter {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .chip.count {
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border-color: var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .unit-card.featured .chip.count {
+      background: var(--surface);
+      color: var(--primary);
+      border-color: transparent;
+    }
+
+    .chip.wrong {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border-color: var(--wrong-border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .unit-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .unit-card.featured .unit-title {
+      font-size: 17px;
+    }
+
+    .unit-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      margin-top: -2px;
+    }
+
+    .unit-arrow {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .unit-card.featured .unit-arrow {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      padding: 6px 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="header-row">
+        <div class="brand">
+          <div class="brand-title">예금일반 기출유형 학습</div>
+          <div class="brand-sub">전 단원(제1편~부록) 총 220제</div>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="화면 테마 전환">🌙</button>
+      </div>
+      <div class="summary-bar" aria-label="전체 학습 요약">
+        <div class="summary-pill">
+          <span class="summary-label">전체 문항</span>
+          <span class="summary-value" id="totalQuestionsBadge">220제</span>
+        </div>
+        <div class="summary-pill wrong-pill" id="totalWrongPill">
+          <span class="summary-label">전체 오답노트</span>
+          <span class="summary-value" id="totalWrongBadge">0문항</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="content" id="mainContent"></main>
+  </div>
+
+  <script>
+    (function () {
+      const THEME_KEY = "dep_quiz_theme_pref";
+      const TOTAL_UNIT_QUESTIONS = 220;
+
+      // 각 HTML 파일의 실제 파일명 및 QUIZ_META.storageKey와 1:1 매칭
+      const SECTIONS = [
+        {
+          id: "integrated",
+          label: "전 단원 통합 랜덤",
+          meta: "전체 220제 무작위 출제",
+          items: [
+            {
+              partLabel: "전 단원 통합",
+              title: "220제 랜덤 풀기",
+              desc: "제1편~제3편 · 부록 전 범위 220문항 실전 랜덤 풀이",
+              count: 220,
+              href: "quiz_all_random.html",
+              storageKey: "dep_quiz_wrong_all_220",
+              featured: true
+            }
+          ]
+        },
+        {
+          id: "part1",
+          label: "제1편",
+          meta: "4개 단원 · 80제",
+          items: [
+            {
+              partLabel: "제1편 제1장",
+              title: "금융경제 일반",
+              count: 20,
+              href: "quiz01.html",
+              storageKey: "dep_quiz_wrong_u1_01"
+            },
+            {
+              partLabel: "제1편 제2장",
+              title: "금융회사와 금융상품",
+              count: 20,
+              href: "quiz02.html",
+              storageKey: "dep_quiz_wrong_u1_02"
+            },
+            {
+              partLabel: "제1편 제3장",
+              title: "저축과 금융투자에 대한 이해",
+              count: 20,
+              href: "quiz03.html",
+              storageKey: "dep_quiz_wrong_u1_03"
+            },
+            {
+              partLabel: "제1편 제4장",
+              title: "우체국금융 일반현황",
+              count: 20,
+              href: "quiz04.html",
+              storageKey: "dep_quiz_wrong_u1_04"
+            }
+          ]
+        },
+        {
+          id: "part2",
+          label: "제2편",
+          meta: "3개 단원 · 60제",
+          items: [
+            {
+              partLabel: "제2편 제5장",
+              title: "예금업무 개론",
+              count: 20,
+              href: "quiz05.html",
+              storageKey: "dep_quiz_wrong_u1_05"
+            },
+            {
+              partLabel: "제2편 제6장",
+              title: "내부통제 및 금융소비자 보호",
+              count: 20,
+              href: "quiz06.html",
+              storageKey: "dep_quiz_wrong_u1_06"
+            },
+            {
+              partLabel: "제2편 제7장",
+              title: "예금관련법",
+              count: 20,
+              href: "quiz07.html",
+              storageKey: "dep_quiz_wrong_u1_07"
+            }
+          ]
+        },
+        {
+          id: "part3",
+          label: "제3편",
+          meta: "3개 단원 · 60제",
+          items: [
+            {
+              partLabel: "제3편 제8장",
+              title: "우체국금융 상품",
+              count: 20,
+              href: "quiz08.html",
+              storageKey: "dep_quiz_wrong_u1_08"
+            },
+            {
+              partLabel: "제3편 제9장",
+              title: "우체국금융 서비스",
+              count: 20,
+              href: "quiz09.html",
+              storageKey: "dep_quiz_wrong_u1_09"
+            },
+            {
+              partLabel: "제3편 제10장",
+              title: "전자금융",
+              count: 20,
+              href: "quiz10.html",
+              storageKey: "dep_quiz_wrong_u1_10"
+            }
+          ]
+        },
+        {
+          id: "appendix",
+          label: "부록",
+          meta: "1개 단원 · 20제",
+          items: [
+            {
+              partLabel: "부록",
+              title: "약관 및 법령",
+              count: 20,
+              href: "예금부록_약관및법령.html",
+              storageKey: "dep_quiz_wrong_u1_11"
+            }
+          ]
+        }
+      ];
+
+      const el = {
+        themeToggle: document.getElementById("themeToggle"),
+        totalQuestionsBadge: document.getElementById("totalQuestionsBadge"),
+        totalWrongPill: document.getElementById("totalWrongPill"),
+        totalWrongBadge: document.getElementById("totalWrongBadge"),
+        mainContent: document.getElementById("mainContent")
+      };
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function readWrongIds(storageKey) {
+        try {
+          const raw = localStorage.getItem(storageKey);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return Array.from(new Set(parsed.filter(id => typeof id === "string" && id.trim() !== "")));
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        el.themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch (e) {}
+      }
+
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(THEME_KEY);
+        } catch (e) {}
+        if (saved === "dark" || saved === "light") {
+          applyTheme(saved);
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          applyTheme(prefersDark ? "dark" : "light");
+        }
+      }
+
+      function render() {
+        const uniqueWrongIds = new Set();
+
+        const sectionsHtml = SECTIONS.map(section => {
+          const cardsHtml = section.items.map(item => {
+            const wrongIds = readWrongIds(item.storageKey);
+            wrongIds.forEach(id => uniqueWrongIds.add(id));
+            const wrongCount = wrongIds.length;
+
+            const wrongBadgeHtml = wrongCount > 0
+              ? `<span class="chip wrong">오답 ${wrongCount}</span>`
+              : "";
+
+            const descHtml = item.desc
+              ? `<div class="unit-desc">${escapeHtml(item.desc)}</div>`
+              : "";
+
+            return `
+              <a class="unit-card${item.featured ? " featured" : ""}" href="${escapeHtml(item.href)}">
+                <div class="unit-body">
+                  <div class="badge-row">
+                    <span class="chip chapter">${escapeHtml(item.partLabel)}</span>
+                    <span class="chip count">${item.count}제</span>
+                    ${wrongBadgeHtml}
+                  </div>
+                  <div class="unit-title">${escapeHtml(item.title)}</div>
+                  ${descHtml}
+                </div>
+                <span class="unit-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </span>
+              </a>
+            `;
+          }).join("");
+
+          return `
+            <section class="section-group" aria-label="${escapeHtml(section.label)}">
+              <div class="section-heading">
+                <span class="section-title">${escapeHtml(section.label)}</span>
+                <span class="section-meta">${escapeHtml(section.meta)}</span>
+              </div>
+              <div class="card-list">
+                ${cardsHtml}
+              </div>
+            </section>
+          `;
+        }).join("");
+
+        const totalWrong = uniqueWrongIds.size;
+        el.totalQuestionsBadge.textContent = `${TOTAL_UNIT_QUESTIONS}제`;
+        el.totalWrongBadge.textContent = `${totalWrong}문항`;
+        el.totalWrongPill.classList.toggle("has-wrong", totalWrong > 0);
+
+        el.mainContent.innerHTML = `
+          ${sectionsHtml}
+          <p class="footer-note">
+            각 단원에서 틀렸거나 담아둔 문제는 이 기기에 자동 저장되며,<br />
+            목차로 돌아오면 오답 개수가 자동으로 갱신됩니다.
+          </p>
+        `;
+      }
+
+      el.themeToggle.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      // iOS Safari 뒤로가기(bfcache) 및 다른 탭 변경 시 테마·오답 개수 즉시 동기화
+      window.addEventListener("pageshow", () => {
+        initTheme();
+        render();
+      });
+
+      window.addEventListener("storage", () => {
+        initTheme();
+        render();
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+          initTheme();
+          render();
+        }
+      });
+
+      initTheme();
+      render();
+    })();
+  </script>
+</body>
+</html>
