@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="예금일반 기출" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>예금일반 제2편 제5장 · 기출유형 20제</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-muted: #f0f3f8;
+      --surface-accent: #eef4ff;
+      --text: #161b26;
+      --text-secondary: #525d73;
+      --text-muted: #768299;
+      --border: #dfe5f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #e8f0fe;
+      --correct: #0f9d58;
+      --correct-bg: #e7f6ee;
+      --correct-border: #34a853;
+      --wrong: #dc2626;
+      --wrong-bg: #fdecec;
+      --wrong-border: #ef4444;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #f59e0b;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --header-bg: rgba(244, 246, 250, 0.92);
+      --footer-bg: rgba(255, 255, 255, 0.95);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0e1117;
+      --surface: #171c26;
+      --surface-muted: #1f2633;
+      --surface-accent: #1a263f;
+      --text: #eef2f9;
+      --text-secondary: #b4bfd3;
+      --text-muted: #8895ad;
+      --border: #2a3344;
+      --primary: #4f8cff;
+      --primary-hover: #6da0ff;
+      --primary-soft: #1b2c4e;
+      --correct: #34d399;
+      --correct-bg: #0f2c22;
+      --correct-border: #10b981;
+      --wrong: #f87171;
+      --wrong-bg: #321619;
+      --wrong-border: #ef4444;
+      --amber: #fbbf24;
+      --amber-bg: #31250e;
+      --amber-border: #d97706;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      --header-bg: rgba(14, 17, 23, 0.92);
+      --footer-bg: rgba(23, 28, 38, 0.96);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--bg);
+    }
+
+    /* Sticky Top Header & Tabs */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 16px 12px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-muted);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      min-height: 40px;
+      padding: 6px 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-count {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tab-btn.wrong-tab .tab-count {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+    }
+
+    .progress-track {
+      height: 5px;
+      background: var(--surface-muted);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Main Scroll Area */
+    .content {
+      flex: 1;
+      padding: 14px 16px calc(112px + env(safe-area-inset-bottom));
+    }
+
+    .wrong-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--wrong-bg);
+      border: 1px solid var(--wrong-border);
+      font-size: 13px;
+      color: var(--wrong);
+      font-weight: 600;
+    }
+
+    .text-action-btn {
+      border: 1px solid currentColor;
+      background: var(--surface);
+      color: var(--wrong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .chip.type {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+    }
+
+    .chip.diff-high {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border-color: transparent;
+    }
+
+    .chip.diff-mid {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: transparent;
+    }
+
+    .chip.diff-low {
+      background: var(--correct-bg);
+      color: var(--correct);
+      border-color: transparent;
+    }
+
+    .timer-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      background: var(--surface-muted);
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .timer-pill.over {
+      color: var(--wrong);
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .q-number-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .q-index-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .q-subtopic {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .stem {
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.65;
+      letter-spacing: -0.015em;
+      margin: 0;
+      word-break: keep-all;
+      white-space: pre-line;
+    }
+
+    .bogi-box {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 14.8px;
+      line-height: 1.68;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .bogi-title {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .bogi-line {
+      margin: 4px 0;
+    }
+
+    /* Choices */
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      min-height: 58px;
+      text-align: left;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      padding: 13px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 15.5px;
+      line-height: 1.52;
+      word-break: keep-all;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .choice-btn:active:not(:disabled) {
+      transform: scale(0.985);
+      background: var(--surface-accent);
+      border-color: var(--primary);
+    }
+
+    .choice-num {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .choice-text {
+      flex: 1;
+    }
+
+    .choice-mark {
+      flex-shrink: 0;
+      font-size: 15px;
+      font-weight: 800;
+      margin-left: 4px;
+      margin-top: 1px;
+    }
+
+    .choice-btn.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--text);
+    }
+
+    .choice-btn.is-correct .choice-num {
+      background: var(--correct);
+      border-color: var(--correct);
+      color: #ffffff;
+    }
+
+    .choice-btn.is-correct .choice-mark {
+      color: var(--correct);
+    }
+
+    .choice-btn.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--text);
+    }
+
+    .choice-btn.is-wrong .choice-num {
+      background: var(--wrong);
+      border-color: var(--wrong);
+      color: #ffffff;
+    }
+
+    .choice-btn.is-wrong .choice-mark {
+      color: var(--wrong);
+    }
+
+    .choice-btn.is-dimmed {
+      opacity: 0.68;
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    /* Explanation Card */
+    .explanation-box {
+      margin-top: 16px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .result-banner.correct {
+      background: var(--correct-bg);
+      color: var(--correct);
+      border: 1px solid var(--correct-border);
+    }
+
+    .result-banner.wrong {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border: 1px solid var(--wrong-border);
+    }
+
+    .bookmark-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .bookmark-btn.saved {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border-color: var(--wrong-border);
+    }
+
+    .trap-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      font-size: 13.5px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .trap-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      margin-bottom: 2px;
+      opacity: 0.9;
+    }
+
+    .exp-section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      margin: 0 0 8px;
+    }
+
+    .exp-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .exp-line {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+    }
+
+    .exp-line.is-ok {
+      border-left: 3px solid var(--correct);
+    }
+
+    .exp-line.is-no {
+      border-left: 3px solid var(--wrong);
+    }
+
+    .key-concept-box {
+      margin-top: 12px;
+      padding: 12px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      font-size: 14px;
+      line-height: 1.58;
+      word-break: keep-all;
+    }
+
+    .key-concept-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    /* Empty & Summary States */
+    .state-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .state-emoji {
+      font-size: 40px;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .state-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .state-desc {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin: 0 0 20px;
+      word-break: keep-all;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .stat-item {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 8px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .stat-value.wrong-val {
+      color: var(--wrong);
+    }
+
+    .stat-value.ok-val {
+      color: var(--correct);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .primary-btn, .secondary-btn {
+      width: 100%;
+      min-height: 52px;
+      border-radius: var(--radius-md);
+      font-size: 15.5px;
+      font-weight: 800;
+      border: none;
+      padding: 12px 16px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.985);
+      background: var(--primary-hover);
+    }
+
+    .secondary-btn {
+      background: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .secondary-btn:active {
+      transform: scale(0.985);
+    }
+
+    /* Sticky Bottom Navigation Bar (iOS Safari Safe Area) */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 520px;
+      z-index: 25;
+      background: var(--footer-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 12px;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .nav-btn.next {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .nav-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .jump-trigger {
+      min-height: 48px;
+      min-width: 88px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      padding: 0 12px;
+    }
+
+    /* Jump Drawer Modal */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 75dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .sheet-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .sheet-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .q-cell {
+      min-height: 46px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      position: relative;
+    }
+
+    .q-cell.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .q-cell.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+    }
+
+    .q-cell.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+    }
+
+    .q-cell.saved::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--wrong);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="header-row">
+        <div class="brand">
+          <div class="brand-title" id="appTitle">예금일반 제2편 제5장</div>
+          <div class="brand-sub" id="appSubtitle">예금업무 개론 기출유형 20제</div>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="화면 테마 전환">🌙</button>
+      </div>
+      <div class="segmented" role="tablist" aria-label="학습 모드 선택">
+        <button type="button" class="tab-btn active" id="tabAll" role="tab" aria-selected="true">
+          <span>전체 풀기</span>
+          <span class="tab-count" id="allCount">20</span>
+        </button>
+        <button type="button" class="tab-btn wrong-tab" id="tabWrong" role="tab" aria-selected="false">
+          <span>틀린 문제만 다시 풀기</span>
+          <span class="tab-count" id="wrongCount">0</span>
+        </button>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </header>
+
+    <main class="content" id="mainContent"></main>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="문항 이동">
+      <button type="button" class="nav-btn" id="prevBtn">← 이전</button>
+      <button type="button" class="jump-trigger" id="jumpBtn" aria-label="문항 목록 열기">1 / 20</button>
+      <button type="button" class="nav-btn next" id="nextBtn">다음 →</button>
+    </nav>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet">
+      <div class="sheet-header">
+        <div class="sheet-title" id="sheetTitle">문항 한눈에 보기</div>
+        <button type="button" class="icon-btn" id="closeSheetBtn" aria-label="닫기">✕</button>
+      </div>
+      <div class="sheet-legend">
+        <span><span class="legend-dot" style="background: var(--correct);"></span>정답</span>
+        <span><span class="legend-dot" style="background: var(--wrong);"></span>오답</span>
+        <span><span class="legend-dot" style="background: var(--surface-muted); border: 1px solid var(--border);"></span>미풀이</span>
+        <span><span class="legend-dot" style="background: var(--wrong); border-radius: 999px;"></span>오답노트 저장</span>
+      </div>
+      <div class="q-grid" id="qGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       [세트 메타 정보 & 문제 데이터 영역]
+       새 문제 세트를 만들 때는 아래 QUIZ_META와 questions 배열만 교체하거나 추가하세요.
+       스키마 키(12개):
+       question_id, unit, sub_topic, question_type, difficulty, target_time_sec,
+       stem, choices(4개), answer_index(0~3), trap_type, explanation, key_concept
+       ========================================================================= */
+    const QUIZ_META = {
+      setId: "u1_05",
+      title: "예금일반 제2편 제5장",
+      subtitle: "예금업무 개론 기출유형 20제 (근거: 05_예금제2편제5장.md)",
+      storageKey: "dep_quiz_wrong_u1_05"
+    };
+
+    const questions = [
+      {
+        "question_id": "DEP-2027-U05-001",
+        "unit": "제2편 우체국금융제도",
+        "sub_topic": "예금계약의 법적 성질",
+        "question_type": "개념판별형",
+        "difficulty": "중",
+        "target_time_sec": 55,
+        "stem": "예금계약의 법적 성질에 관한 설명으로 가장 옳지 않은 것은?",
+        "choices": [
+          "예금계약은 금융회사가 금전의 소유권을 취득하여 자유롭게 운용·소비한 후 같은 종류·품질·수량(동액)으로 반환하는 소비임치계약으로서 민법 제702조 소비대차 규정이 준용된다.",
+          "금융회사는 상인이므로 예금계약은 상사임치계약에 해당하여 금융회사는 선량한 관리자의 주의의무(선관주의의무)를 부담한다.",
+          "예금계약은 금융회사가 미리 정형화해 둔 일반거래약관에 따라 체결되는 부합계약이므로 금융회사가 약관의 명시·설명의무를 별도로 이행할 필요는 없다.",
+          "전통적으로는 금전 인도를 요하는 요물계약설이 유력했으나, 오늘날 0원 통장개설 증가로 낙성계약설이 대두되면서 금전 인도 시점을 '예금반환청구권의 성립시기' 문제로 다루기도 한다."
+        ],
+        "answer_index": 2,
+        "trap_type": "유형 C(예외·의무 부정) — 부합계약에 따른 약관 명시·설명의무 부정",
+        "explanation": "① [옳음] 예금계약은 수취인(금융회사)이 금전의 소유권을 취득해 운용·소비한 뒤 동액으로 반환하는 소비임치계약이며, 민법 제702조 소비대차 규정이 준용됩니다.\n② [옳음] 금융회사는 상인이므로 상사임치계약에 해당하고, 선량한 관리자의 주의의무(선관주의의무)를 부담합니다.\n③ [틀림·정답] 예금계약은 금융회사가 미리 정형화해 둔 일반거래약관에 따라 체결되는 부합계약이지만, 약관 내용의 공정성과 함께 약관의 명시·설명의무 이행이 필요합니다. (함정: '~이행할 필요는 없다')\n④ [옳음] 전통적으로 요물계약설이 유력했으나, 오늘날 0원 통장개설 증가로 낙성계약설이 대두되어 금전 인도 시점을 '예금반환청구권의 성립시기' 문제로 다룹니다.",
+        "key_concept": "예금계약 = 소비임치(민법 제702조 준용) + 상사계약(선관주의의무) + 부합계약(약관 명시·설명의무 필요) + 요물/낙성계약설."
+      },
+      {
+        "question_id": "DEP-2027-U05-002",
+        "unit": "제2편 우체국금융제도",
+        "sub_topic": "보통예금·저축예금과 당좌예금의 법적 구조",
+        "question_type": "비교판별형",
+        "difficulty": "중",
+        "target_time_sec": 55,
+        "stem": "주요 예금계약의 법적 구조에 관한 설명으로 가장 옳은 것은?",
+        "choices": [
+          "보통예금·저축예금은 최종 입금 또는 출금이 있으면 그 잔액에 대하여 하나의 새로운 예금채권이 성립하므로, 소멸시효는 최종 입출금 시점부터 새로이 진행된다.",
+          "보통예금·저축예금은 반환기간의 정함이 없어 언제든지 입·출금이 가능하므로 질권 설정이 자유로우며, 금융회사의 승낙이 있더라도 양도는 절대 금지된다.",
+          "당좌예금은 순수한 금전소비임치계약에 해당하므로, 당사자 일방이 사망하더라도 당좌거래계약은 당연히 해지되지 않고 계속 유지된다.",
+          "당좌예금은 어음·수표 지급사무 처리를 위탁하는 계약이지만, 미성년자 등 제한능력자도 단독으로 거래할 수 있다."
+        ],
+        "answer_index": 0,
+        "trap_type": "유형 A(포함·제외 반전) · 유형 B(계약 성질 치환) · 유형 C(제한 부정) — 보통예금 질권·양도, 당좌예금 혼합계약 및 사망 시 해지",
+        "explanation": "① [정답] 보통예금·저축예금은 최종 입금 또는 출금이 있으면 그 잔액에 대해 하나의 새로운 예금채권이 성립하므로, 소멸시효는 최종 입출금 시점부터 새로이 진행됩니다.\n② [오답] 보통예금·저축예금은 '질권 설정이 금지'되며, 단 금융회사 승낙 시 '양도는 가능'합니다. (함정: 질권 자유·양도 절대 금지로 반전)\n③ [오답] 당좌예금은 어음·수표 지급사무 처리 위탁(위임계약)과 금전소비임치계약의 '혼합계약'이며, 당사자 일방 사망 시 위임 종료로 당좌거래계약이 해지됩니다. (함정: 순수 소비임치·유지)\n④ [오답] 당좌예금은 제한능력자의 단독거래가 불가합니다. (함정: 단독거래 가능)",
+        "key_concept": "보통·저축예금 = 질권 설정 금지(승낙 시 양도 가능), 최종 입출금 시 새 예금채권 성립(시효 새로 진행). 당좌예금 = 위임+소비임치 혼합계약, 제한능력자 단독거래 불가, 일방 사망 시 해지."
+      },
+      {
+        "question_id": "DEP-2027-U05-003",
+        "unit": "제2편 우체국금융제도",
+        "sub_topic": "예금계약의 성립 시기 (기출 사례 조합)",
+        "question_type": "사례조합형",
+        "difficulty": "상",
+        "target_time_sec": 70,
+        "stem": "예금계약이 성립한 경우만을 <보기>에서 모두 고르면?\n<보기>\nㄱ. 고객이 ATM 현금입금 거래를 시작하기 위해 화면의 '예입' 버튼을 눌렀으나 아직 현금 투입 및 최종 '확인' 버튼을 누르지 않은 경우\nㄴ. 우체국장이 고객의 사업장을 직접 방문(점외수금)하여 현금을 수령하고 그 금액을 확인한 경우\nㄷ. 송금인이 B 계좌로 보낼 돈을 실수로 A 계좌로 현금 송금 요청하여 A 계좌의 예금원장에 입금 기장이 완료된 경우\nㄹ. 고객이 타점발행 자기앞수표를 입금 요청하여 발행 금융회사의 사고신고 없음 및 결제 확실 여부를 확인한 후 예금원장에 입금 기장을 마친 경우",
+        "choices": [
+          "ㄱ, ㄴ",
+          "ㄴ, ㄷ",
+          "ㄱ, ㄷ, ㄹ",
+          "ㄴ, ㄷ, ㄹ"
+        ],
+        "answer_index": 3,
+        "trap_type": "유형 E(ㄱ/ㄴ/ㄷ/ㄹ 조합형) — ATM 예입 vs 확인 버튼, 우체국장 점외수금, 착오송금 기장 완료, 타점 자기앞수표 확인 후 기장",
+        "explanation": "ㄱ [틀림] ATM 현금입금은 현금 투입 후 금액 확인 뒤 최종 '확인' 버튼을 누른 때 성립하며, 단순히 '예입' 버튼을 누른 단계는 거래 개시 조작에 불과하여 불성립합니다.\nㄴ [옳음] 점외수금 시 지점장(우체국장)·대리권 수여자가 현장에서 현금을 수령하고 확인한 때 즉시 예금계약이 성립합니다.\nㄷ [옳음] 현금 계좌송금은 착오송금의 경우에도 수취인 계좌의 예금원장에 입금 기장이 완료되면 예금계약이 성립합니다.\nㄹ [옳음] 타점발행 자기앞수표는 발행 금융회사의 사고신고 없음 및 결제 확실 확인 후 예금원장에 입금 기장을 마친 때 성립합니다.\n따라서 옳은 것만을 모두 고른 정답은 ④(ㄴ, ㄷ, ㄹ)입니다.",
+        "key_concept": "성립: 우체국장 점외수금 수령·확인 / 착오송금 기장 완료 / 타점 자기앞수표 사고없음·결제확실 확인 후 기장. 불성립: ATM '예입' 버튼만 누름."
+      },
+      {
+        "question_id": "DEP-2027-U05-004",
+        "unit": "제2편 우체국금융제도",
+        "sub_topic": "입금 유형별 예금계약 성립 시기 세부 구별",
+        "question_type": "개념판별형",
+        "difficulty": "상",
+        "target_time_sec": 65,
+        "stem": "입금 유형별 예금계약의 성립 시기에 관한 설명으로 가장 옳지 않은 것은?",
+        "choices": [
+          "대리권이 없는 일반 수금직원이 점외수금으로 현금을 받은 경우에는 영업점으로 돌아와 수납직원에게 넘기고 수납직원이 확인한 때 예금계약이 성립한다.",
+          "일반 타점권 입금에 대하여 예금거래약관은 양도설을 취하고 있으므로, 타점권을 입금한 즉시 예금계약이 성립하고 부도 시 소급하여 해제된다.",
+          "일반 자점권 입금은 발행인의 당좌예금 잔액에서 실제 액면금액을 인출한 후 예입자 계좌에 입금 처리한 때 성립하므로, 잔액 미확인 선기장 후 실제 인출이 안 되면 불성립한다.",
+          "자점발행 자기앞수표는 입금 즉시 예금계약이 성립하며, 증권류 계좌송금의 성립 시기는 해당 증권류 입금과 동일한 시기를 따른다."
+        ],
+        "answer_index": 1,
+        "trap_type": "유형 B(유사 용어·학설 치환) — 타점권 입금의 추심위임설을 양도설로 치환",
+        "explanation": "① [옳음] 일반 직원의 예금수령 권한은 영업장 내로 한정되므로, 일반 수금직원의 점외수금은 영업점으로 돌아와 수납직원에게 넘기고 수납직원이 확인한 때 성립합니다.\n② [틀림·정답] 일반 타점권 입금에 대해 약관은 양도설이 아니라 '추심위임설'을 취하여, 교환에 돌려 부도반환시한이 지나고 결제를 확인한 때 예금계약이 성립합니다. (함정: 추심위임설 ↔ 양도설 치환)\n③ [옳음] 일반 자점권은 발행인 당좌예금 잔액에서 실제 액면금액 인출 후 예입자 계좌에 입금 처리한 때(당일 내 결제 확인) 성립하며, 잔액 미확인 선기장 후 실제 인출이 안 되면 불성립합니다.\n④ [옳음] 자점발행 자기앞수표는 입금 즉시 성립하며, 증권류 송금은 해당 증권류 입금과 동일한 시기에 성립합니다.",
+        "key_concept": "일반 수금직원 점외수금 = 수납직원 확인 시 / 일반 타점권 = 추심위임설(부도반환시한 경과·결제 확인 시) / 자점발행 자기앞수표 = 입금 즉시."
+      },
+      {
+        "question_id": "DEP-2027-U05-005",
+        "unit": "제2편 우체국금융제도",
+        "sub_topic": "예금거래약관의 해석 원칙과 적용 체계",
+        "question_type": "개념판별형",
+        "difficulty": "하",
+        "target_time_sec": 50,
+        "stem": "예금거래약관의 해석 원칙 및 적용 체계에 관한 설명으로 가장 옳은 것은?",
+        "choices": [
+          "작성자 불이익의 원칙에 따라 약관의 뜻이 명백하지 않을 때에는 작성자인 금융회사에 유리하게 해석한다.",
+          "당사자가 약관과 다르게 명시적 또는 묵시적으로 합의한 개별약정이 있더라도 정형화된 예금거래기본약관이 개별약정에 우선하여 적용된다.",
+          "예금거래기본약관이 가장 상위 규범이므로 개별 예금상품 약관(특약)이나 거치식·적립식 예금약관과 내용이 충돌하면 예금거래기본약관이 우선 적용된다.",
+          "예금거래약관은 개별 예금상품 약관(특약), 예금별 약관(입출금이 자유로운 예금약관 등), 예금거래기본약관의 순서로 우선 적용된다."
+        ],
+        "answer_index": 3,
+        "trap_type": "유형 A(주체·우선순위 반전) — 작성자 불이익 방향, 개별약정 우선 및 약관 3단계 적용 순서 반전",
+        "explanation": "① [오답] 작성자 불이익의 원칙은 약관 뜻이 명백하지 않을 때 '고객에게 유리하게, 작성자(금융회사)에게 불리하게' 해석하는 원칙입니다. (함정: 고객 ↔ 금융회사 반전)\n② [오답] 개별약정 우선의 원칙에 따라 약관과 다르게 명시적·묵시적으로 합의한 '개별약정'이 약관에 우선 적용됩니다. (함정: 우선순위 반전)\n③ [오답] 예금거래기본약관은 3단계 중 가장 마지막(후순위)에 적용됩니다.\n④ [정답] 약관의 3단계 적용 순서는 ① 개별 예금상품 약관(특약) → ② 예금별 약관(입출금이 자유로운 예금약관 / 거치식·적립식 예금약관) → ③ 예금거래기본약관입니다.",
+        "key_concept": "작성자 불이익(고객 유리) / 개별약정 최우선 / 약관 순서: ① 개별상품 약관(특약) → ② 예금별 약관 → ③ 예금거래기본약관."
+      },
+      {
+        "question_id": "DEP-2027-U05-006",
+        "unit": "제2편 우체국금융제도",
+        "sub_topic": "자연인 및 제한능력자와의 거래",
+        "question_type": "비교판별형",
+        "difficulty": "중",
+        "target_time_sec": 60,
+        "stem": "민법상 성년 및 제한능력자와의 예금거래에 관한 설명으로 가장 옳지 않은 것은?",
+        "choices": [
+          "피한정후견인은 원칙적으로 행위능력이 없으므로 가정법원의 동의 유보 지정 여부와 무관하게 모든 단독 법률행위가 취소 대상이 된다.",
+          "민법 제4조상 성년은 만 19세이며, 만 19세 미만의 미성년자가 법정대리인의 동의 없이 한 행위는 원칙적으로 취소할 수 있다.",
+          "미성년자라도 권리만 얻거나 의무만 면하는 행위와 용돈·학비 등 처분을 허락받은 재산에 관한 행위는 취소 불가 범위에 해당한다.",
+          "피성년후견인은 원칙적으로 행위능력이 없으나, 가정법원이 정한 취소 불가 범위나 일용품 구입 등 일상생활에 필요하고 대가가 과도하지 않은 행위는 예외적으로 취소할 수 없다."
+        ],
+        "answer_index": 0,
+        "trap_type": "유형 A(행위능력 유무 반전) · 유형 C(예외 부정) — 피한정후견인의 원칙적 행위능력 인정과 동의 유보 범위",
+        "explanation": "① [틀림·정답] 피한정후견인은 '원칙적으로 행위능력이 있으며', 가정법원이 '동의 유보(지정)한 행위'에 한하여 동의 없이 행한 경우 취소할 수 있습니다. 동의 유보 범위 외의 행위나 일상생활에 필요하고 대가가 과도하지 않은 행위는 취소할 수 없습니다. (함정: 원칙 있음 ↔ 원칙 없음 반전)\n② [옳음] 민법 제4조에 따라 성년은 만 19세이며, 미성년자는 원칙적으로 행위능력이 없어 법정대리인 동의 없는 행위는 취소 가능합니다.\n③ [옳음] 미성년자의 권리만 얻거나 의무만 면하는 행위, 처분 허락 재산(용돈·학비 등)은 취소 불가 예외에 해당합니다.\n④ [옳음] 피성년후견인은 원칙적 행위능력이 없으나, 가정법원이 정한 취소 불가 범위와 일용품 구입 등 일상생활 필요·대가 과도하지 않은 행위는 예외입니다.",
+        "key_concept": "행위능력: 미성년자·피성년후견인 = 원칙 없음 / 피한정후견인 = 원칙 있음(가정법원 동의 유보 지정 행위만 취소 가능)."
+      },
+      {
+        "question_id": "DEP-2027-U05-007",
+        "unit": "제2편 우체국금융제도",
+        "sub_topic": "대리인과의 거래 및 중도해지 특칙",
+        "question_type": "사례조합형",
+        "difficulty": "상",
+        "target_time_sec": 65,
+        "stem": "대리인과의 예금거래에 관한 설명으로 <보기>에서 옳은 것만을 모두 고르면?\n<보기>\nㄱ. 예금의 입금은 대리권 확인 없이 받아도 손해 위험이 적으나, 지급은 이중지급 위험이 있으므로 반드시 정당한 대리권을 확인해야 한다.\nㄴ. 임의대리 거래 시 통장상 인감 날인 또는 인감증명서·본인서명사실확인서가 첨부된 본인의 위임장과 대리인의 실명확인증표를 확인한다.\nㄷ. 법정대리인 확인 서류로 피성년·피한정후견인의 후견인은 후견등기부, 부재자의 재산관리인은 법원의 선임심판서를 징구한다.\nㄹ. 대리인이 예금의 중도해지나 예금담보대출을 요청하더라도 통장·인감·비밀번호가 모두 일치하면 약관상 면책규정에 따라 예금주 본인의 진정한 의사까지 확인할 필요는 없다.",
+        "choices": [
+          "ㄱ, ㄴ",
+          "ㄴ, ㄷ, ㄹ",
+          "ㄱ, ㄴ, ㄷ",
+          "ㄱ, ㄷ, ㄹ"
+        ],
+        "answer_index": 2,
+        "trap_type": "유형 E(ㄱ/ㄴ/ㄷ/ㄹ 조합형) · 유형 C(의무 부정) — 대리인 중도해지·담보대출 시 본인 의사 확인 의무 부정",
+        "explanation": "ㄱ [옳음] 입금은 대리권 확인 없이 받아도 손해 위험이 적으나, 지급은 이중지급 위험이 있으므로 정당한 대리권 확인이 필수입니다.\nㄴ [옳음] 임의대리 확인 서류는 통장상 인감 날인 또는 인감증명서/본인서명사실확인서가 첨부된 본인 위임장과 대리인 실명확인증표입니다.\nㄷ [옳음] 피성년·피한정후견인의 후견인은 후견등기부, 부재자 재산관리인은 법원의 선임심판서를 확인합니다.\nㄹ [틀림] 예금의 중도해지나 예금담보대출은 주의의무가 가중되므로 통장·인감·비밀번호가 모두 일치하더라도 약관상 면책규정만으로 면책되지 않으며, 위임장 외에 반드시 예금주 본인의 진정한 의사를 확인해야 합니다. (함정: '~확인할 필요는 없다')\n따라서 옳은 것만을 모두 고른 정답은 ③(ㄱ, ㄴ, ㄷ)입니다.",
+        "key_concept": "대리인의 예금 중도해지·예금담보대출은 주의의무 가중 → 인감·비밀번호 일치해도 위임장 외 '예금주 본인의 진정한 의사' 반드시 확인!"
+      },
+      {
+        "question_id": "DEP-2027-U05-008",
+        "unit": "제2편 우체국금융제도",
+        "sub_topic": "외국인·일반법인·공동대표이사·외국회사와의 거래",
+        "question_type": "개념판별형",
+        "difficulty": "상",
+        "target_time_sec": 65,
+        "stem": "외국인 및 법인과의 예금거래에 관한 설명으로 가장 옳은 것은?",
+        "choices": [
+          "공동대표이사 제도를 둔 회사는 대표이사 각자가 단독으로 대표권을 행사할 수 있으므로 예금거래도 대표이사 중 1인이 각자 거래하는 것이 원칙이다.",
+          "외국회사가 국내에서 영업하려면 대한민국 대표자·영업소 설치 및 등기가 필수이며, 미등기 외국회사와는 당좌계좌 개설 등 계속적 거래가 금지된다.",
+          "외국인과의 예금거래에서 준거법에 관한 합의가 없는 경우에는 외국인의 본국법을 적용하며, 외국환거래법상 비거주자도 모든 원화예금을 자유롭게 거래할 수 있다.",
+          "일반 법인은 설립등기 전이라도 정관 작성만으로 성립하며, 학교법인의 기본재산인 정기예금은 제한 없이 담보제공이 가능하다."
+        ],
+        "answer_index": 1,
+        "trap_type": "유형 A(주체·권한 반전) · 유형 B(준거법 치환) · 유형 C(금지 부정) — 공동대표이사 공동 원칙, 외국회사 등기, 외국인 행위지법",
+        "explanation": "① [오답] 공동대표이사 회사는 대표권을 '공동으로만' 행사하므로 예금거래도 대표자 전원이 공동으로 하는 것이 원칙입니다(각자 거래 불가). (함정: 공동 ↔ 각자 반전)\n② [정답] 외국회사는 국내 영업 시 대한민국 대표자·영업소 설치 및 등기가 필수(법인등기사항전부증명서 징구)이며, 상법 제616조에 따라 미등기 외국회사는 당좌계좌 개설 등 계속적 거래가 금지됩니다.\n③ [오답] 외국인과의 거래는 준거법 합의가 없으면 본국법이 아닌 '행위지법(대한민국법)'을 적용하며, 원화예금이 자유로운 것은 '거주자'이고 '비거주자'는 외국환은행 일부 거래만 가능합니다.\n④ [오답] 일반 법인은 민법 제33조에 따라 '설립등기'로 성립하며, 학교법인의 기본재산 정기예금은 담보제공이 원칙적으로 금지됩니다.",
+        "key_concept": "공동대표이사 = 전원 공동 거래 원칙 / 미등기 외국회사 = 계속적 거래 금지(상법 제616조) / 외국인 = 행위지법(합의 없을 시), 거주자 원화예금 자유 / 학교법인 기본재산 = 담보제공 원칙 금지."
+      },
+      {
+        "question_id": "DEP-2027-U05-009",
+        "unit": "제2편 우체국금융제도",
+        "sub_topic": "국가·지자체·비법인사단·비법인재단·조합과의 거래",
+        "question_type": "비교판별형",
+        "difficulty": "상",
+        "target_time_sec": 65,
+        "stem": "국가·지방자치단체 및 법인격 없는 단체·조합과의 예금거래에 관한 설명으로 가장 옳지 않은 것은?",
+        "choices": [
+          "법인격 없는 재단은 구성원이 존재하여 예금채권이 준합유로 귀속되므로, 반드시 재단 자체 명의로만 거래해야 하고 대표자 개인 명의로는 거래할 수 없다.",
+          "국가·지방자치단체와의 예금거래의 법적 성질은 사법관계이며, 지방자치단체의 경우 예금주 명의는 공공단체, 입출금 거래 상대방은 출납원이다.",
+          "종중·교회·동문회 등 법인격 없는 사단의 재산 귀속 형태는 총유이며, 부가가치세법상 고유번호를 부여받은 경우에는 대표자 개인이 아닌 비법인사단 명의로 거래할 수 있다.",
+          "조합은 2인 이상이 상호출자하는 계약관계로서 조합재산은 합유(예금채권은 준합유)이며, 조합원 전원 명의가 원칙이나 위임받은 조합대표자와 거래할 수 있다."
+        ],
+        "answer_index": 0,
+        "trap_type": "유형 A(명의 반전) · 유형 B(귀속 형태 치환) · 유형 C(단정 오류) — 비법인재단(대표자 개인 명의) vs 비법인사단(총유)·조합(합유/준합유)",
+        "explanation": "① [틀림·정답] 법인격 없는 재단은 '구성원이 없어' 준총유·준합유가 불가하며, 실체 파악 및 실명법상 확인 한계로 '대표자 개인 명의'로 거래합니다. (함정: 재단 자체 명의로만 거래 ↔ 대표자 개인 명의)\n② [옳음] 국가·지방자치단체와의 예금거래는 사법관계(통설)이며, 지자체는 예금주 명의 공공단체, 입출금 거래 상대방 출납원입니다.\n③ [옳음] 법인격 없는 사단의 재산 귀속은 총유(민법 제275조)이며, 부가가치세법상 고유번호 부여 시 대표자 개인이 아닌 비법인사단 명의로 거래할 수 있습니다(미부여 시 개인예금 처리, 사전 고지·설명).\n④ [옳음] 조합은 민법 제703조상 2인 이상 상호출자 계약관계로 조합재산은 합유(예금채권 준합유)이며, 조합원 전원 명의 원칙이나 위임받은 조합대표자와 거래 가능합니다.",
+        "key_concept": "비법인사단 = 총유, 고유번호 있으면 사단 명의 가능 / 비법인재단 = 구성원 없음, 대표자 개인 명의 / 조합 = 합유(예금채권 준합유), 위임받은 대표자 거래 가능."
+      },
+      {
+        "question_id": "DEP-2027-U05-010",
+        "unit": "제2편 우체국금융제도",
+        "sub_topic": "현금입금 오류·과다입금·계좌상위 입금·송금 철회",
+        "question_type": "개념판별형",
+        "difficulty": "상",
+        "target_time_sec": 65,
+        "stem": "예금의 입금 오류 및 계좌송금 취소·철회에 관한 설명으로 가장 옳지 않은 것은?",
+        "choices": [
+          "입금의뢰인이 미입회한 상태에서 확인액이 의뢰액보다 적으면 입금자가 의뢰액을 입증해야 하지만, 확인 유보 의사 없이 통장을 발행한 후 부족액이 발생한 경우에는 금융회사가 입증책임을 부담한다.",
+          "과다입금 시 실제 받은 금액 한도에서만 예금계약이 성립하고 초과분은 불성립하나, 제3자가 모르고 질권을 취득하거나 압류·전부명령을 받은 경우 금융회사는 절차 진행에 발생한 비용에 상응하는 손해배상 책임을 진다.",
+          "직원의 조작 실수로 계좌상위 입금이 발생한 경우에도 착오계좌에 입금 기장이 완료되었다면 금융회사는 착오계좌 예금주의 동의 없이는 입금을 취소할 수 없다.",
+          "계좌송금은 위임계약이므로 현금의 입금기장 완료 전이나 타점권의 부도반환시한 경과·결제 확인 전에는 철회할 수 있으나, 위임사무 종료 후에는 수취인 동의 없이 취소할 수 없다."
+        ],
+        "answer_index": 2,
+        "trap_type": "유형 C(취소 가능 예외 부정) · 유형 B(계좌상위 입금 vs 착오송금 혼동 유도)",
+        "explanation": "① [옳음] 입금의뢰인 미입회 시 확인액이 적으면 입금자가 의뢰액을 입증해야 하나, 확인 유보 의사 없이 통장 발행 후 부족액 발생 시 금융회사가 입증책임을 부담합니다.\n② [옳음] 과다입금 초과분은 불성립하지만, 선의의 제3자가 질권·압류·전부명령을 받은 경우 금융회사는 예금액이 아니라 '절차 진행에 발생한 비용'에 상응하는 손해배상 책임을 집니다.\n③ [틀림·정답] 직원의 조작 실수에 의한 '계좌상위 입금'은 착오계좌 예금주의 '동의 없이 입금을 취소'한 후 정당계좌에 입금할 수 있습니다(송금인 실수인 착오송금과 구별). (함정: 동의 없이 취소 불가)\n④ [옳음] 계좌송금은 위임계약이므로 위임사무 종료(현금 기장 완료 / 타점권 부도반환시한 경과·결제 확인) 전에는 철회 가능하나, 종료 후에는 수취인 동의 없이 취소 불가합니다.",
+        "key_concept": "계좌상위 입금(직원 조작 실수) = 착오계좌 예금주 동의 없이 입금 취소 가능! vs 착오송금(송금인 실수) = 수취인 동의 없이 임의 반환 불가!"
+      },
+      {
+        "question_id": "DEP-2027-U05-011",
+        "unit": "제2편 우체국금융제도",
+        "sub_topic": "착오송금 법률관계 및 착오송금 반환지원제도",
+        "question_type": "사례조합형",
+        "difficulty": "중",
+        "target_time_sec": 65,
+        "stem": "송금인의 실수로 착오송금이 발생한 경우의 법률관계 및 예금보험공사 착오송금 반환지원제도에 관한 설명으로 <보기>에서 옳은 것만을 모두 고르면?\n<보기>\nㄱ. 수취인 계좌에 입금 기장이 완료되면 수취인이 예금채권을 취득하므로, 금융회사는 수취인의 동의 없이 임의로 반환할 수 없다.\nㄴ. 송금인은 수취인이 아닌 금융회사를 상대로 직접 부당이득반환청구권을 행사해야 한다.\nㄷ. 수취인이 착오입금액을 임의로 인출하여 소비한 경우 형사상 횡령죄가 성립할 수 있다.\nㄹ. 2025년 이후 발생한 5만 원 이상 1억 원 이하의 착오송금으로서 금융회사를 통한 반환 요청 후 미반환 종결된 경우, 착오송금일로부터 1년 이내에 예금보험공사에 반환지원을 신청할 수 있다.",
+        "choices": [
+          "ㄱ, ㄴ",
+          "ㄱ, ㄷ, ㄹ",
+          "ㄴ, ㄷ, ㄹ",
+          "ㄱ, ㄴ, ㄷ, ㄹ"
+        ],
+        "answer_index": 1,
+        "trap_type": "유형 E(ㄱ/ㄴ/ㄷ/ㄹ 조합형) · 유형 A(청구 상대방 반전) — 부당이득반환청구 상대방(수취인 vs 금융회사)",
+        "explanation": "ㄱ [옳음] 착오송금도 수취인 계좌 기장 완료 시 수취인이 예금채권을 취득(예금계약 성립)하므로 금융회사는 수취인 동의 없이 임의 반환할 수 없습니다.\nㄴ [틀림] 송금인은 금융회사가 아니라 '수취인'을 상대로 부당이득반환청구권을 행사해야 합니다. (함정: 수취인 ↔ 금융회사 반전)\nㄷ [옳음] 수취인이 착오입금액을 임의 인출·소비하면 형사상 횡령죄가 성립할 수 있습니다.\nㄹ [옳음] 예금보험공사 착오송금 반환지원제도는 2025년 이후 발생 5만 원 이상 1억 원 이하, 금융회사를 통한 반환 요청 후 미반환('반환거절' 또는 '일부반환' 종결) 시 착오송금일로부터 1년 이내 신청 가능합니다.\n따라서 옳은 것만을 모두 고른 정답은 ②(ㄱ, ㄷ, ㄹ)입니다.",
+        "key_concept": "착오송금 = 수취인 예금채권 취득 → 송금인은 수취인에게 부당이득반환청구(금융회사 X). 반환지원 = 2025년 이후 5만~1억 원, 금융회사 미반환 종결 후 1년 이내."
+      },
+      {
+        "question_id": "DEP-2027-U05-012",
+        "unit": "제2편 우체국금융제도",
+        "sub_topic": "통장·증서의 법적 성격과 예금지급",
+        "question_type": "개념판별형",
+        "difficulty": "중",
+        "target_time_sec": 60,
+        "stem": "통장·증서의 법적 성격과 예금의 지급에 관한 설명으로 가장 옳은 것은?",
+        "choices": [
+          "예금통장과 예금증서는 유가증권이므로 통장을 소지한 것만으로 반환청구권이 인정되며, 미소지자는 실질 권리자임을 입증하더라도 예금을 청구할 수 없다.",
+          "양도성예금증서(CD)와 표지어음은 단순한 증거증권에 불과하므로 증서를 소지하지 않은 자에게도 원칙적으로 자유롭게 지급할 수 있다.",
+          "예금채권은 지명채권의 일반 원칙에 따라 금융회사가 예금주의 주소로 찾아가 변제하는 지참채무이며, 편의지급으로 예금주의 종업원에게 지급한 경우에도 금융회사는 면책된다.",
+          "예금 지급 과정에서 과다지급이 발생한 경우 금융회사는 부당이득반환을 청구할 수 있으며, 수령자가 반환을 거부하면 점유이탈물횡령죄에 해당할 수 있다."
+        ],
+        "answer_index": 3,
+        "trap_type": "유형 B(증권 성격·채무 유형 치환) · 유형 C(편의지급 면책 오류) — 증거증권 vs 유가증권, 추심채무 vs 지참채무",
+        "explanation": "① [오답] 예금통장·예금증서는 단순한 '증거증권(면책증권)'에 불과하므로 소지 자체만으로 반환청구권이 인정되지 않으며, 미소지자도 실질 권리자임을 입증하면 청구할 수 있습니다. (함정: 증거증권 ↔ 유가증권)\n② [오답] 양도성예금증서(CD)와 표지어음은 '유가증권'이므로 원칙적으로 증서 소지자에게만 지급 가능합니다. (함정: 유가증권 ↔ 증거증권)\n③ [오답] 예금채권은 예금주가 영업점에 나와 수령하는 '추심채무'입니다. 또한 편의지급(무통장·무인감 지급)은 예금주 본인에게 지급한 경우만 유효하며 종업원 등 제3자 지급 시 면책 불가합니다. (함정: 지참채무·종업원 면책)\n④ [정답] 과다지급 시 금융회사는 부당이득반환청구가 가능하며, 수령자가 반환을 거부하면 점유이탈물횡령죄에 해당할 수 있습니다.",
+        "key_concept": "통장·예금증서 = 증거증권 / CD·표지어음 = 유가증권 / 예금채권 = 추심채무 / 편의지급 = 본인 지급만 유효 / 과다지급 반환 거부 = 점유이탈물횡령죄."
+      },
+      {
+        "question_id": "DEP-2027-U05-013",
+        "unit": "제2편 우체국금융제도",
+        "sub_topic": "채권의 준점유자에 대한 변제와 폰뱅킹 주의의무",
+        "question_type": "개념판별형",
+        "difficulty": "상",
+        "target_time_sec": 65,
+        "stem": "채권의 준점유자에 대한 변제(민법 제470조 및 약관 제16조)의 면책요건과 판례에 관한 설명으로 가장 옳지 않은 것은?",
+        "choices": [
+          "서명 대조는 인감 대조보다 더 높은 수준의 전문적 감정이 요구되며, 금융회사가 예금에 관한 분쟁이나 경영권 분쟁 사실을 알면서 지급한 경우에도 통장·비밀번호가 일치하면 면책된다.",
+          "통장·인감·비밀번호 외관을 구비한 자, 표현상속인, 전부·추심채권자 등은 채권의 준점유자에 해당할 수 있다.",
+          "인감 대조의 주의의무 수준은 필적감정가보다는 낮고 일반인보다는 높은 수준이 요구된다.",
+          "폰뱅킹 자금이체와 관련한 금융회사의 주의의무는 이체 당시뿐만 아니라 폰뱅킹 등록 당시 주민등록증 진정 여부, 사진·실물 대조, 본인 직접 비밀번호 등록 여부까지 고려하여 판단한다."
+        ],
+        "answer_index": 0,
+        "trap_type": "유형 A(주의의무 수준 반전) · 유형 C(면책 예외 무시) — 서명 대조(평면대조) vs 인감 대조, 선의·무과실 요건",
+        "explanation": "① [틀림·정답] 서명 대조는 비숙련 직원이 육안으로 외형상 전체적 유사 여부를 보는 '평면대조'로서 인감 대조보다 '낮은' 주의의무가 요구됩니다. 또한 금융회사가 분쟁·경영권 분쟁 사실을 알면서 지급한 경우에는 선의·무과실 요건이 결여되어 면책될 수 없습니다. (함정: 낮은 주의의무 ↔ 높은 주의의무, 면책 불가 ↔ 면책)\n② [옳음] 외관 구비자, 표현상속인, 전부·추심채권자 등이 채권의 준점유자에 해당합니다.\n③ [옳음] 인감 대조는 필적감정가보다 낮고 일반인보다 높은 수준이 요구됩니다.\n④ [옳음] 폰뱅킹 자금이체 판례는 이체 당시뿐 아니라 폰뱅킹 등록 당시 주민등록증 진정 여부, 사진·실물 대조, 본인 직접 비밀번호 등록 여부까지 종합하여 주의의무를 판단합니다.",
+        "key_concept": "인감 대조(일반인 < 인감 < 필적감정가) > 서명 대조(평면대조). 분쟁 사실 인지 지급 = 면책 불가. 폰뱅킹 = 등록 당시까지 판단."
+      },
+      {
+        "question_id": "DEP-2027-U05-014",
+        "unit": "제2편 우체국금융제도",
+        "sub_topic": "상속 개시, 법정상속 순위 및 대습상속",
+        "question_type": "사례조합형",
+        "difficulty": "상",
+        "target_time_sec": 70,
+        "stem": "예금주의 사망과 민법상 상속 순위 및 대습상속에 관한 설명으로 <보기>에서 옳은 것만을 모두 고르면?\n<보기>\nㄱ. 상속은 피상속인의 사망 사실이 가족관계등록부에 기재된 시점이 아니라 피상속인이 사망한 시점에 개시된다.\nㄴ. 친양자는 양부모의 재산을 상속하지만 친생부모의 재산은 상속할 수 없으며, 태아는 상속 순위에 관하여 이미 출생한 것으로 본다.\nㄷ. 피상속인에게 직계비속과 직계존속이 모두 없고 배우자와 형제자매가 생존해 있는 경우, 배우자와 형제자매가 공동상속인이 된다.\nㄹ. 상속인이 될 직계비속이 상속개시 전에 사망한 경우, 그 사망한 직계비속의 배우자가 재혼하여 인척관계가 소멸했더라도 대습상속권은 유지된다.",
+        "choices": [
+          "ㄱ, ㄷ",
+          "ㄴ, ㄷ, ㄹ",
+          "ㄱ, ㄴ",
+          "ㄱ, ㄴ, ㄹ"
+        ],
+        "answer_index": 2,
+        "trap_type": "유형 E(ㄱ/ㄴ/ㄷ/ㄹ 조합형) · 유형 A(상속순위·배우자 단독상속 반전) · 유형 C(대습상속 소멸 부정)",
+        "explanation": "ㄱ [옳음] 상속은 가족관계등록부 기재 시점이 아니라 피상속인이 '사망한 시점'에 개시됩니다.\nㄴ [옳음] 친양자는 양부모의 재산을 상속하되 친생부모의 재산은 상속할 수 없으며, 태아는 출생한 것으로 간주됩니다.\nㄷ [틀림] 배우자는 1순위(직계비속)·2순위(직계존속)와 공동상속하며, 1·2순위가 모두 없으면 '배우자가 단독상속'합니다. 3순위 형제자매는 직계비속·직계존속·배우자가 모두 없을 때 상속합니다. (함정: 배우자·형제자매 공동상속)\nㄹ [틀림] 사망한 직계비속의 배우자가 재혼하면 인척관계가 소멸하므로 대습상속이 불가합니다. (함정: 재혼 후에도 대습상속권 유지)\n따라서 옳은 것만을 모두 고른 정답은 ③(ㄱ, ㄴ)입니다.",
+        "key_concept": "상속 개시 = 사망 시점 / 친양자 = 친생부모 상속 불가 / 배우자 = 1·2순위와 공동, 1·2순위 없으면 단독상속(형제자매 배제) / 재혼 시 대습상속 불가."
+      },
+      {
+        "question_id": "DEP-2027-U05-015",
+        "unit": "제2편 우체국금융제도",
+        "sub_topic": "법정상속분 및 유류분 산정 계산",
+        "question_type": "계산형",
+        "difficulty": "상",
+        "target_time_sec": 75,
+        "stem": "예금주 갑이 우체국 예금 6,300만 원(다른 재산 및 채무 없음)을 남기고 사망하였다. 사망 당시 생존 가족은 배우자 을, 자녀 병·정(2명), 갑의 모친 무이다. 민법상 법정상속 순위와 상속분·유류분 기준에 따라 산정한 '배우자 을의 법정상속분'과 '자녀 병 1인의 유류분'을 순서대로 옳게 짝지은 것은?",
+        "choices": [
+          "배우자 을 2,100만 원 — 자녀 병 유류분 700만 원",
+          "배우자 을 2,700만 원 — 자녀 병 유류분 900만 원",
+          "배우자 을 2,700만 원 — 자녀 병 유류분 600만 원",
+          "배우자 을 2,100만 원 — 자녀 병 유류분 1,050만 원"
+        ],
+        "answer_index": 1,
+        "trap_type": "유형 D(다단계 수리 계산 및 조건 함정) — 2순위 직계존속 배제, 배우자 5할 가산(1.5:1), 직계비속 유류분(1/2 vs 1/3)",
+        "explanation": "1단계(상속인 확정): 1순위 직계비속(병·정)과 배우자(을)가 공동상속인이 되며, 2순위 직계존속(모친 무)은 선순위 존재로 상속에서 배제됩니다.\n2단계(법정상속분 계산): 배우자는 직계비속 상속분의 5할을 가산하므로 비율은 을(1.5) : 병(1) : 정(1) = 3 : 2 : 2 (합계 7)입니다.\n- 배우자 을의 법정상속분 = 6,300만 원 × (3/7) = 2,700만 원.\n- 자녀 병·정 각 법정상속분 = 6,300만 원 × (2/7) = 1,800만 원.\n3단계(유류분 계산): 직계비속과 배우자의 유류분은 법정상속분의 1/2(직계존속은 1/3)이므로 자녀 병 1인의 유류분 = 1,800만 원 × (1/2) = 900만 원.\n② [정답] 배우자 을 2,700만 원, 자녀 병 유류분 900만 원.\n① [오답] 2순위 모친 무까지 공동상속인에 잘못 포함(합계 4.5 = 9/2 → 을 2,100만, 병 1,400만, 유류분 700만)한 함정입니다.\n③ [오답] 직계비속의 유류분(1/2) 대신 직계존속 기준(1/3)을 잘못 적용(1,800만 × 1/3 = 600만)한 함정입니다.\n④ [오답] 배우자 5할 가산을 누락해 1:1:1로 균등 배분(각 2,100만, 유류분 1,050만)한 함정입니다.",
+        "key_concept": "선순위 있으면 후순위(2순위 모친) 배제! 배우자 1.5 : 자녀 1(5할 가산). 유류분 = 직계비속·배우자 1/2, 직계존속 1/3."
+      },
+      {
+        "question_id": "DEP-2027-U05-016",
+        "unit": "제2편 우체국금융제도",
+        "sub_topic": "상속예금 지급 실무·유증·승인포기 및 특수 사례",
+        "question_type": "개념판별형",
+        "difficulty": "상",
+        "target_time_sec": 65,
+        "stem": "상속예금의 지급 실무, 유증, 상속 승인·포기 및 특수 사례에 관한 설명으로 가장 옳지 않은 것은?",
+        "choices": [
+          "예금채권은 가분채권으로 법정상속분에 따라 분할 승계된다는 공유설이 통설이지만, 우체국은 상속재산 분할협의서 또는 공동상속인 전원의 동의 및 인감증명서가 제출되기 전까지 일부 상속인의 단독 지급 청구를 거절할 수 있으며, 적금 적립기간 중 공동상속인 1인이 적금계약을 승계할 때에도 상속인 전원 동의가 필요하다.",
+          "포괄유증은 적극재산과 소극재산(채무)을 모두 승계하지만 특정유증은 채권적 청구권만 가지며, 자필·녹음·비밀증서 유언은 가정법원의 유언검인심판서를 징구해야 한다.",
+          "상속인은 상속개시 있음을 안 날로부터 3개월 이내에 단순승인·한정승인·상속포기를 선택할 수 있고, 상속인 부존재 시에는 상속재산관리인 청산과 2년간 수색 공고, 특별연고자 분여를 거쳐 국고에 귀속되며, 외국인 피상속인의 만기 도래 예금은 채권자 불확지 변제공탁으로 처리한다.",
+          "우체국이 예금주의 사망 사실을 모르고 선의·무과실로 지급한 경우에도 사망과 동시에 상속이 개시되었으므로 채권의 준점유자에 대한 변제로 면책될 수 없다."
+        ],
+        "answer_index": 3,
+        "trap_type": "유형 C(면책 예외 부정) — 사망 사실 모르고 선의·무과실 지급 시 준점유자 변제 면책 부정",
+        "explanation": "① [옳음] 예금채권의 공유설에도 불구하고 우체국은 분할협의서 또는 공동상속인 전원의 동의 및 인감증명서 제출 전까지 단독 지급 청구를 거절할 수 있으며, 적금 적립기간 중 사망 시 공동상속인 1인의 적금계약 승계에도 상속인 전원 동의가 필요합니다.\n② [옳음] 포괄유증(적극+소극재산 모두 승계)과 특정유증(채권적 청구권만 보유)의 구별 및 공정증서·법원 검인 구수증서 외 자필·녹음·비밀증서의 유언검인심판서 징구 내용이 정확합니다.\n③ [옳음] 상속 승인·포기 기한(안 날로부터 3개월 이내), 상속인 부존재 절차(2년간 수색 공고 → 특별연고자 분여 → 국고 귀속), 외국인 피상속인(본국법 원칙, 만기 도래 예금은 채권자 불확지 변제공탁)이 모두 정확합니다.\n④ [틀림·정답] 예금주의 사망 사실을 모르고 지급한 경우라도 금융회사가 선의·무과실이면 '채권의 준점유자에 대한 변제'로 면책됩니다. (함정: '~면책될 수 없다')",
+        "key_concept": "공동상속 = 전원 동의·인감증명서 전 단독 지급 거절 가능 / 승인·포기 3개월 / 사망 사실 모르고 선의·무과실 지급 = 준점유자 변제로 면책!"
+      },
+      {
+        "question_id": "DEP-2027-U05-017",
+        "unit": "제2편 우체국금융제도",
+        "sub_topic": "예금채권의 양도와 질권설정",
+        "question_type": "사례조합형",
+        "difficulty": "상",
+        "target_time_sec": 70,
+        "stem": "예금채권의 양도 및 질권설정에 관한 설명으로 <보기>에서 옳은 것만을 모두 고르면?\n<보기>\nㄱ. 예금거래기본약관상 양도금지특약이 있더라도 법원의 전부명령은 양도금지특약 유무와 무관하게 유효하다.\nㄴ. 입출금이 자유로운 예금도 우체국의 승낙을 얻으면 제3자 질권설정이 가능하다.\nㄷ. 질권설정된 예금만 만기가 도래하고 피담보채권은 아직 변제기가 도래하지 않은 경우, 질권자는 직접 지급을 청구할 수 없고 변제금액의 공탁을 청구할 수 있다.\nㄹ. 피담보채권만 만기가 도래하고 예금은 만기 전인 경우, 질권자는 예금계약 당사자가 아니므로 중도해지권이 없어 예금주의 동의(위임장)가 있어야 중도해지 지급이 가능하다.",
+        "choices": [
+          "ㄱ, ㄴ",
+          "ㄱ, ㄷ, ㄹ",
+          "ㄴ, ㄷ",
+          "ㄱ, ㄴ, ㄷ, ㄹ"
+        ],
+        "answer_index": 1,
+        "trap_type": "유형 E(ㄱ/ㄴ/ㄷ/ㄹ 조합형) · 유형 C(금지 예외 조작) — 입출금 자유 예금 질권설정 불가, 전부명령 예외, 질권자 공탁·중도해지 제한",
+        "explanation": "ㄱ [옳음] 예금거래기본약관상 양도금지특약 위반 양도는 무효이지만, 법원의 전부명령은 양도금지특약 유무와 무관하게 유효합니다.\nㄴ [틀림] 입출금이 자유로운 예금은 질권설정이 불가합니다. (함정: 승낙 얻으면 가능)\nㄷ [옳음] 질권자의 직접청구는 피담보채권과 질권설정 예금채권 '모두' 변제기가 도래해야 가능하며, 예금만 만기 도래 시 질권자는 변제금액의 공탁을 청구할 수 있습니다(질권은 공탁금 위에 존속).\nㄹ [옳음] 피담보채권만 만기 도래 시 질권자는 예금계약 당사자가 아니므로 중도해지권이 없어, 예금주의 동의(위임장)가 있어야 중도해지 지급이 가능합니다.\n따라서 옳은 것만을 모두 고른 정답은 ②(ㄱ, ㄷ, ㄹ)입니다.",
+        "key_concept": "전부명령 = 양도금지특약 무관 유효 / 입출금 자유 예금 = 질권설정 불가 / 예금만 만기 = 공탁 청구 / 피담보만 만기 = 질권자 중도해지권 없음(예금주 동의 필요)."
+      },
+      {
+        "question_id": "DEP-2027-U05-018",
+        "unit": "제2편 우체국금융제도",
+        "sub_topic": "압류 효력발생·진술최고서·추심명령 vs 전부명령·체납처분압류",
+        "question_type": "비교판별형",
+        "difficulty": "상",
+        "target_time_sec": 65,
+        "stem": "예금에 대한 압류 및 환가(추심명령·전부명령·체납처분압류)에 관한 설명으로 가장 옳은 것은?",
+        "choices": [
+          "추심명령은 제3채무자에게 송달된 때 즉시 효력이 발생하여 확정 여부 확인이 불요하지만, 전부명령은 즉시항고가 허용되어 확정되어야 효력이 발생하므로 지급 시 법원 발급 확정증명원을 반드시 확인해야 한다.",
+          "압류의 효력은 압류결정문이 제3채무자(우체국) 본점에 송달된 시점이 아니라 계좌 개설 지점으로 이첩되어 접수된 시점에 발생한다.",
+          "압류명령에 진술최고서가 첨부된 경우 제3채무자는 송달일로부터 1개월 이내에 법원에 진술서를 제출해야 한다.",
+          "국세징수법에 따른 체납처분압류는 압류통지서 송달 시 지급금지·처분금지 효력만 발생하며, 추심권 효력은 별도의 법원 추심명령을 받아야 발생한다."
+        ],
+        "answer_index": 0,
+        "trap_type": "유형 A(시점 반전) · 유형 B(기한 숫자 치환) · 유형 C(효력 축소) — 추심 vs 전부명령, 본점 송달 기준, 진술최고서 1주일, 체납처분압류 추심권",
+        "explanation": "① [정답] 추심명령은 제3채무자에게 송달된 때 즉시 효력이 발생하여 확정 여부 확인이 불요하지만, 전부명령은 즉시항고가 허용되어 확정되어야 효력이 발생(확정 시 송달 시점에 소급)하므로 지급 시 법원 발급 확정증명원을 반드시 확인해야 합니다.\n② [오답] 압류의 효력은 결정문이 제3채무자(우체국)에 송달된 때 발생하며, 본점 송달 시에는 지점 이첩 시가 아니라 '본점 접수 시점'이 기준입니다. (함정: 본점 접수 ↔ 지점 이첩)\n③ [오답] 진술최고서가 첨부된 경우 송달일로부터 '1주일 이내'에 법원에 진술서를 제출해야 합니다. (함정: 1주일 ↔ 1개월)\n④ [오답] 국세징수법상 체납처분압류는 압류통지서 송달 시 지급금지·처분금지뿐 아니라 '추심권 효력까지 포함'(압류+추심을 합한 성격)합니다. (함정: 별도 법원 추심명령 필요)",
+        "key_concept": "압류 효력 = 본점 접수 시점 / 진술최고서 = 송달일로부터 1주일 / 추심 = 송달 즉시(확정 불요) vs 전부 = 확정증명원 필수 / 체납처분압류 = 압류+추심."
+      },
+      {
+        "question_id": "DEP-2027-U05-019",
+        "unit": "제2편 우체국금융제도",
+        "sub_topic": "복수 예금계좌 압류 시 계좌 특정 유효성 판정",
+        "question_type": "계산형",
+        "difficulty": "중",
+        "target_time_sec": 65,
+        "stem": "채무자 갑은 우체국에 보통예금 470만 원, 정기예금 880만 원, 정기적금 350만 원의 3개 계좌를 보유하고 있다. 각 압류명령의 효력(예금계좌 특정 여부)에 관한 판정으로 가장 옳은 것은? (단, 이자 및 세금은 고려하지 않는다.)",
+        "choices": [
+          "집행채권 총액이 1,650만 원이고 별도의 계좌 특정 기준을 기재하지 않은 압류명령은 예금총액에 근접하므로 유효하다.",
+          "집행채권 총액이 1,400만 원이면서 '계약일이 오래된 계좌 순'이라는 특정 기준을 기재한 압류명령은 집행채권 총액이 예금총액보다 작으므로 무조건 무효이다.",
+          "집행채권 총액이 1,700만 원이고 별도의 계좌 특정 기준을 기재하지 않은 압류명령은 집행채권 총액이 예금총액 이상이므로 유효하다.",
+          "집행채권 총액이 2,000만 원이고 별도의 계좌 특정 기준을 기재하지 않은 압류명령은 복수 계좌에 대한 압류이므로 특정 불가로 무효이다."
+        ],
+        "answer_index": 2,
+        "trap_type": "유형 D(수리 합산 및 조건 판정) · 유형 C(특정 기준 예외 부정) — 예금총액(1,700만 원) 합산과 집행채권 총액 비교",
+        "explanation": "먼저 갑의 예금총액을 합산하면 470만 원 + 880만 원 + 350만 원 = 1,700만 원입니다.\n여러 계좌라도 '집행채권 총액 ≥ 예금총액'이면 유효하며, '집행채권 총액 < 예금총액'이면 특정 불가로 원칙적 무효이지만 '계약일 오래된 순' 등 특정 기준을 기재한 경우에는 유효합니다.\n① [오답] 집행채권 총액(1,650만 원) < 예금총액(1,700만 원)이고 특정 기준도 없으므로 특정 불가로 원칙적 무효입니다.\n② [오답] 집행채권 총액(1,400만 원) < 예금총액(1,700만 원)이더라도 '계약일이 오래된 계좌 순'과 같은 특정 기준을 기재하면 유효합니다. (함정: 무조건 무효)\n③ [정답] 집행채권 총액(1,700만 원) ≥ 예금총액(1,700만 원)이므로 별도의 특정 기준 기재 없이도 유효합니다.\n④ [오답] 여러 계좌라도 집행채권 총액(2,000만 원) ≥ 예금총액(1,700만 원)이므로 유효합니다.",
+        "key_concept": "복수 계좌 압류 특정: 집행채권 총액 ≥ 예금총액(470+880+350=1,700만) → 유효 / 미만이면 원칙적 무효(단, '계약일 오래된 순' 등 특정 기준 기재 시 유효)."
+      },
+      {
+        "question_id": "DEP-2027-U05-020",
+        "unit": "제2편 우체국금융제도",
+        "sub_topic": "우체국예금 소멸시효·휴면예금 최고 및 국고귀속·지원",
+        "question_type": "개념판별형",
+        "difficulty": "중",
+        "target_time_sec": 60,
+        "stem": "「우체국예금·보험에 관한 법률」상 우체국예금의 소멸시효, 휴면예금 최고 및 국고귀속에 관한 설명으로 가장 옳지 않은 것은?",
+        "choices": [
+          "일반 금융기관 예금의 소멸시효는 상사채권으로서 5년이지만, 우체국예금은 특별법 우선 원칙에 따라 「우체국예금·보험에 관한 법률」의 별도 규정이 적용된다.",
+          "입출금이 자유로운 예금은 최종거래일로부터 10년, 거치식·적립식 예금은 만기일 또는 최종거래일로부터 10년이 경과하면 휴면예금 최고 대상이 되며, 지급증서 발행 예금은 3년이 적용된다.",
+          "10년 경과 시기가 상반기이면 당해 10월 말까지, 하반기이면 다음해 4월 말까지 최고를 실시한다.",
+          "휴면예금 10년 경과에 따른 최고는 잔액 1만 원 이상 계좌에 대해 등기우편으로 발송하며, 최고 후 6개월 이내에 청구가 없으면 지급청구권이 소멸되어 국고에 귀속되고 어떠한 사유가 있더라도 다시 지급받을 수 없다."
+        ],
+        "answer_index": 3,
+        "trap_type": "유형 B(기한 숫자 치환) · 유형 C(예외 부정) — 최고 후 청구 기한(2개월 → 6개월) 및 국고귀속예금 지원(법 제24조의2) 부정",
+        "explanation": "① [옳음] 일반 금융기관(상사채권) 예금 소멸시효는 5년이나, 우체국예금은 특별법 우선 원칙에 따라 「우체국예금·보험에 관한 법률」 제24조의 별도 규정이 적용됩니다.\n② [옳음] 입출금 자유 예금(최종거래일로부터 10년), 거치식·적립식 예금(만기일 또는 최종거래일로부터 10년), 지급증서 발행 예금(3년) 구분이 정확합니다.\n③ [옳음] 10년 경과 시 상반기 경과는 당해 10월 말까지, 하반기 경과는 다음해 4월 말까지 최고를 실시합니다.\n④ [틀림·정답] 잔액 1만 원 이상 등기우편 최고까지는 맞지만, 지급청구권 소멸·국고 귀속 기한은 최고 후 6개월이 아니라 '2개월' 내 청구 없을 때입니다. 또한 법 제24조의2에 따라 의식불명, 사망으로 인한 상속인 미인지 등 정당한 사유가 있는 경우 청구 시 국고 귀속된 금액 한도에서 지급받을 수 있습니다. (함정: 2개월 ↔ 6개월, 정당한 사유 예외 부정)",
+        "key_concept": "우체국예금(특별법 우선): 10년(지급증서 3년) → 상반기 10월 말/하반기 다음해 4월 말 최고(1만 원 이상 등기우편) → 2개월 내 미청구 시 국고 귀속(법 제24조의2 정당한 사유 시 지급 가능)."
+      }
+    ];
+    /* ===================== [데이터 영역 끝] ===================== */
+
+    (function () {
+      const CIRCLED = ["①", "②", "③", "④"];
+      const THEME_KEY = "dep_quiz_theme_pref";
+
+      const state = {
+        mode: "all", // "all" | "wrong"
+        currentIndex: 0,
+        allAnswers: {}, // question_id -> selectedIndex
+        wrongAnswers: {}, // question_id -> selectedIndex (current retry session)
+        wrongIds: loadWrongIds(),
+        wrongSessionIds: [], // snapshot list while studying wrong tab
+        allTimes: {}, // question_id -> elapsed seconds
+        wrongTimes: {}, // question_id -> elapsed seconds
+        showSummary: false,
+        questionStartAt: Date.now(),
+        timerHandle: null,
+        removedOnThisRetry: {} // question_id -> true if auto-removed after getting right in wrong tab
+      };
+
+      const el = {
+        appTitle: document.getElementById("appTitle"),
+        appSubtitle: document.getElementById("appSubtitle"),
+        themeToggle: document.getElementById("themeToggle"),
+        tabAll: document.getElementById("tabAll"),
+        tabWrong: document.getElementById("tabWrong"),
+        allCount: document.getElementById("allCount"),
+        wrongCount: document.getElementById("wrongCount"),
+        progressFill: document.getElementById("progressFill"),
+        mainContent: document.getElementById("mainContent"),
+        bottomNav: document.getElementById("bottomNav"),
+        prevBtn: document.getElementById("prevBtn"),
+        nextBtn: document.getElementById("nextBtn"),
+        jumpBtn: document.getElementById("jumpBtn"),
+        sheetBackdrop: document.getElementById("sheetBackdrop"),
+        closeSheetBtn: document.getElementById("closeSheetBtn"),
+        qGrid: document.getElementById("qGrid")
+      };
+
+      function loadWrongIds() {
+        try {
+          const raw = localStorage.getItem(QUIZ_META.storageKey);
+          const parsed = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(parsed)) return [];
+          const validIds = new Set(questions.map(q => q.question_id));
+          return parsed.filter((id, idx) => validIds.has(id) && parsed.indexOf(id) === idx);
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveWrongIds() {
+        try {
+          localStorage.setItem(QUIZ_META.storageKey, JSON.stringify(state.wrongIds));
+        } catch (e) {
+          // private mode 등 localStorage 제한 시 무시
+        }
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        el.themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch (e) {}
+      }
+
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(THEME_KEY);
+        } catch (e) {}
+        if (saved === "dark" || saved === "light") {
+          applyTheme(saved);
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          applyTheme(prefersDark ? "dark" : "light");
+        }
+      }
+
+      function getQuestionById(id) {
+        return questions.find(q => q.question_id === id);
+      }
+
+      function getActiveList() {
+        if (state.mode === "all") return questions;
+        return state.wrongSessionIds.map(getQuestionById).filter(Boolean);
+      }
+
+      function getAnswerMap() {
+        return state.mode === "all" ? state.allAnswers : state.wrongAnswers;
+      }
+
+      function getTimeMap() {
+        return state.mode === "all" ? state.allTimes : state.wrongTimes;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function parseStem(stem) {
+        const marker = "\n<보기>\n";
+        const idx = stem.indexOf(marker);
+        if (idx === -1) {
+          return { main: stem, bogiLines: null };
+        }
+        const main = stem.slice(0, idx).trim();
+        const bogiText = stem.slice(idx + marker.length).trim();
+        const bogiLines = bogiText.split("\n").map(line => line.trim()).filter(Boolean);
+        return { main, bogiLines };
+      }
+
+      function formatSeconds(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        if (m === 0) return `${r}초`;
+        return `${m}분 ${String(r).padStart(2, "0")}초`;
+      }
+
+      function difficultyClass(diff) {
+        if (diff === "상") return "diff-high";
+        if (diff === "하") return "diff-low";
+        return "diff-mid";
+      }
+
+      function stopTimer() {
+        if (state.timerHandle) {
+          clearInterval(state.timerHandle);
+          state.timerHandle = null;
+        }
+      }
+
+      function startTimerForCurrent() {
+        stopTimer();
+        const list = getActiveList();
+        if (state.showSummary || list.length === 0) return;
+        const q = list[state.currentIndex];
+        if (!q) return;
+        const answers = getAnswerMap();
+        if (answers[q.question_id] !== undefined) return;
+
+        state.questionStartAt = Date.now();
+        state.timerHandle = setInterval(() => {
+          const pill = document.getElementById("timerPill");
+          if (!pill) return;
+          const elapsed = Math.floor((Date.now() - state.questionStartAt) / 1000);
+          pill.textContent = `⏱ ${elapsed}초 / 목표 ${q.target_time_sec}초`;
+          pill.classList.toggle("over", elapsed > q.target_time_sec);
+        }, 500);
+      }
+
+      function updateHeaderCounts() {
+        el.allCount.textContent = questions.length;
+        el.wrongCount.textContent = state.wrongIds.length;
+        el.tabAll.classList.toggle("active", state.mode === "all");
+        el.tabAll.setAttribute("aria-selected", String(state.mode === "all"));
+        el.tabWrong.classList.toggle("active", state.mode === "wrong");
+        el.tabWrong.setAttribute("aria-selected", String(state.mode === "wrong"));
+
+        const list = getActiveList();
+        const answers = getAnswerMap();
+        const answeredCount = list.filter(q => answers[q.question_id] !== undefined).length;
+        const pct = list.length === 0 ? 0 : Math.round((answeredCount / list.length) * 100);
+        el.progressFill.style.width = `${pct}%`;
+      }
+
+      function renderExplanationHtml(q, selectedIdx) {
+        const isCorrect = selectedIdx === q.answer_index;
+        const isSaved = state.wrongIds.includes(q.question_id);
+        const autoRemoved = state.mode === "wrong" && isCorrect && state.removedOnThisRetry[q.question_id];
+
+        let bannerText = isCorrect
+          ? "정답입니다!"
+          : `오답입니다 · 정답은 ${CIRCLED[q.answer_index]}번`;
+        if (autoRemoved && !isSaved) {
+          bannerText = "정답! 오답노트에서 자동 제거됨";
+        } else if (!isCorrect && state.mode === "all" && isSaved) {
+          bannerText = `오답 (오답노트 자동 저장됨) · 정답 ${CIRCLED[q.answer_index]}번`;
+        }
+
+        const bookmarkLabel = isSaved ? "오답노트 빼기" : "오답노트 담기";
+        const expLines = q.explanation.split("\n").map(line => line.trim()).filter(Boolean);
+        const expHtml = expLines.map(line => {
+          let cls = "exp-line";
+          if (line.includes("[정답]") || line.includes("[옳음]") || line.includes("옳음]")) {
+            cls += " is-ok";
+          } else if (line.includes("[오답") || line.includes("[틀림") || line.includes("틀림]")) {
+            cls += " is-no";
+          }
+          return `<div class="${cls}">${escapeHtml(line)}</div>`;
+        }).join("");
+
+        return `
+          <section class="explanation-box" aria-live="polite">
+            <div class="result-banner ${isCorrect ? "correct" : "wrong"}">
+              <span>${escapeHtml(bannerText)}</span>
+              <button type="button" class="bookmark-btn ${isSaved ? "saved" : ""}" id="toggleWrongBtn">
+                ${isSaved ? "★ " : "☆ "}${bookmarkLabel}
+              </button>
+            </div>
+            <div class="trap-box">
+              <span class="trap-label">함정 유형 · 핵심 함정 키워드</span>
+              ${escapeHtml(q.trap_type)}
+            </div>
+            <h3 class="exp-section-title">상세 해설 (정답 근거 및 오답 이유)</h3>
+            <div class="exp-lines">${expHtml}</div>
+            <div class="key-concept-box">
+              <div class="key-concept-title">핵심 한 줄 암기</div>
+              ${escapeHtml(q.key_concept)}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderSummary() {
+        stopTimer();
+        const list = getActiveList();
+        const answers = getAnswerMap();
+        const times = getTimeMap();
+
+        let correctCount = 0;
+        let answeredCount = 0;
+        let totalTime = 0;
+
+        list.forEach(q => {
+          const sel = answers[q.question_id];
+          if (sel !== undefined) {
+            answeredCount += 1;
+            if (sel === q.answer_index) correctCount += 1;
+          }
+          if (times[q.question_id] !== undefined) {
+            totalTime += times[q.question_id];
+          }
+        });
+
+        const wrongNow = answeredCount - correctCount;
+        const rate = list.length > 0 ? Math.round((correctCount / list.length) * 100) : 0;
+        const modeTitle = state.mode === "all" ? "전체 20문항 풀이 완료!" : "오답노트 재풀이 완료!";
+
+        el.mainContent.innerHTML = `
+          <div class="state-card">
+            <div class="state-emoji">${rate >= 80 ? "🎉" : rate >= 50 ? "💪" : "📚"}</div>
+            <h2 class="state-title">${modeTitle}</h2>
+            <p class="state-desc">
+              ${answeredCount < list.length
+                ? `총 ${list.length}문항 중 ${answeredCount}문항을 풀었습니다. 미풀이 문항도 확인해 보세요.`
+                : `수고하셨습니다! 아래 성적과 오답노트를 확인하고 약점을 집중 복습하세요.`}
+              <br/>총 소요 시간: <strong>${formatSeconds(totalTime)}</strong>
+            </p>
+            <div class="stat-grid">
+              <div class="stat-item">
+                <div class="stat-value ok-val">${correctCount}/${list.length}</div>
+                <div class="stat-label">정답 수</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">${rate}%</div>
+                <div class="stat-label">정답률</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value wrong-val">${state.wrongIds.length}</div>
+                <div class="stat-label">오답노트</div>
+              </div>
+            </div>
+            <div class="btn-stack">
+              ${state.wrongIds.length > 0
+                ? `<button type="button" class="primary-btn" id="retryWrongFromSummary">틀린 문제만 다시 풀기 (${state.wrongIds.length}문항)</button>`
+                : ""}
+              <button type="button" class="secondary-btn" id="restartModeBtn">
+                ${state.mode === "all" ? "전체 문제 처음부터 다시 풀기" : "전체 풀기 탭으로 돌아가기"}
+              </button>
+              ${wrongNow === 0 && answeredCount === list.length && state.mode === "wrong"
+                ? `<div style="font-size: 13px; color: var(--correct); font-weight: 700; margin-top: 4px;">이번 재풀이에서 모든 문제를 맞혔습니다!</div>`
+                : ""}
+            </div>
+          </div>
+        `;
+
+        el.bottomNav.classList.add("hidden");
+
+        const retryBtn = document.getElementById("retryWrongFromSummary");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", () => switchMode("wrong"));
+        }
+        document.getElementById("restartModeBtn").addEventListener("click", () => {
+          if (state.mode === "all") {
+            state.allAnswers = {};
+            state.allTimes = {};
+            state.currentIndex = 0;
+            state.showSummary = false;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            switchMode("all");
+          }
+        });
+      }
+
+      function renderEmptyWrongState() {
+        stopTimer();
+        el.bottomNav.classList.add("hidden");
+        el.mainContent.innerHTML = `
+          <div class="state-card">
+            <div class="state-emoji">✨</div>
+            <h2 class="state-title">저장된 오답이 없습니다</h2>
+            <p class="state-desc">
+              [전체 풀기] 탭에서 문제를 풀고 틀리면 자동으로 이 오답노트에 저장됩니다.<br/>
+              맞힌 문제도 해설 화면의 <strong>☆ 오답노트 담기</strong> 버튼으로 직접 추가할 수 있습니다.
+            </p>
+            <button type="button" class="primary-btn" id="goAllBtn">전체 문제 풀러 가기</button>
+          </div>
+        `;
+        document.getElementById("goAllBtn").addEventListener("click", () => switchMode("all"));
+      }
+
+      function render() {
+        updateHeaderCounts();
+
+        if (state.showSummary) {
+          renderSummary();
+          return;
+        }
+
+        const list = getActiveList();
+        if (state.mode === "wrong" && list.length === 0) {
+          renderEmptyWrongState();
+          return;
+        }
+
+        el.bottomNav.classList.remove("hidden");
+
+        if (state.currentIndex >= list.length) {
+          state.currentIndex = Math.max(0, list.length - 1);
+        }
+
+        const q = list[state.currentIndex];
+        const answers = getAnswerMap();
+        const times = getTimeMap();
+        const selectedIdx = answers[q.question_id];
+        const isAnswered = selectedIdx !== undefined;
+        const parsed = parseStem(q.stem);
+        const savedElapsed = times[q.question_id];
+
+        const wrongToolbarHtml = state.mode === "wrong"
+          ? `
+            <div class="wrong-toolbar">
+              <span>오답 재풀이 모드 · 현재 저장 ${state.wrongIds.length}문항</span>
+              <button type="button" class="text-action-btn" id="clearWrongAllBtn">오답 전체 비우기</button>
+            </div>
+          `
+          : "";
+
+        const bogiHtml = parsed.bogiLines
+          ? `
+            <div class="bogi-box">
+              <span class="bogi-title">&lt;보 기&gt;</span>
+              ${parsed.bogiLines.map(line => `<div class="bogi-line">${escapeHtml(line)}</div>`).join("")}
+            </div>
+          `
+          : "";
+
+        const choicesHtml = q.choices.map((text, idx) => {
+          let cls = "choice-btn";
+          let mark = "";
+          if (isAnswered) {
+            if (idx === q.answer_index) {
+              cls += " is-correct";
+              mark = "✓";
+            } else if (idx === selectedIdx) {
+              cls += " is-wrong";
+              mark = "✕";
+            } else {
+              cls += " is-dimmed";
+            }
+          }
+          return `
+            <button type="button" class="${cls}" data-choice="${idx}" ${isAnswered ? "disabled" : ""}>
+              <span class="choice-num">${CIRCLED[idx]}</span>
+              <span class="choice-text">${escapeHtml(text)}</span>
+              ${mark ? `<span class="choice-mark">${mark}</span>` : ""}
+            </button>
+          `;
+        }).join("");
+
+        const timerText = isAnswered
+          ? `⏱ ${savedElapsed !== undefined ? savedElapsed : 0}초 / 목표 ${q.target_time_sec}초`
+          : `⏱ 0초 / 목표 ${q.target_time_sec}초`;
+        const timerOver = isAnswered && savedElapsed > q.target_time_sec;
+
+        el.mainContent.innerHTML = `
+          ${wrongToolbarHtml}
+          <article class="card">
+            <div class="meta-row">
+              <div class="chip-group">
+                <span class="chip type">${escapeHtml(q.question_type)}</span>
+                <span class="chip ${difficultyClass(q.difficulty)}">난이도 ${escapeHtml(q.difficulty)}</span>
+              </div>
+              <span class="timer-pill ${timerOver ? "over" : ""}" id="timerPill">${timerText}</span>
+            </div>
+            <div class="q-number-line">
+              <span class="q-index-label">Q${String(state.currentIndex + 1).padStart(2, "0")} · ${escapeHtml(q.question_id)}</span>
+              <span class="q-subtopic">${escapeHtml(q.sub_topic)}</span>
+            </div>
+            <p class="stem">${escapeHtml(parsed.main)}</p>
+            ${bogiHtml}
+            <div class="choices" role="group" aria-label="선지 선택">
+              ${choicesHtml}
+            </div>
+          </article>
+          ${isAnswered ? renderExplanationHtml(q, selectedIdx) : ""}
+        `;
+
+        // Navigation buttons
+        el.prevBtn.disabled = state.currentIndex === 0;
+        el.jumpBtn.textContent = `${state.currentIndex + 1} / ${list.length}`;
+        el.nextBtn.textContent = state.currentIndex === list.length - 1 ? "결과 보기" : "다음 →";
+
+        // Attach choice listeners
+        el.mainContent.querySelectorAll(".choice-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-choice"));
+            handleAnswer(q, idx);
+          });
+        });
+
+        // Attach wrong-note toggle listener
+        const toggleBtn = document.getElementById("toggleWrongBtn");
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            const exists = state.wrongIds.includes(q.question_id);
+            if (exists) {
+              state.wrongIds = state.wrongIds.filter(id => id !== q.question_id);
+            } else {
+              state.wrongIds = [...state.wrongIds, q.question_id];
+            }
+            saveWrongIds();
+            render();
+          });
+        }
+
+        // Attach clear-all wrong button
+        const clearBtn = document.getElementById("clearWrongAllBtn");
+        if (clearBtn) {
+          clearBtn.addEventListener("click", () => {
+            if (!confirm("저장된 오답노트를 모두 비울까요?")) return;
+            state.wrongIds = [];
+            state.wrongSessionIds = [];
+            state.wrongAnswers = {};
+            state.wrongTimes = {};
+            state.removedOnThisRetry = {};
+            state.currentIndex = 0;
+            saveWrongIds();
+            render();
+          });
+        }
+
+        if (!isAnswered) {
+          startTimerForCurrent();
+        } else {
+          stopTimer();
+        }
+      }
+
+      function handleAnswer(q, selectedIdx) {
+        const answers = getAnswerMap();
+        if (answers[q.question_id] !== undefined) return;
+
+        const times = getTimeMap();
+        const elapsed = Math.max(1, Math.round((Date.now() - state.questionStartAt) / 1000));
+        times[q.question_id] = elapsed;
+        answers[q.question_id] = selectedIdx;
+        stopTimer();
+
+        const isCorrect = selectedIdx === q.answer_index;
+        if (!isCorrect) {
+          if (!state.wrongIds.includes(q.question_id)) {
+            state.wrongIds = [...state.wrongIds, q.question_id];
+            saveWrongIds();
+          }
+          delete state.removedOnThisRetry[q.question_id];
+        } else if (state.mode === "wrong" && state.wrongIds.includes(q.question_id)) {
+          // 오답노트 탭에서 맞힌 경우 자동 제거 (단, 해설은 유지하고 수동 복원 버튼 제공)
+          state.wrongIds = state.wrongIds.filter(id => id !== q.question_id);
+          state.removedOnThisRetry[q.question_id] = true;
+          saveWrongIds();
+        }
+
+        render();
+      }
+
+      function switchMode(newMode) {
+        stopTimer();
+        state.mode = newMode;
+        state.currentIndex = 0;
+        state.showSummary = false;
+
+        if (newMode === "wrong") {
+          state.wrongSessionIds = [...state.wrongIds];
+          state.wrongAnswers = {};
+          state.wrongTimes = {};
+          state.removedOnThisRetry = {};
+        }
+
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function openSheet() {
+        const list = getActiveList();
+        if (list.length === 0) return;
+        const answers = getAnswerMap();
+
+        el.qGrid.innerHTML = list.map((q, idx) => {
+          const sel = answers[q.question_id];
+          let cls = "q-cell";
+          if (idx === state.currentIndex && !state.showSummary) cls += " current";
+          if (sel !== undefined) {
+            cls += sel === q.answer_index ? " correct" : " wrong";
+          }
+          if (state.wrongIds.includes(q.question_id)) cls += " saved";
+          return `<button type="button" class="${cls}" data-jump="${idx}">${idx + 1}</button>`;
+        }).join("");
+
+        el.qGrid.querySelectorAll(".q-cell").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.currentIndex = Number(btn.getAttribute("data-jump"));
+            state.showSummary = false;
+            closeSheet();
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+
+        el.sheetBackdrop.classList.add("open");
+      }
+
+      function closeSheet() {
+        el.sheetBackdrop.classList.remove("open");
+      }
+
+      // Wire static controls
+      el.appTitle.textContent = QUIZ_META.title;
+      el.appSubtitle.textContent = QUIZ_META.subtitle;
+      document.title = `${QUIZ_META.title} · 기출유형 ${questions.length}제`;
+
+      el.themeToggle.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      el.tabAll.addEventListener("click", () => switchMode("all"));
+      el.tabWrong.addEventListener("click", () => switchMode("wrong"));
+
+      el.prevBtn.addEventListener("click", () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex -= 1;
+          state.showSummary = false;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      el.nextBtn.addEventListener("click", () => {
+        const list = getActiveList();
+        if (state.currentIndex < list.length - 1) {
+          state.currentIndex += 1;
+          state.showSummary = false;
+        } else {
+          state.showSummary = true;
+        }
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      el.jumpBtn.addEventListener("click", openSheet);
+      el.closeSheetBtn.addEventListener("click", closeSheet);
+      el.sheetBackdrop.addEventListener("click", (e) => {
+        if (e.target === el.sheetBackdrop) closeSheet();
+      });
+
+      initTheme();
+      render();
+    })();
+  </script>
+</body>
+</html>
