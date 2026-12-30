@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="예금일반 O/X" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>예금일반 제2편 제7장 · 전 범위 O/X 퀴즈 60제</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-muted: #f0f3f8;
+      --surface-accent: #eef4ff;
+      --text: #161b26;
+      --text-secondary: #525d73;
+      --text-muted: #768299;
+      --border: #dfe5f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #e8f0fe;
+      --correct: #0f9d58;
+      --correct-bg: #e7f6ee;
+      --correct-border: #34a853;
+      --wrong: #dc2626;
+      --wrong-bg: #fdecec;
+      --wrong-border: #ef4444;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #f59e0b;
+      --ox-o: #2563eb;
+      --ox-x: #dc2626;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --header-bg: rgba(244, 246, 250, 0.92);
+      --footer-bg: rgba(255, 255, 255, 0.95);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0e1117;
+      --surface: #171c26;
+      --surface-muted: #1f2633;
+      --surface-accent: #1a263f;
+      --text: #eef2f9;
+      --text-secondary: #b4bfd3;
+      --text-muted: #8895ad;
+      --border: #2a3344;
+      --primary: #4f8cff;
+      --primary-hover: #6da0ff;
+      --primary-soft: #1b2c4e;
+      --correct: #34d399;
+      --correct-bg: #0f2c22;
+      --correct-border: #10b981;
+      --wrong: #f87171;
+      --wrong-bg: #321619;
+      --wrong-border: #ef4444;
+      --amber: #fbbf24;
+      --amber-bg: #31250e;
+      --amber-border: #d97706;
+      --ox-o: #60a5fa;
+      --ox-x: #f87171;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      --header-bg: rgba(14, 17, 23, 0.92);
+      --footer-bg: rgba(23, 28, 38, 0.96);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--bg);
+    }
+
+    /* Sticky Top Header & Tabs */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 16px 12px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-muted);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      min-height: 40px;
+      padding: 6px 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-count {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tab-btn.wrong-tab .tab-count {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+    }
+
+    .progress-track {
+      height: 5px;
+      background: var(--surface-muted);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Main Scroll Area */
+    .content {
+      flex: 1;
+      padding: 14px 16px calc(112px + env(safe-area-inset-bottom));
+    }
+
+    .wrong-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--wrong-bg);
+      border: 1px solid var(--wrong-border);
+      font-size: 13px;
+      color: var(--wrong);
+      font-weight: 600;
+    }
+
+    .text-action-btn {
+      border: 1px solid currentColor;
+      background: var(--surface);
+      color: var(--wrong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .chip.type {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+    }
+
+    .chip.diff-high {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border-color: transparent;
+    }
+
+    .chip.diff-mid {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: transparent;
+    }
+
+    .chip.diff-low {
+      background: var(--correct-bg);
+      color: var(--correct);
+      border-color: transparent;
+    }
+
+    .timer-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      background: var(--surface-muted);
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .timer-pill.over {
+      color: var(--wrong);
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .q-number-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-index-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .q-subtopic {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .stem {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -0.015em;
+      margin: 0;
+      word-break: keep-all;
+    }
+
+    /* Large Thumb-Friendly O / X Buttons */
+    .ox-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .ox-btn {
+      position: relative;
+      min-height: 116px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ox-btn:active:not(:disabled) {
+      transform: scale(0.965);
+    }
+
+    .ox-btn.ox-o:hover:not(:disabled),
+    .ox-btn.ox-o:active:not(:disabled) {
+      border-color: var(--ox-o);
+      background: var(--surface-accent);
+    }
+
+    .ox-btn.ox-x:hover:not(:disabled),
+    .ox-btn.ox-x:active:not(:disabled) {
+      border-color: var(--ox-x);
+      background: var(--wrong-bg);
+    }
+
+    .ox-symbol {
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .ox-btn.ox-o .ox-symbol {
+      color: var(--ox-o);
+    }
+
+    .ox-btn.ox-x .ox-symbol {
+      color: var(--ox-x);
+    }
+
+    .ox-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .ox-badge {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .ox-btn.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.16);
+    }
+
+    .ox-btn.is-correct .ox-symbol,
+    .ox-btn.is-correct .ox-label {
+      color: var(--correct);
+    }
+
+    .ox-btn.is-correct .ox-badge {
+      background: var(--correct);
+      color: #ffffff;
+    }
+
+    .ox-btn.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.16);
+    }
+
+    .ox-btn.is-wrong .ox-symbol,
+    .ox-btn.is-wrong .ox-label {
+      color: var(--wrong);
+    }
+
+    .ox-btn.is-wrong .ox-badge {
+      background: var(--wrong);
+      color: #ffffff;
+    }
+
+    .ox-btn.is-dimmed {
+      opacity: 0.52;
+    }
+
+    .ox-btn:disabled {
+      cursor: default;
+    }
+
+    /* Explanation Card */
+    .explanation-box {
+      margin-top: 16px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .result-banner.correct {
+      background: var(--correct-bg);
+      color: var(--correct);
+      border: 1px solid var(--correct-border);
+    }
+
+    .result-banner.wrong {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border: 1px solid var(--wrong-border);
+    }
+
+    .bookmark-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .bookmark-btn.saved {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border-color: var(--wrong-border);
+    }
+
+    /* Keyword Correction Box for X items */
+    .correction-box {
+      padding: 12px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .correction-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--amber);
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+
+    .correction-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .corr-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .corr-tag {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-top: 1px;
+    }
+
+    .corr-tag.bad {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+    }
+
+    .corr-tag.good {
+      background: var(--correct-bg);
+      color: var(--correct);
+    }
+
+    .corr-text-bad {
+      color: var(--wrong);
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+
+    .corr-text-good {
+      color: var(--correct);
+      font-weight: 800;
+    }
+
+    .exp-section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      margin: 0 0 8px;
+    }
+
+    .exp-body {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border-left: 3px solid var(--primary);
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .exp-body.is-ok {
+      border-left-color: var(--correct);
+    }
+
+    .exp-body.is-no {
+      border-left-color: var(--wrong);
+    }
+
+    .key-concept-box {
+      margin-top: 12px;
+      padding: 12px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      font-size: 14px;
+      line-height: 1.58;
+      word-break: keep-all;
+    }
+
+    .key-concept-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    /* Empty & Summary States */
+    .state-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .state-emoji {
+      font-size: 40px;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .state-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .state-desc {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin: 0 0 20px;
+      word-break: keep-all;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .stat-item {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 8px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .stat-value.wrong-val {
+      color: var(--wrong);
+    }
+
+    .stat-value.ok-val {
+      color: var(--correct);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .primary-btn, .secondary-btn {
+      width: 100%;
+      min-height: 52px;
+      border-radius: var(--radius-md);
+      font-size: 15.5px;
+      font-weight: 800;
+      border: none;
+      padding: 12px 16px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.985);
+      background: var(--primary-hover);
+    }
+
+    .secondary-btn {
+      background: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .secondary-btn:active {
+      transform: scale(0.985);
+    }
+
+    /* Sticky Bottom Navigation Bar (iOS Safari Safe Area) */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 520px;
+      z-index: 25;
+      background: var(--footer-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 12px;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .nav-btn.next {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .nav-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .jump-trigger {
+      min-height: 48px;
+      min-width: 92px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      padding: 0 12px;
+    }
+
+    /* Jump Drawer Modal */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 75dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .sheet-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .sheet-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .q-cell {
+      min-height: 46px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      position: relative;
+    }
+
+    .q-cell.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .q-cell.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+    }
+
+    .q-cell.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+    }
+
+    .q-cell.saved::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--wrong);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="header-row">
+        <div class="brand">
+          <div class="brand-title" id="appTitle">예금일반 제2편 제7장 · O/X</div>
+          <div class="brand-sub" id="appSubtitle">예금관련법 전 범위 O/X 60제</div>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="화면 테마 전환">🌙</button>
+      </div>
+      <div class="segmented" role="tablist" aria-label="학습 모드 선택">
+        <button type="button" class="tab-btn active" id="tabAll" role="tab" aria-selected="true">
+          <span>전체 풀기</span>
+          <span class="tab-count" id="allCount">60</span>
+        </button>
+        <button type="button" class="tab-btn wrong-tab" id="tabWrong" role="tab" aria-selected="false">
+          <span>틀린 문제만 다시 풀기</span>
+          <span class="tab-count" id="wrongCount">0</span>
+        </button>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </header>
+
+    <main class="content" id="mainContent"></main>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="문항 이동">
+      <button type="button" class="nav-btn" id="prevBtn">← 이전</button>
+      <button type="button" class="jump-trigger" id="jumpBtn" aria-label="문항 목록 열기">1 / 60</button>
+      <button type="button" class="nav-btn next" id="nextBtn">다음 →</button>
+    </nav>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet">
+      <div class="sheet-header">
+        <div class="sheet-title" id="sheetTitle">문항 한눈에 보기</div>
+        <button type="button" class="icon-btn" id="closeSheetBtn" aria-label="닫기">✕</button>
+      </div>
+      <div class="sheet-legend">
+        <span><span class="legend-dot" style="background: var(--correct);"></span>정답</span>
+        <span><span class="legend-dot" style="background: var(--wrong);"></span>오답</span>
+        <span><span class="legend-dot" style="background: var(--surface-muted); border: 1px solid var(--border);"></span>미풀이</span>
+        <span><span class="legend-dot" style="background: var(--wrong); border-radius: 999px;"></span>오답노트 저장</span>
+      </div>
+      <div class="q-grid" id="qGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       [O/X 세트 메타 정보 & 문제 데이터 영역]
+       근거 자료: docs/notes/07_예금제2편제7장.md (외부 내용 미포함)
+       총 60문항 (O 30문항 / X 30문항, 전 소주제 누락 없이 출제)
+       ========================================================================= */
+    const QUIZ_META = {
+      setId: "ox_u1_07",
+      title: "예금일반 제2편 제7장 · O/X",
+      subtitle: "예금관련법 전 범위 60제 (07_예금제2편제7장.md)",
+      storageKey: "dep_ox_wrong_u1_07"
+    };
+
+    const questions = [
+      {
+        "question_id": "DEP-OX-U07-001",
+        "section": "1. 예금자보호",
+        "sub_topic": "1-1. 예금보험의 목적과 운영 구조",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "예금보험제도는 금융회사의 영업정지나 파산 등으로 예금을 지급하지 못할 경우 예금자와 전체 금융제도의 안정성을 보호하기 위해 「예금자보호법」에 따라 운영되는 공적 보험제도로, 예금보험공사가 부보금융회사로부터 예금보험료를 받아 예금보험기금을 적립한 후 보험사고 발생 시 금융회사를 대신하여 예금보험금을 지급한다.",
+        "answer": "O",
+        "trap_type": "개념·구조 확인",
+        "correction": null,
+        "explanation": "예금보험은 「예금자보호법」에 따른 공적 보험제도이며, 예금보험공사가 평소에 부보금융회사로부터 예금보험료를 받아 예금보험기금을 적립한 뒤 보험사고 발생 시 금융회사를 대신하여 예금보험금을 지급하는 구조입니다.",
+        "key_concept": "예금보험 = 「예금자보호법」상 공적 보험제도 / 예금보험료 적립(예금보험기금) → 사고 시 예금보험금 대지급."
+      },
+      {
+        "question_id": "DEP-OX-U07-002",
+        "section": "1. 예금자보호",
+        "sub_topic": "1-1. 예금보험기금 재원 부족 시 조달 주체",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "예금보험기금의 재원이 부족할 때에는 예금보험공사가 직접 채권을 발행할 수 없으며, 부보금융회사가 공동으로 예금보험기금채권을 발행하여 재원을 조성해야 한다.",
+        "answer": "X",
+        "trap_type": "주체 반전",
+        "correction": {
+          "wrong": "예금보험공사가 직접 발행 불가 / 부보금융회사가 공동으로 발행",
+          "right": "예금보험공사가 직접 예금보험기금채권을 발행하는 등의 방법으로 재원 조성"
+        },
+        "explanation": "예금보험기금의 재원이 부족한 경우 부보금융회사가 아니라 예금보험공사가 직접 예금보험기금채권을 발행하는 등의 방법으로 재원을 조성합니다.",
+        "key_concept": "재원 부족 시 = 예금보험공사가 직접 예금보험기금채권 발행 등으로 재원 조성."
+      },
+      {
+        "question_id": "DEP-OX-U07-003",
+        "section": "1. 예금자보호",
+        "sub_topic": "1-2. 부보금융회사(예보 보호대상) 범위",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "「예금자보호법」상 예금보험공사의 보호대상인 부보금융회사에는 은행(농협은행·수협은행·외국은행 국내지점 포함), 보험회사(생명·손해), 투자매매업자·투자중개업자, 종합금융회사, 상호저축은행이 포함된다.",
+        "answer": "O",
+        "trap_type": "기관 범위 확인",
+        "correction": null,
+        "explanation": "예금보험공사 보호대상(부보금융회사)은 은행(농협은행·수협은행·외국은행 국내지점 포함), 보험회사(생명·손해), 투자매매업자·투자중개업자, 종합금융회사, 상호저축은행이며 1인당 1억 원 한도로 보호됩니다.",
+        "key_concept": "부보금융회사 = 은행(농·수협은행, 외은 국내지점 포함)·보험사(생명·손해)·증권사(투자매매·중개)·종금사·상호저축은행."
+      },
+      {
+        "question_id": "DEP-OX-U07-004",
+        "section": "1. 예금자보호",
+        "sub_topic": "1-2. 우체국예금·보험 국가 전액 보장",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우체국(우체국예금·보험)은 예금보험공사의 보호대상(부보금융회사)은 아니지만, 「우체국예금·보험에 관한 법률」 제4조에 따라 국가가 원금과 이자 전액의 지급을 책임진다.",
+        "answer": "O",
+        "trap_type": "근거·보장 범위 확인",
+        "correction": null,
+        "explanation": "우체국예금·보험은 예보 비보호 기관이나 「우체국예금·보험에 관한 법률」 제4조에 따라 국가가 원금과 이자 전액의 지급 책임을 집니다.",
+        "key_concept": "우체국(우체국예금·보험) = 예보 비보호, 「우체국예금·보험에 관한 법률」 제4조에 따른 국가 전액 보장(원금+이자 전액)."
+      },
+      {
+        "question_id": "DEP-OX-U07-005",
+        "section": "1. 예금자보호",
+        "sub_topic": "1-2. 예보 비보호(자체 기금 보호) 기관",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "농·수협 지역조합, 신용협동조합, 새마을금고의 예금은 예금보험공사가 「예금자보호법」에 따라 보호하며, 전국의 모든 지역 조합 예금을 합산하여 1인당 1억 원 한도가 적용된다.",
+        "answer": "X",
+        "trap_type": "주체·적용기준 치환",
+        "correction": {
+          "wrong": "예금보험공사가 보호 / 전국 지역 조합 합산 1억 원 적용",
+          "right": "예보 비보호 기관으로 각 관련 법률에 따른 자체 기금이 보호 / 각 지역 조합·법인별 독립하여 1억 원 적용"
+        },
+        "explanation": "농·수협 지역조합, 신용협동조합, 새마을금고는 예금보험공사 보호대상이 아니라 각 관련 법률에 따른 자체 기금으로 보호되며, 1억 원 한도는 각 지역 조합·법인별로 독립 적용됩니다.",
+        "key_concept": "농·수협 지역조합, 신협, 새마을금고 = 예보 비보호 → 자체 기금 보호(각 지역 조합·법인별 독립 1억 원)."
+      },
+      {
+        "question_id": "DEP-OX-U07-006",
+        "section": "1. 예금자보호",
+        "sub_topic": "1-2. 보호 제외 예금자",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "정부, 지방자치단체(국·공립학교 포함), 한국은행, 금융감독원, 예금보험공사, 부보금융회사가 부보금융회사에 예치한 예금도 일반 법인 예금과 동일하게 1인당 1억 원까지 보호된다.",
+        "answer": "X",
+        "trap_type": "예외 삭제",
+        "correction": {
+          "wrong": "일반 법인 예금과 동일하게 1억 원까지 보호",
+          "right": "정부·지방자치단체(국·공립학교 포함)·한국은행·금융감독원·예금보험공사·부보금융회사의 예금은 보호대상에서 제외"
+        },
+        "explanation": "정부, 지방자치단체(국·공립학교 포함), 한국은행, 금융감독원, 예금보험공사, 부보금융회사의 예금은 예금자보호 대상에서 제외됩니다.",
+        "key_concept": "보호 제외 예금자 = 정부, 지자체(국·공립학교 포함), 한국은행, 금융감독원, 예금보험공사, 부보금융회사."
+      },
+      {
+        "question_id": "DEP-OX-U07-007",
+        "section": "1. 예금자보호",
+        "sub_topic": "1-3. 은행 보호금융상품(예금·외화예금)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "은행의 보통예금·기업자유예금·별단예금·당좌예금 등 요구불예금, 정기예금·저축예금·주택청약예금·표지어음 등 저축성예금, 정기적금·주택청약부금·상호부금 등 적립식예금과 외화예금은 모두 예금보호대상 금융상품이다.",
+        "answer": "O",
+        "trap_type": "상품 분류 확인",
+        "correction": null,
+        "explanation": "은행의 요구불예금(보통·기업자유·별단·당좌예금), 저축성예금(정기예금·저축예금·주택청약예금·표지어음), 적립식예금(정기적금·주택청약부금·상호부금) 및 외화예금은 모두 예금보호대상입니다.",
+        "key_concept": "은행 보호 = 요구불·저축성(주택청약예금·표지어음 포함)·적립식(주택청약부금·상호부금 포함)·외화예금."
+      },
+      {
+        "question_id": "DEP-OX-U07-008",
+        "section": "1. 예금자보호",
+        "sub_topic": "1-3. 은행 비보호금융상품(청약저축·CD·RP·은행채)",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "은행에서 취급하는 주택청약저축과 주택청약종합저축, 양도성예금증서(CD), 환매조건부채권(RP), 은행 발행채권은 모두 은행 예금상품에 준하여 예금보험공사의 보호대상에 포함된다.",
+        "answer": "X",
+        "trap_type": "보호·비보호 치환",
+        "correction": {
+          "wrong": "모두 예금보험공사 보호대상에 포함",
+          "right": "모두 은행 비보호금융상품(주택청약저축·주택청약종합저축은 주택도시기금으로 정부 별도 관리)"
+        },
+        "explanation": "양도성예금증서(CD), 환매조건부채권(RP), 은행 발행채권은 은행의 비보호금융상품이며, 주택청약저축과 주택청약종합저축 역시 주택도시기금으로 정부가 별도 관리하므로 예금보험공사 보호대상이 아닙니다.",
+        "key_concept": "은행 비보호 = CD, RP, 은행 발행채권, 주택청약저축·주택청약종합저축(주택도시기금 정부 별도 관리)."
+      },
+      {
+        "question_id": "DEP-OX-U07-009",
+        "section": "1. 예금자보호",
+        "sub_topic": "1-3. 은행 비보호(DB형 퇴직연금·실적배당형 신탁·MMF)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "은행에서 가입한 확정급여형(DB) 퇴직연금 적립금, 특정금전신탁 등 실적배당형 신탁, 개발신탁 및 MMF·수익증권·뮤추얼펀드 등의 금융투자상품은 예금보험공사의 보호를 받는다.",
+        "answer": "X",
+        "trap_type": "보호·비보호 치환",
+        "correction": {
+          "wrong": "예금보험공사의 보호를 받음",
+          "right": "모두 은행의 비보호금융상품에 해당(원본 보전 금전신탁, DC형·IRP·중기퇴직연금 예금보호상품 운용분만 보호)"
+        },
+        "explanation": "은행의 확정급여형(DB) 퇴직연금 적립금, 특정금전신탁 등 실적배당형 신탁, 개발신탁, 그리고 금융투자상품(수익증권·뮤추얼펀드·MMF 등)은 모두 비보호금융상품입니다.",
+        "key_concept": "은행 비보호 = DB형 퇴직연금, 특정금전신탁 등 실적배당형 신탁, 개발신탁, 금융투자상품(수익증권·뮤추얼펀드·MMF)."
+      },
+      {
+        "question_id": "DEP-OX-U07-010",
+        "section": "1. 예금자보호",
+        "sub_topic": "1-3. 은행 보호(DC·IRP·중기퇴직연금·ISA·원본보전신탁)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "은행에서 예금보호대상 금융상품으로 운용되는 DC형·IRP 퇴직연금 및 중소기업퇴직연금기금 적립금, ISA 편입 상품 중 예금보호대상으로 운용되는 상품, 그리고 원본이 보전되는 금전신탁은 예금보호대상이다.",
+        "answer": "O",
+        "trap_type": "상품 요건 확인",
+        "correction": null,
+        "explanation": "예금보호대상 금융상품으로 운용되는 DC형·IRP 퇴직연금 및 중소기업퇴직연금기금 적립금, ISA 편입 상품 중 예금보호대상으로 운용되는 상품, 원본이 보전되는 금전신탁은 보호금융상품에 해당합니다.",
+        "key_concept": "은행 보호 = 예금보호상품 운용 DC·IRP·중기퇴직연금, ISA 내 예금보호상품, 원본 보전 금전신탁."
+      },
+      {
+        "question_id": "DEP-OX-U07-011",
+        "section": "1. 예금자보호",
+        "sub_topic": "1-3. 투자매매·중개업자(증권사) 보호금융상품",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "투자매매·중개업자(증권사)의 경우 증권 매수 등에 사용되지 않고 고객계좌에 현금으로 남아 있는 금액, 자기신용대주담보금·신용거래계좌 설정보증금·신용공여담보금 등의 현금 잔액, 그리고 증권금융회사가 자본시장법 제330조제1항에 따라 예탁받은 금전은 예금보호대상이다.",
+        "answer": "O",
+        "trap_type": "상품 범위 확인",
+        "correction": null,
+        "explanation": "증권사의 고객계좌 현금 잔액(증권 매수 등 미사용분), 자기신용대주담보금·신용거래계좌 설정보증금·신용공여담보금의 현금 잔액, 예금보호상품 운용 DC·IRP·ISA, 원본 보전 금전신탁, 증권금융회사의 자본시장법 제330조제1항 예탁 금전은 보호대상입니다.",
+        "key_concept": "증권사 보호 = 미사용 고객 현금 잔액, 자기신용대주담보금 등 현금 잔액, 증권금융회사 자본시장법 제330조① 예탁 금전 등."
+      },
+      {
+        "question_id": "DEP-OX-U07-012",
+        "section": "1. 예금자보호",
+        "sub_topic": "1-3. 투자매매·중개업자(증권사) 비보호금융상품",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "증권사의 청약자예수금, 제세금예수금, 유통금융대주담보금, 금현물거래예탁금, 증권사 CMA, 랩어카운트, ELS·ELB·ELW 및 초대형IB 발행어음은 고객이 예탁한 자금이므로 예금보험공사의 보호대상이다.",
+        "answer": "X",
+        "trap_type": "보호·비보호 치환",
+        "correction": {
+          "wrong": "예금보험공사의 보호대상",
+          "right": "모두 증권사의 비보호금융상품(금융투자상품, RP, DB형 퇴직연금, 증권사 발행채권도 비보호)"
+        },
+        "explanation": "증권사의 청약자예수금, 제세금예수금, 유통금융대주담보금, RP, 금현물거래예탁금, DB형 퇴직연금 적립금, 랩어카운트, ELS·ELB·ELW, 증권사 CMA, 증권사 발행채권, 초대형IB 발행어음 및 금융투자상품(수익증권·뮤추얼펀드·MMF 등)은 모두 비보호금융상품입니다.",
+        "key_concept": "증권사 비보호 = 청약자·제세금예수금, 유통금융대주담보금, 금현물예탁금, 증권사 CMA, 랩어카운트, ELS·ELB·ELW, 초대형IB 발행어음 등."
+      },
+      {
+        "question_id": "DEP-OX-U07-013",
+        "section": "1. 예금자보호",
+        "sub_topic": "1-3. 보험회사 비보호금융상품",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "보험계약자 및 보험료납부자가 법인인 보험계약, 보증보험계약, 재보험계약, 그리고 최저보증을 제외한 변액보험계약 주계약은 모두 보험업권의 예금보호대상 금융상품이다.",
+        "answer": "X",
+        "trap_type": "보호·비보호 치환",
+        "correction": {
+          "wrong": "보험업권 예금보호대상 금융상품",
+          "right": "모두 보험회사의 비보호금융상품(DB형 퇴직연금 적립금도 비보호)"
+        },
+        "explanation": "보험계약자 및 보험료납부자가 법인인 보험계약, 보증보험계약, 재보험계약, 변액보험계약 주계약(최저보증 제외), DB형 퇴직연금 적립금은 보험회사의 비보호금융상품입니다.",
+        "key_concept": "보험사 비보호 = 법인 보험계약(계약자·납부자 법인), 보증보험, 재보험, 변액보험 주계약(최저보증 제외), DB형 퇴직연금."
+      },
+      {
+        "question_id": "DEP-OX-U07-014",
+        "section": "1. 예금자보호",
+        "sub_topic": "1-3. 보험회사 보호금융상품",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "보험회사의 상품 중 개인이 가입한 보험계약, 퇴직보험, 변액보험계약의 특약과 변액보험계약 최저보증(최저사망보험금·최저연금적립금·최저중도인출금 등), 그리고 예금보호대상 상품으로 운용되는 DC형·IRP·중기퇴직연금 및 ISA 편입 상품은 예금보호대상이다.",
+        "answer": "O",
+        "trap_type": "예외·보호 확인",
+        "correction": null,
+        "explanation": "개인이 가입한 보험계약, 퇴직보험, 변액보험계약 특약, 변액보험계약 최저보증(최저사망보험금·최저연금적립금·최저중도인출금 등), 예금보호상품 운용 DC·IRP·중기퇴직연금·ISA, 원본 보전 금전신탁은 보험회사의 보호금융상품입니다.",
+        "key_concept": "보험사 보호 = 개인 보험계약, 퇴직보험, 변액보험 특약·최저보증, 예금보호상품 운용 DC·IRP·중기퇴직연금·ISA, 원본 보전 금전신탁."
+      },
+      {
+        "question_id": "DEP-OX-U07-015",
+        "section": "1. 예금자보호",
+        "sub_topic": "1-3. 종합금융회사 보호 vs 비보호 상품",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "종합금융회사가 취급하는 발행어음, 표지어음, 종금사 CMA는 예금보호대상 금융상품이지만, RP·CD·CP·종금사 발행채권 및 금융투자상품(수익증권·뮤추얼펀드·MMF 등)은 비보호금융상품이다.",
+        "answer": "O",
+        "trap_type": "업권별 구분 확인",
+        "correction": null,
+        "explanation": "증권사 CMA와 초대형IB 발행어음은 비보호이지만, 종합금융회사의 발행어음·표지어음·종금사 CMA는 보호금융상품입니다. 반면 종금사의 금융투자상품(수익증권·뮤추얼펀드·MMF 등), RP, CD, CP, 종금사 발행채권 등은 비보호입니다.",
+        "key_concept": "종금사 보호 = 발행어음·표지어음·종금사 CMA / 비보호 = 금융투자상품·RP·CD·CP·종금사 발행채권."
+      },
+      {
+        "question_id": "DEP-OX-U07-016",
+        "section": "1. 예금자보호",
+        "sub_topic": "1-3. 상호저축은행 보호 vs 비보호 상품",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "상호저축은행의 상호저축은행중앙회 발행 자기앞수표와 신용부금·표지어음은 비보호상품인 반면, 저축은행이 발행한 후순위채권과 DB형 퇴직연금 적립금은 예금보호대상 상품이다.",
+        "answer": "X",
+        "trap_type": "보호·비보호 반전",
+        "correction": {
+          "wrong": "자기앞수표·신용부금·표지어음 비보호 / 후순위채권·DB형 퇴직연금 보호",
+          "right": "보통·저축·정기예금, 정기적금, 신용부금, 표지어음, DC·IRP·ISA 예금보호상품, 중앙회 발행 자기앞수표가 보호 / 저축은행 발행채권(후순위채권 등)·DB형 퇴직연금이 비보호"
+        },
+        "explanation": "상호저축은행에서는 보통예금·저축예금·정기예금·정기적금·신용부금·표지어음, 예금보호상품 운용 DC·IRP·ISA, 상호저축은행중앙회 발행 자기앞수표 등이 보호대상이며, 저축은행 발행채권(후순위채권 등)과 DB형 퇴직연금 적립금은 비보호상품입니다.",
+        "key_concept": "저축은행 보호 = 예적금·신용부금·표지어음·중앙회 발행 자기앞수표·DC/IRP/ISA / 비보호 = 발행채권(후순위채권 등)·DB형 퇴직연금."
+      },
+      {
+        "question_id": "DEP-OX-U07-017",
+        "section": "1. 예금자보호",
+        "sub_topic": "1-4. 예금보호한도 변천 및 1억 원 상향",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "예금보호한도는 2000년 말까지 한시적 전액 보장에서 2001년 1월 1일 5천만 원 부분보호로 전환되었고, 2025년 9월 1일부터 가입자 1인당 최고 1억 원(세전)으로 상향되었다.",
+        "answer": "O",
+        "trap_type": "연혁·금액 확인",
+        "correction": null,
+        "explanation": "예금보호한도는 2000년 말까지 한시적 전액 보장 → 2001.1.1. 부분보호 전환(5천만 원) → 2025년 9월 1일부터 가입자 1인당 최고 1억 원(세전)으로 상향되었습니다.",
+        "key_concept": "보호한도 변천 = ~2000년 말 전액 → 2001.1.1. 5천만 원 → 2025.9.1. 1인당 최고 1억 원(세전)."
+      },
+      {
+        "question_id": "DEP-OX-U07-018",
+        "section": "1. 예금자보호",
+        "sub_topic": "1-4. 보호한도 적용 기준(동일 금융회사·세전·법인 포함)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "예금보호한도 1억 원은 세후 이자를 기준으로 동일한 금융회사의 지점별·예금 종류별로 각각 적용되며, 개인 예금자만 보호되고 법인 예금자는 모두 보호대상에서 제외된다.",
+        "answer": "X",
+        "trap_type": "적용 기준 왜곡",
+        "correction": {
+          "wrong": "세후 기준 / 지점별·종류별 적용 / 법인 예금자 모두 제외",
+          "right": "세전(원금+소정이자 합산) 기준 / 동일한 금융회사 내 합산 적용 / 개인 및 법인 포함(정부·지자체 등 제외 예금자 제외)"
+        },
+        "explanation": "보호한도 1억 원은 외화예금을 포함하여 원금과 소정이자(약정이자) 합산 세전 기준이며, 예금 종류별·지점별이 아니라 동일한 금융회사 내에서 예금자 1인(개인 및 법인 포함)이 보호받는 총금액입니다.",
+        "key_concept": "보호 기준 = 동일 금융회사 내 합산, 원금+소정이자(세전, 외화예금 포함) 1인당(개인·법인 포함) 1억 원."
+      },
+      {
+        "question_id": "DEP-OX-U07-019",
+        "section": "1. 예금자보호",
+        "sub_topic": "1-4. 대출금 상계 우선 원칙 반전",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "예금자가 파산한 금융회사에 예금과 대출을 함께 보유하고 있는 경우, 먼저 예금 중 1억 원을 예금보험금으로 전액 보호받은 뒤에 남은 초과 예금으로만 대출금을 상계 처리한다.",
+        "answer": "X",
+        "trap_type": "계산 순서 반전",
+        "correction": {
+          "wrong": "먼저 1억 원 보호받은 뒤 남은 예금으로 대출금 상계",
+          "right": "예금에서 대출금을 먼저 상환(상계)시킨 후 남은 예금을 기준으로 1억 원까지 보호"
+        },
+        "explanation": "해당 금융회사에 대출이 있는 경우에는 예금에서 대출금을 먼저 상환(상계)시킨 후 남은 예금을 기준으로 1억 원까지 예금보험금을 보호합니다.",
+        "key_concept": "대출금 상계 우선 = (총 예금 - 해당 금융회사 대출금) 잔액 기준으로 최고 1억 원 보호."
+      },
+      {
+        "question_id": "DEP-OX-U07-020",
+        "section": "1. 예금자보호",
+        "sub_topic": "1-4. 한도 초과 금액의 파산 배당 분배",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "동일 금융회사에서 보호한도 1억 원을 초과하는 예금액은 파산 금융회사의 선순위채권 변제 후 잔여 재산이 있을 경우 채권액에 비례하여 분배받는다.",
+        "answer": "O",
+        "trap_type": "절차 확인",
+        "correction": null,
+        "explanation": "예금보호한도(1억 원)를 초과하는 금액은 파산 금융회사의 선순위채권 변제 후 잔여 재산이 있을 때 채권액에 비례하여 분배받게 됩니다.",
+        "key_concept": "보호한도 초과 금액 = 파산 금융회사 선순위채권 변제 후 잔여 재산이 있으면 채권액 비례 분배."
+      },
+      {
+        "question_id": "DEP-OX-U07-021",
+        "section": "1. 예금자보호",
+        "sub_topic": "1-4. 별도 1억 원 보호 항목 3가지",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "일반 예금과 합산하지 않고 각각 별도로 1억 원 한도가 적용되는 항목에는 ① 퇴직연금(DC형·IRP·중소기업퇴직연금기금) 중 예금보호대상 금융상품 운용 적립금 합산, ② 보험계약의 사고보험금, ③ 연금저축(신탁·보험)이 있다.",
+        "answer": "O",
+        "trap_type": "별도 보호 항목 확인",
+        "correction": null,
+        "explanation": "일반 예금 1억 원과 별도로 ① 퇴직연금(DC형+IRP+중소기업퇴직연금기금) 중 예금보호대상 금융상품 운용 적립금 합산 1억 원, ② 보험계약의 사고보험금 1억 원, ③ 연금저축(신탁·보험) 1억 원이 각각 보호됩니다.",
+        "key_concept": "별도 1억 원 보호 = 퇴직연금(DC·IRP·중기 합산) 1억 + 사고보험금 1억 + 연금저축(신탁·보험) 1억."
+      },
+      {
+        "question_id": "DEP-OX-U07-022",
+        "section": "1. 예금자보호",
+        "sub_topic": "1-4. 퇴직연금 별도 보호 도입 연혁 및 합산 기준",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "퇴직연금 별도 보호 제도는 2023년 10월 17일에 최초 도입되었으며, DC형 퇴직연금·IRP·중소기업퇴직연금기금은 합산하지 않고 각각 별도로 1억 원씩 총 3억 원까지 보호된다.",
+        "answer": "X",
+        "trap_type": "날짜·합산 기준 치환",
+        "correction": {
+          "wrong": "2023.10.17. 최초 도입 / DC형·IRP·중기퇴직연금 각각 1억 원씩 총 3억 원",
+          "right": "2015.2.26. 도입(2023.10.17. 중소기업퇴직연금기금 추가) / DC형+IRP+중소기업퇴직연금기금 운용 적립금을 합산하여 1억 원 보호"
+        },
+        "explanation": "퇴직연금 별도 보호는 2015년 2월 26일에 도입되었고 2023년 10월 17일에 중소기업퇴직연금기금이 추가되었습니다. 또한 DC형·IRP·중소기업퇴직연금기금 중 예금보호대상 금융상품 운용 적립금은 모두 합산하여 1억 원 한도가 적용됩니다.",
+        "key_concept": "퇴직연금 별도 보호 = 2015.2.26. 도입(2023.10.17. 중기퇴직연금기금 추가), DC+IRP+중기 합산 1억 원."
+      },
+      {
+        "question_id": "DEP-OX-U07-023",
+        "section": "2. 금융소득 종합과세",
+        "sub_topic": "2-1. 금융소득 종합과세 연혁",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우리나라의 금융소득 종합과세는 1996년에 실시되었다가 1998년 일시 유보된 후 2001년부터 재실시되었다.",
+        "answer": "O",
+        "trap_type": "연혁 확인",
+        "correction": null,
+        "explanation": "금융소득 종합과세는 1996년 실시 → 1998년 일시 유보 → 2001년부터 재실시의 연혁을 가집니다.",
+        "key_concept": "금융소득 종합과세 연혁 = 1996년 실시 → 1998년 일시 유보 → 2001년 재실시."
+      },
+      {
+        "question_id": "DEP-OX-U07-024",
+        "section": "2. 금융소득 종합과세",
+        "sub_topic": "2-1. 2천만 원 기준금액 및 초과분 과세 구조",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "개인별 연간 금융소득(이자·배당소득)이 2천만 원을 초과하면, 2천만 원을 포함한 금융소득 전액을 다른 종합소득(근로·사업·연금·기타소득)과 합산하여 누진세율(기본세율)로 과세한다.",
+        "answer": "X",
+        "trap_type": "과세 기준 왜곡",
+        "correction": {
+          "wrong": "2천만 원을 포함한 금융소득 전액을 기본세율로 종합과세",
+          "right": "2천만 원까지는 원천징수세율(14%), 2천만 원 초과 금액만 다른 종합소득과 합산하여 기본세율(누진세율)로 종합과세"
+        },
+        "explanation": "개인별 연간 금융소득이 2천만 원 이하면 원천징수로 분리과세 종결되고, 2천만 원을 초과하면 2천만 원까지는 원천징수세율(14%), 2천만 원 초과 금액만 다른 종합소득과 합산하여 기본세율로 종합과세합니다.",
+        "key_concept": "2천만 원 초과 시 = 2천만 원까지 14% 원천징수세율 + 2천만 원 초과분만 타 종합소득 합산 기본세율."
+      },
+      {
+        "question_id": "DEP-OX-U07-025",
+        "section": "2. 금융소득 종합과세",
+        "sub_topic": "2-1. 과세방법 구분(종합과세 vs 분리과세)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "소득세법상 과세방법 중 '분리과세'는 비과세·분리과세 제외 소득을 합산하여 누진과세하는 방식이고, '종합과세'는 소득 지급 시 원천징수로 납세의무가 종결되는 방식을 말한다.",
+        "answer": "X",
+        "trap_type": "개념 반전",
+        "correction": {
+          "wrong": "분리과세 = 합산 누진과세 / 종합과세 = 지급 시 원천징수로 종결",
+          "right": "종합과세 = 비과세·분리과세 제외 소득 합산 누진과세 / 분리과세 = 지급 시 원천징수로 납세의무 종결"
+        },
+        "explanation": "종합과세는 비과세·분리과세 제외 소득을 합산하여 누진과세하는 방식이며, 분리과세는 소득 지급 시 원천징수로 납세의무가 종결되는 방식입니다.",
+        "key_concept": "종합과세 = 합산 누진과세 / 분리과세 = 지급 시 원천징수로 납세의무 종결."
+      },
+      {
+        "question_id": "DEP-OX-U07-026",
+        "section": "2. 금융소득 종합과세",
+        "sub_topic": "2-1. 소득세법상 분류과세 3대 소득",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "「소득세법」상 소득은 ① 종합소득(이자·배당·사업·근로·연금·기타소득), ② 퇴직소득, ③ 양도소득의 3대 소득으로 분류과세하며, 2010년부터 부동산임대소득은 사업소득에 포함된다.",
+        "answer": "O",
+        "trap_type": "분류·연도 확인",
+        "correction": null,
+        "explanation": "「소득세법」상 분류과세 3대 소득은 종합소득(이자·배당·사업·근로·연금·기타소득), 퇴직소득, 양도소득이며, 2010년부터 부동산임대소득은 사업소득에 포함되었습니다.",
+        "key_concept": "소득세법 3대 분류과세 = 종합소득(6종, 2010년부터 부동산임대→사업소득 포함)·퇴직소득·양도소득."
+      },
+      {
+        "question_id": "DEP-OX-U07-027",
+        "section": "2. 금융소득 종합과세",
+        "sub_topic": "2-2. 금융소득의 범위 및 유형별 포괄주의",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "금융소득은 이자소득과 배당소득을 합한 것으로, 「소득세법」에서는 금융소득을 유형별 포괄주의 방식으로 규정하고 있다.",
+        "answer": "O",
+        "trap_type": "개념 확인",
+        "correction": null,
+        "explanation": "금융소득은 이자소득과 배당소득을 의미하며, 「소득세법」상 유형별 포괄주의로 규정되어 있습니다.",
+        "key_concept": "금융소득 = 이자소득 + 배당소득 (소득세법상 유형별 포괄주의 규정)."
+      },
+      {
+        "question_id": "DEP-OX-U07-028",
+        "section": "2. 금융소득 종합과세",
+        "sub_topic": "2-2. 이자·배당소득금액 산정 및 배당가산율",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "이자소득금액은 이자소득 총수입금액에서 필요경비를 차감하여 계산하며, 배당소득금액은 법인세 이중과세 조정을 위해 종합과세 시 배당소득 총수입금액에 15%의 귀속법인세(Gross-up 금액)를 가산한다.",
+        "answer": "X",
+        "trap_type": "규정·비율 치환",
+        "correction": {
+          "wrong": "이자소득 필요경비 차감 / 배당가산(Gross-up) 15% 가산",
+          "right": "이자소득은 필요경비 불인정(총수입금액=소득금액, 비과세 제외) / 배당가산(Gross-up)은 10% 가산 후 배당세액공제 적용"
+        },
+        "explanation": "이자소득은 필요경비가 인정되지 않아 비과세 제외 총수입금액이 곧 이자소득금액이며, 배당소득은 이미 법인세가 과세된 이익을 배당받는 이중과세 조정을 위해 종합과세 시 10%를 가산(Gross-up)한 뒤 배당세액공제를 적용합니다.",
+        "key_concept": "이자소득금액 = 총수입금액(필요경비 X) / 배당소득금액 = 총수입금액 + 귀속법인세(10% Gross-up)."
+      },
+      {
+        "question_id": "DEP-OX-U07-029",
+        "section": "2. 금융소득 종합과세",
+        "sub_topic": "2-3. 종합과세 체계 공식 및 소득세법 비과세",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "종합과세 대상 금융소득은 총 금융소득(이자+배당)에서 비과세 금융소득과 분리과세 금융소득을 차감하여 산출하며, 「소득세법」상 공익신탁의 이익과 장기저축성보험의 보험차익은 비과세 금융소득에 해당한다.",
+        "answer": "O",
+        "trap_type": "체계·항목 확인",
+        "correction": null,
+        "explanation": "[종합과세 대상 금융소득] = ① 총 금융소득(이자+배당) - (② 비과세 금융소득 + ③ 분리과세 금융소득)이며, 「소득세법」상 공익신탁의 이익과 장기저축성보험의 보험차익은 과세대상이 아닌 비과세 금융소득입니다.",
+        "key_concept": "종합과세 대상 = 총 금융소득 - (비과세 + 분리과세) / 소득세법 비과세 = 공익신탁 이익, 장기저축성보험 보험차익."
+      },
+      {
+        "question_id": "DEP-OX-U07-030",
+        "section": "2. 금융소득 종합과세",
+        "sub_topic": "2-3. 비과세종합저축·ISA 비과세 한도",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "「조세특례제한법」상 비과세종합저축의 1인당 한도는 1억 원이며, 개인종합자산관리계좌(ISA)의 비과세 한도는 일반형 400만 원, 서민형·농어민형 200만 원이다.",
+        "answer": "X",
+        "trap_type": "숫자 치환·반전",
+        "correction": {
+          "wrong": "비과세종합저축 한도 1억 원 / ISA 일반형 400만 원, 서민형·농어민형 200만 원",
+          "right": "비과세종합저축 1인당 한도 5천만 원 / ISA 일반형 200만 원, 서민형·농어민형 400만 원"
+        },
+        "explanation": "「조세특례제한법」상 비과세종합저축의 1인당 한도는 5천만 원이며, 개인종합자산관리계좌(ISA) 비과세 한도는 일반형 200만 원, 서민형·농어민형 400만 원입니다.",
+        "key_concept": "비과세종합저축 = 1인당 5천만 원 / ISA 비과세 한도 = 일반형 200만 원, 서민형·농어민형 400만 원."
+      },
+      {
+        "question_id": "DEP-OX-U07-031",
+        "section": "2. 금융소득 종합과세",
+        "sub_topic": "2-3. 조특법 주요 비과세 금융소득",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "「조세특례제한법」상 개인연금저축, 장기주택마련저축, 농·어민 조합 등 예탁금 이자 및 출자금 배당, 재형저축, 농어가목돈마련저축, 우리사주조합원 배당, 영농·영어조합법인 배당, 녹색예금·채권 등은 주요 비과세 금융소득에 해당한다.",
+        "answer": "O",
+        "trap_type": "비과세 항목 확인",
+        "correction": null,
+        "explanation": "열거된 상품과 소득은 모두 「조세특례제한법」상 주요 비과세 금융소득에 해당하며, 비과세종합저축(5천만 원 한도)과 ISA 비과세 한도 내 금액(200만/400만 원)도 포함됩니다.",
+        "key_concept": "조특법 비과세 = 개인연금·장기주택마련·비과세종합저축·농어민 예탁금/출자금·재형·농어가목돈·우리사주·영농/영어조합 배당·녹색예금/채권·ISA 한도 내."
+      },
+      {
+        "question_id": "DEP-OX-U07-032",
+        "section": "2. 금융소득 종합과세",
+        "sub_topic": "2-3. 소득세법상 분리과세 금융소득(경매·비법인단체·공제회 등)",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "「소득세법」상 법원 경매 보증금·경락대금 이자(14%), 수익 미배분 개인 간주 비법인단체 이자·배당(14%), 직장공제회 초과반환금(기본세율), 연간 2천만 원 이하 금융소득(14% 또는 비영업대금이익 25%)은 분리과세 금융소득에 해당한다.",
+        "answer": "O",
+        "trap_type": "항목·세율 확인",
+        "correction": null,
+        "explanation": "모두 「소득세법」상 분리과세 금융소득으로 원천징수 시 납세의무가 종결되어 종합과세에서 제외됩니다. 비영업대금이익의 원천징수세율은 25%, 직장공제회 초과반환금은 기본세율이 적용됩니다.",
+        "key_concept": "소득세법 분리과세 = 경매 보증금·경락대금(14%), 비법인단체(14%), 직장공제회 초과반환금(기본세율), 연 2천만 이하(14% / 비영업대금 25%)."
+      },
+      {
+        "question_id": "DEP-OX-U07-033",
+        "section": "2. 금융소득 종합과세",
+        "sub_topic": "2-3. 소득세법상 분리과세(실지명의 미확인·장기채권)",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "「소득세법」상 실지명의가 확인되지 않은 이자의 분리과세 세율은 30%이고, 2017년 12월 31일 이전 가입한 10년 이상 장기채권(3년 이상 보유) 분리과세 신청분의 세율은 45%이다.",
+        "answer": "X",
+        "trap_type": "세율 반전",
+        "correction": {
+          "wrong": "실지명의 미확인 이자 30% / 10년 이상 장기채권(3년 이상 보유) 분리과세 신청분 45%",
+          "right": "실지명의 미확인 이자 45% / 17.12.31. 이전 가입 10년 이상 장기채권(3년 이상 보유) 분리과세 신청분 30%"
+        },
+        "explanation": "「소득세법」상 실지명의 미확인 이자는 45%, 2017.12.31. 이전 가입 10년 이상 장기채권(3년 이상 보유) 분리과세 신청분은 30% 세율로 분리과세됩니다.",
+        "key_concept": "소득세법 분리과세 세율 = 실지명의 미확인 이자 45% / 17.12.31. 이전 10년 이상 장기채권(3년 이상 보유) 30%."
+      },
+      {
+        "question_id": "DEP-OX-U07-034",
+        "section": "2. 금융소득 종합과세",
+        "sub_topic": "2-3. 조특법 분리과세 세율(세금우대·ISA 초과분·영농조합)",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "「조세특례제한법」상 세금우대종합저축, ISA 비과세 한도(200만/400만 원) 초과분, 뉴딜 인프라 집합투자기구 배당은 모두 14%로 분리과세되며, 영농·영어조합법인 배당 1,200만 원 초과분은 9%로 분리과세된다.",
+        "answer": "X",
+        "trap_type": "세율 치환",
+        "correction": {
+          "wrong": "세금우대·ISA 초과분·뉴딜 인프라 14% / 영농·영어조합법인 배당 1,200만 원 초과분 9%",
+          "right": "세금우대종합저축·ISA 비과세 한도 초과분·뉴딜 인프라 집합투자기구 배당은 모두 9% / 영농·영어조합법인 배당(1,200만 원 초과분)은 5%"
+        },
+        "explanation": "「조세특례제한법」상 세금우대종합저축, ISA 비과세 한도 초과분, 뉴딜 인프라 집합투자기구 배당의 분리과세 세율은 9%이며, 영농·영어조합법인 배당 1,200만 원 초과분은 5%입니다.",
+        "key_concept": "조특법 분리과세 = 세금우대·ISA 초과분·뉴딜 인프라 9% / 영농·영어조합 배당(1,200만 초과분) 5%."
+      },
+      {
+        "question_id": "DEP-OX-U07-035",
+        "section": "2. 금융소득 종합과세",
+        "sub_topic": "2-3. 조특법 14% 및 금융실명법 분리과세 세율",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "「조세특례제한법」상 사회기반시설채권(7년 이상)과 고위험고수익투자신탁은 14%로 분리과세되며, 「금융실명법」상 비실명 금융자산 이자·배당은 90%, 2001년 1월 1일 이후 비실명채권 이자는 15%로 분리과세된다.",
+        "answer": "O",
+        "trap_type": "세율·근거법 확인",
+        "correction": null,
+        "explanation": "사회기반시설채권(7년 이상)과 고위험고수익투자신탁은 「조세특례제한법」상 14% 분리과세, 비실명 금융자산 이자·배당(90%)과 2001.1.1. 이후 비실명채권 이자(15%)는 「금융실명법」상 분리과세 대상입니다.",
+        "key_concept": "사회기반시설채권(7년+)·고위험고수익투자신탁 14% / 금융실명법 비실명 자산 90%, 비실명채권(2001.1.1. 이후) 15%."
+      },
+      {
+        "question_id": "DEP-OX-U07-036",
+        "section": "2. 금융소득 종합과세",
+        "sub_topic": "2-3. 분리과세 금융소득의 종합과세 합산 여부",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "세금우대종합저축(9%), ISA 비과세 한도 초과분(9%), 비실명 금융자산 이자·배당(90%)과 같은 분리과세 금융소득도 다른 금융소득과 합산하여 연간 2천만 원을 초과하면 종합과세 대상에 포함된다.",
+        "answer": "X",
+        "trap_type": "과세체계 오류",
+        "correction": {
+          "wrong": "연간 2천만 원 초과 시 종합과세 대상에 합산 포함",
+          "right": "분리과세 금융소득은 원천징수로 납세의무가 종결되어 2천만 원 기준금액 합산 및 종합과세 대상에서 제외"
+        },
+        "explanation": "비과세 및 분리과세 금융소득(세금우대종합저축 9%, ISA 한도 초과분 9%, 비실명 90% 등)은 원천징수로 납세의무가 종결되므로 2천만 원 기준금액 합산 및 종합과세 대상에서 제외됩니다.",
+        "key_concept": "비과세·분리과세 금융소득 = 2천만 원 기준금액 합산 및 종합과세에서 제외(원천징수 종결)."
+      },
+      {
+        "question_id": "DEP-OX-U07-037",
+        "section": "2. 금융소득 종합과세",
+        "sub_topic": "2-3. 무조건 종합과세 대상 예외 삭제",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "출자공동사업자로부터 받는 배당(원천징수세율 25%)과 국외 금융소득 등 국내에서 원천징수되지 않은 금융소득은 연간 합계액이 2천만 원 이하인 경우 분리과세로 납세의무가 종결된다.",
+        "answer": "X",
+        "trap_type": "예외 삭제",
+        "correction": {
+          "wrong": "연간 2천만 원 이하이면 분리과세로 종결",
+          "right": "출자공동사업자 배당(25%)과 국내 원천징수 미대상(국외) 금융소득은 연간 2천만 원 이하라도 무조건 종합과세"
+        },
+        "explanation": "출자공동사업자로부터 받는 배당(원천징수세율 25%)과 국외 금융소득 등 국내에서 원천징수되지 않은 금융소득은 연간 2천만 원 이하라도 무조건 종합과세 대상입니다.",
+        "key_concept": "무조건 종합과세(2천만 원 이하도 포함) = 출자공동사업자 배당(25%) + 국내 원천징수 미대상(국외) 금융소득."
+      },
+      {
+        "question_id": "DEP-OX-U07-038",
+        "section": "2. 금융소득 종합과세",
+        "sub_topic": "2-3. 국외 금융소득의 합산 판단 및 외국납부세액공제",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "국외 금융소득 등 국내에서 원천징수되지 않은 금융소득은 연간 2천만 원 이하라도 종합과세되며, 2천만 원 초과 여부 판단 시 합산하고 외국납부세액공제를 적용받을 수 있다.",
+        "answer": "O",
+        "trap_type": "세부 규정 확인",
+        "correction": null,
+        "explanation": "국내에서 원천징수되지 않은 국외 금융소득 등은 2천만 원 이하라도 종합과세 대상이며, 2천만 원 초과 여부 판단 시 합산하고 외국납부세액공제가 가능합니다.",
+        "key_concept": "국내 원천징수 누락(국외) 금융소득 = 2천만 원 이하도 종합과세 + 2천만 초과 여부 합산 + 외국납부세액공제 가능."
+      },
+      {
+        "question_id": "DEP-OX-U07-039",
+        "section": "2. 금융소득 종합과세",
+        "sub_topic": "2-4. Gross-up 판단 기준 및 초과금액 적용 순서",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "종합과세기준금액(2천만 원) 초과 여부는 배당가산(Gross-up)을 하지 않은 금액으로 판단하여 2천만 원 초과 시에만 Gross-up 금액을 합산하며, 기준금액 2천만 원은 「이자소득 → Gross-up 제외 배당 → Gross-up 대상 배당」 순으로 채운다.",
+        "answer": "O",
+        "trap_type": "계산 원리 확인",
+        "correction": null,
+        "explanation": "2천만 원 초과 여부는 배당가산 전 금액으로 판정하여 초과 시에만 Gross-up을 적용하며, 기준금액 2천만 원은 이자소득 → Gross-up 제외 배당 → Gross-up 대상 배당 순으로 채우고 초과분에 배당가산을 적용합니다.",
+        "key_concept": "2천만 초과 판정 = Gross-up 전 금액 / 채우는 순서 = 이자 → Gross-up 제외 배당 → Gross-up 대상 배당."
+      },
+      {
+        "question_id": "DEP-OX-U07-040",
+        "section": "2. 금융소득 종합과세",
+        "sub_topic": "2-4. Gross-up 판정 시점 및 적용 순서 반전",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "금융소득 2천만 원 초과 여부는 배당소득에 10% 배당가산액(Gross-up)을 먼저 더한 금액으로 판단하며, 2천만 원 기준금액을 채울 때에는 Gross-up 대상 배당을 이자소득보다 먼저 적용한다.",
+        "answer": "X",
+        "trap_type": "기준·순서 반전",
+        "correction": {
+          "wrong": "Gross-up 먼저 더한 금액으로 판단 / Gross-up 대상 배당을 이자소득보다 먼저 적용",
+          "right": "Gross-up을 하지 않은 금액으로 2천만 원 초과 여부 판단 / 이자소득 → Gross-up 제외 배당 → Gross-up 대상 배당 순으로 적용"
+        },
+        "explanation": "종합과세기준금액 2천만 원 초과 여부는 배당가산(Gross-up) 전 금액으로 판단하며, 초과금액 적용 순서는 이자소득이 가장 먼저이고 Gross-up 대상 배당이 가장 나중입니다.",
+        "key_concept": "Gross-up 전 금액으로 2천만 원 판정 / 이자소득이 최우선, Gross-up 대상 배당이 최후순위."
+      },
+      {
+        "question_id": "DEP-OX-U07-041",
+        "section": "2. 금융소득 종합과세",
+        "sub_topic": "2-4. 비교과세 원리(소득세법 제62조) 및 배당세액공제 한도",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "「소득세법」 제62조의 비교과세 원리에 따라 종합과세방식 산출세액(㉠)과 분리과세방식 산출세액(㉡) 중 큰 금액을 종합소득산출세액으로 하며, 배당세액공제 한도는 배당가산액(10%)과 「종합과세방식 산출세액 - 분리과세방식 산출세액」 중 적은 금액으로 한다.",
+        "answer": "O",
+        "trap_type": "공식·한도 확인",
+        "correction": null,
+        "explanation": "비교과세 원리는 최소한 원천징수세율 이상의 세부담을 유지하기 위해 ㉠ 종합과세방식과 ㉡ 분리과세방식 중 큰 금액을 산출세액으로 하며, 배당세액공제 한도는 Min(배당가산액 10%, 종합과세방식 산출세액 - 분리과세방식 산출세액)입니다.",
+        "key_concept": "비교과세(제62조) = Max(㉠ 종합과세방식, ㉡ 분리과세방식) / 배당세액공제 한도 = Min(배당가산액 10%, ㉠ - ㉡)."
+      },
+      {
+        "question_id": "DEP-OX-U07-042",
+        "section": "2. 금융소득 종합과세",
+        "sub_topic": "2-4. 비교과세 선택 기준 및 분리과세방식 세율 함정",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "금융소득 종합과세의 비교과세 계산 시 납세자에게 유리하도록 종합과세방식 산출세액(㉠)과 분리과세방식 산출세액(㉡) 중 작은 금액을 선택하며, 분리과세방식 계산 시 비영업대금이익에도 일반 이자·배당과 동일하게 14% 세율을 적용한다.",
+        "answer": "X",
+        "trap_type": "원리·세율 반전",
+        "correction": {
+          "wrong": "둘 중 작은 금액 선택 / 비영업대금이익에도 14% 적용",
+          "right": "최소한 원천징수세율 이상 세부담 유지를 위해 둘 중 '큰 금액' 선택 / 비영업대금이익 원천징수세율은 25%"
+        },
+        "explanation": "비교과세는 최소한 원천징수세율 이상의 세부담을 유지하기 위해 ㉠과 ㉡ 중 큰 금액을 선택합니다. 또한 ㉡ 분리과세방식의 금융소득 원천징수세액 합계 계산 시 일반 이자·배당은 14%, 비영업대금이익은 25%를 적용합니다.",
+        "key_concept": "비교과세 = Max(㉠, ㉡) [작은 금액 X] / ㉡ 원천징수세율 = 일반 이자·배당 14%, 비영업대금이익 25%."
+      },
+      {
+        "question_id": "DEP-OX-U07-043",
+        "section": "2. 금융소득 종합과세",
+        "sub_topic": "2-4. 종합소득세 기본세율 구간 및 확정신고 기한 치환",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "2023년 귀속 이후 종합소득세 기본세율의 최저 구간은 과세표준 1,200만 원 이하 6%, 최고 구간은 10억 원 초과 42%이며, 금융소득 종합과세 대상자는 발생연도 다음 해 3월 1일부터 3월 31일까지 확정신고·납부해야 한다.",
+        "answer": "X",
+        "trap_type": "숫자·기간 치환",
+        "correction": {
+          "wrong": "1,200만 원 이하 6% / 10억 원 초과 42% / 다음 해 3월 1일~3월 31일",
+          "right": "1,400만 원 이하 6% / 10억 원 초과 45%(누진공제 6,594만 원) / 다음 해 5월 1일~5월 31일"
+        },
+        "explanation": "2023년 귀속 이후 기본세율은 1,400만 원 이하 6%부터 10억 원 초과 45%(누진공제 6,594만 원)까지이며, 확정신고·납부는 발생연도 다음 해 5월 1일부터 5월 31일까지 주소지 관할세무서에 해야 합니다.",
+        "key_concept": "기본세율(2023~) = 1,400만 이하 6% ~ 10억 초과 45%(누진공제 6,594만) / 확정신고 = 다음 해 5월 1일~5월 31일."
+      },
+      {
+        "question_id": "DEP-OX-U07-044",
+        "section": "2. 금융소득 종합과세",
+        "sub_topic": "2-4. 기본세율 구간·누진공제 및 가산세",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "2023년 귀속 이후 종합소득세 기본세율은 1,400만 원 이하 6%, 5,000만 원 이하 15%(누진공제 126만 원), 8,800만 원 이하 24%(576만 원), 1.5억 원 이하 35%(1,544만 원), 3억 원 이하 38%(1,994만 원), 5억 원 이하 40%(2,594만 원), 10억 원 이하 42%(3,594만 원), 10억 원 초과 45%(6,594만 원)이며, 미신고·불성실신고 시 신고·납부불성실 가산세가 부과된다.",
+        "answer": "O",
+        "trap_type": "세율표·가산세 확인",
+        "correction": null,
+        "explanation": "2023년 귀속 이후 종합소득세 기본세율 8단계 구간과 누진공제액이 모두 정확하며, 다음 해 5월 1일~5월 31일 주소지 관할세무서에 미신고·불성실신고 시 신고·납부불성실 가산세가 부과됩니다.",
+        "key_concept": "기본세율 8단계(6·15·24·35·38·40·42·45%) / 미신고·불성실신고 시 신고·납부불성실 가산세 부과."
+      },
+      {
+        "question_id": "DEP-OX-U07-045",
+        "section": "3. 금융정보 자동교환 협정",
+        "sub_topic": "3-1. 한-미 금융정보자동교환 협정(FATCA)",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "한-미 금융정보자동교환 협정(FATCA)은 미국 해외금융계좌납세협력법(FATCA)을 근거로 하는 한국-미국 양자 간 상호교환 협정으로, 2014년 3월 합의 후 2015년 6월 정식 서명, 2016년 9월 국회 비준 발효를 거쳐 2016년 12월 최초 교환이 이루어졌다.",
+        "answer": "O",
+        "trap_type": "협정·경과 확인",
+        "correction": null,
+        "explanation": "FATCA는 미국 해외금융계좌납세협력법을 근거로 한 한국-미국 양자 간 상호교환 협정이며, 2014.3월 합의 → 2015.6월 정식 서명 → 2016.9월 국회 비준 발효 → 2016.12월 최초 교환 순으로 진행되었습니다.",
+        "key_concept": "FATCA = 한-미 양자 간 / 2014.3 합의 → 2015.6 서명 → 2016.9 비준 발효 → 2016.12 최초 교환."
+      },
+      {
+        "question_id": "DEP-OX-U07-046",
+        "section": "3. 금융정보 자동교환 협정",
+        "sub_topic": "3-1. 다자간 금융정보자동교환 협정(MCAA)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "다자간 금융정보자동교환 협정(MCAA)은 미국 해외금융계좌납세협력법(FATCA)을 근거로 OECD·G20 중심으로 체결되었으며, 2014년 10월 독일 베를린에서 서명한 후 2016년 12월부터 상호 교환을 시작하였다.",
+        "answer": "X",
+        "trap_type": "근거·시점 치환",
+        "correction": {
+          "wrong": "미국 FATCA 근거 / 2016년 12월부터 상호 교환",
+          "right": "OECD 공통보고기준(CRS) 근거 / 2017년부터 상호 교환(2024.4월 기준 110여 개 관할권 참여)"
+        },
+        "explanation": "MCAA는 미국 FATCA가 아니라 OECD 공통보고기준(CRS)을 근거로 하는 다자간 상호교환 협정(2024.4월 기준 110여 개 관할권 참여)이며, 2014년 10월 독일 베를린 서명 후 2017년부터 상호 교환이 이루어졌습니다.",
+        "key_concept": "MCAA = OECD·G20 다자간(2024.4 기준 110여 개 관할권), 근거 OECD CRS / 2014.10 베를린 서명 → 2017년 상호 교환."
+      },
+      {
+        "question_id": "DEP-OX-U07-047",
+        "section": "3. 금융정보 자동교환 협정",
+        "sub_topic": "3-1. 보고 주기 및 수집 주체 치환",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "FATCA와 MCAA에 따른 금융정보는 매년 3월 금융감독원이 국내 금융회사로부터 수집하여 매년 6월 상대국 과세당국과 상호교환한다.",
+        "answer": "X",
+        "trap_type": "시기·주체 치환",
+        "correction": {
+          "wrong": "매년 3월 금융감독원이 수집 → 매년 6월 상호교환",
+          "right": "매년 6월 국세청이 국내 금융회사로부터 수집 → 매년 9월 상대국 과세당국과 상호교환"
+        },
+        "explanation": "금융정보 자동교환은 매년 6월 국세청이 국내 금융회사로부터 정보를 수집하고, 매년 9월 상대국 과세당국과 상호교환합니다.",
+        "key_concept": "자동교환 주기 = 매년 6월 국세청 수집 → 매년 9월 상대국 과세당국과 상호교환."
+      },
+      {
+        "question_id": "DEP-OX-U07-048",
+        "section": "3. 금융정보 자동교환 협정",
+        "sub_topic": "3-1. FATCA·MCAA 보고 주기 및 참여 규모",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "2024년 4월 기준 110여 개 관할권이 참여하고 있는 MCAA와 한-미 FATCA의 보고 주기는 공통적으로 매년 6월 국세청이 국내 금융회사로부터 수집하여 9월 상대국 과세당국과 상호교환하는 것이다.",
+        "answer": "O",
+        "trap_type": "수치·주기 확인",
+        "correction": null,
+        "explanation": "MCAA는 2024년 4월 기준 110여 개 관할권이 참여하고 있으며, FATCA와 MCAA 모두 매년 6월 국세청 수집 → 9월 상대국 과세당국 상호교환 주기로 운영됩니다.",
+        "key_concept": "MCAA(2024.4 기준 110여 개 관할권) & FATCA 공통 = 매년 6월 국세청 수집 → 9월 상호교환."
+      },
+      {
+        "question_id": "DEP-OX-U07-049",
+        "section": "3. 금융정보 자동교환 협정",
+        "sub_topic": "3-2. 국내 규정 체계(국제조세조정법 및 시행령)",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "「국제조세조정에 관한 법률」 제36조·제37조·제89조는 금융회사 등의 보고의무, 정보보안의무, 자료보고 요구 근거, 세무당국 질문·확인권, 과태료 규정을 두고 있으며, 동법 시행령 제75조·제146조는 보고방법, 요청 가능 인적사항, 시정요구·오류시정 절차 및 과태료 부과 기준을 정한다.",
+        "answer": "O",
+        "trap_type": "법령 체계 확인",
+        "correction": null,
+        "explanation": "「국제조세조정에 관한 법률」 제36·37·89조는 보고의무·정보보안의무·자료보고 요구 근거·질문/확인권·과태료 규정을, 동법 시행령 제75·146조는 보고방법·요청 가능 인적사항·시정요구/오류시정 절차·과태료 부과 기준을 규정합니다.",
+        "key_concept": "국제조세조정법 제36·37·89조(보고·보안·질문/확인권·과태료) / 시행령 제75·146조(방법·인적사항·오류시정·과태료 기준)."
+      },
+      {
+        "question_id": "DEP-OX-U07-050",
+        "section": "3. 금융정보 자동교환 협정",
+        "sub_topic": "3-2. 금융정보자동교환 이행규정 소관 주체",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "금융회사의 실사절차, 보고방법, 비보고 금융회사와 제외계좌 등 세부 사항을 정한 「정보교환협정에 따른 금융정보자동교환 이행규정」은 금융위원회 고시로 규정되어 있다.",
+        "answer": "X",
+        "trap_type": "주체 반전",
+        "correction": {
+          "wrong": "금융위원회 고시",
+          "right": "기획재정부 고시"
+        },
+        "explanation": "실사절차, 보고방법, 비보고 금융회사와 제외계좌 등 세부 사항을 규정한 「정보교환협정에 따른 금융정보자동교환 이행규정」은 금융위원회가 아닌 기획재정부 고시입니다.",
+        "key_concept": "「정보교환협정에 따른 금융정보자동교환 이행규정」 = 기획재정부 고시(금융위원회 고시 X)."
+      },
+      {
+        "question_id": "DEP-OX-U07-051",
+        "section": "3. 금융정보 자동교환 협정",
+        "sub_topic": "3-3. 실사의 의무(개인 기존계좌 소액 vs 고액)",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "개인 기존계좌 중 소액계좌는 거주지 주소확인(미국 제외) 및 전산기록(필요시 마스터파일·문서기록) 검토로 추정정보를 확인하며, 미화 100만 달러를 초과하는 고액계좌는 전산·마스터파일·문서기록 검토에 고객담당자 검토를 추가하여 확인 시 본인확인서 및 증빙자료를 수취한다.",
+        "answer": "O",
+        "trap_type": "실사 절차 확인",
+        "correction": null,
+        "explanation": "개인 기존계좌 소액은 거주지 주소확인(미국 제외) 및 전산기록(필요시 마스터파일·문서기록) 검토 후 확인 시 본인확인서·증빙자료를 수취하고, 고액(미화 100만 달러 초과)은 전산·마스터파일·문서기록 검토에 고객담당자 검토가 추가됩니다.",
+        "key_concept": "개인 기존 소액 = 주소확인(미국 제외)+전산기록 / 개인 기존 고액(100만 달러 초과) = 전산·마스터·문서 + 고객담당자 검토."
+      },
+      {
+        "question_id": "DEP-OX-U07-052",
+        "section": "3. 금융정보 자동교환 협정",
+        "sub_topic": "3-3. 개인 기존계좌 고액 기준 금액 및 절차 치환",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "금융회사의 실사 절차상 개인 기존계좌의 고액계좌 기준은 미화 50만 달러 초과이며, 개인 기존계좌 소액계좌의 거주지 주소확인 절차에는 미국 거주지도 포함된다.",
+        "answer": "X",
+        "trap_type": "금액·예외 치환",
+        "correction": {
+          "wrong": "고액 기준 미화 50만 달러 초과 / 소액계좌 주소확인에 미국 포함",
+          "right": "고액 기준 미화 100만 달러 초과 / 개인 기존계좌 소액계좌의 거주지 주소확인은 '미국 제외'"
+        },
+        "explanation": "개인 기존계좌 중 고액계좌의 기준은 미화 100만 달러 초과이며, 개인 기존계좌 소액계좌의 거주지 주소확인은 미국을 제외하고 적용합니다.",
+        "key_concept": "개인 기존 고액 기준 = 미화 100만 달러 초과 / 소액계좌 거주지 주소확인 = 미국 제외."
+      },
+      {
+        "question_id": "DEP-OX-U07-053",
+        "section": "3. 금융정보 자동교환 협정",
+        "sub_topic": "3-3. 실사의 의무(신규계좌 및 단체 기존계좌)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "개인 신규계좌와 단체 신규계좌는 본인확인서 및 증빙자료를 수취하여 실사하며, 단체 기존계좌는 법령준수·고객관계 목적 관리 정보를 검토하여 해외 납세의무자로 추정될 때 본인확인서 및 증빙자료를 수취한다.",
+        "answer": "O",
+        "trap_type": "절차 확인",
+        "correction": null,
+        "explanation": "개인·단체 신규계좌는 본인확인서 및 증빙자료를 수취하고, 단체 기존계좌는 법령준수·고객관계 목적 관리 정보를 검토한 후 추정 시 본인확인서 및 증빙자료를 수취합니다.",
+        "key_concept": "개인·단체 신규계좌 = 본인확인서·증빙자료 수취 / 단체 기존계좌 = 법령준수·고객관계 관리정보 검토 후 추정 시 수취."
+      },
+      {
+        "question_id": "DEP-OX-U07-054",
+        "section": "3. 금융정보 자동교환 협정",
+        "sub_topic": "3-3. 보고대상 예금계좌의 예외(CD 등 양도성 채권상품)",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "이행규정 제11조~제18조에 따른 정보수집 및 보고대상 금융계좌 중 '예금계좌'에는 예금·적금·부금 계좌뿐 아니라 금융시장에서 거래·유통되는 양도성 예금증서(CD) 등 증서식 예금상품도 모두 포함된다.",
+        "answer": "X",
+        "trap_type": "예외 삭제",
+        "correction": {
+          "wrong": "금융시장에서 거래·유통되는 CD 등 증서식 예금상품도 예금계좌에 포함",
+          "right": "금융시장에서 거래·유통되는 양도성 채권상품(CD 등 증서식 예금상품 포함)은 예금계좌에서 제외"
+        },
+        "explanation": "보고대상 예금계좌는 예금·적금·부금 등 계좌와 예금증서 증명 계좌를 말하나, 금융시장에서 거래·유통되는 양도성 채권상품(CD 등 증서식 예금상품 포함)은 예금계좌에서 제외됩니다.",
+        "key_concept": "보고대상 예금계좌 = 예금·적금·부금 등 (단, 시장 거래·유통 양도성 채권상품[CD 등 증서식 예금상품] 제외)."
+      },
+      {
+        "question_id": "DEP-OX-U07-055",
+        "section": "3. 금융정보 자동교환 협정",
+        "sub_topic": "3-3. 보고대상 수탁계좌의 제외 대상",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "정보수집 및 보고대상 금융계좌 중 '수탁계좌'는 타인의 이익을 위해 투자 목적으로 금융상품을 보유·계약하는 계좌로서 신탁계약은 물론 보험계약과 연금계약까지 모두 포함한다.",
+        "answer": "X",
+        "trap_type": "예외 삭제",
+        "correction": {
+          "wrong": "보험계약과 연금계약까지 수탁계좌에 포함",
+          "right": "신탁계약은 포함되나 보험·연금계약은 수탁계좌에서 제외"
+        },
+        "explanation": "수탁계좌는 타인의 이익을 위해 투자 목적으로 금융상품을 보유·계약하는 계좌로 신탁계약은 포함하지만 보험·연금계약은 제외합니다.",
+        "key_concept": "수탁계좌 = 투자 목적 금융상품 보유·계약 계좌(신탁계약 포함, 보험·연금계약 제외)."
+      },
+      {
+        "question_id": "DEP-OX-U07-056",
+        "section": "3. 금융정보 자동교환 협정",
+        "sub_topic": "3-3. 보고대상 자본지분·채무지분 및 연금계약",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "보고대상 금융계좌에는 조합의 자본·수익 지분과 신탁의 통제권자·수익자 자본 지분을 포함하는 '자본지분·채무지분'과, 1인 이상 개인의 기대수명에 기초해 일정기간 금전·급여 지급을 약정하는 '연금계약'이 포함된다.",
+        "answer": "O",
+        "trap_type": "계좌 종류 확인",
+        "correction": null,
+        "explanation": "이행규정 제11조~제18조상 정보수집 및 보고대상 금융계좌 5종(예금계좌, 수탁계좌, 자본지분·채무지분, 현금가치 보험계약, 연금계약) 중 자본지분·채무지분과 연금계약의 정의가 모두 정확합니다.",
+        "key_concept": "자본·채무지분(조합 자본·수익 지분, 신탁 통제권자·수익자 지분) / 연금계약(기대수명 기초 일정기간 금전·급여 지급 약정)."
+      },
+      {
+        "question_id": "DEP-OX-U07-057",
+        "section": "3. 금융정보 자동교환 협정",
+        "sub_topic": "3-3. 현금가치 보험계약의 제외 대상 3가지",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "현금가치가 있는 보험계약은 보고대상 금융계좌에 해당하지만, ① 일반손해보험계약, ② 순보험료가 위험보험료만으로 구성된 계약, ③ 두 보험회사 간 보장성 재보험계약은 현금가치 보험계약에서 제외된다.",
+        "answer": "O",
+        "trap_type": "제외 항목 확인",
+        "correction": null,
+        "explanation": "현금가치 보험계약은 보고대상이지만 일반손해보험계약, 순보험료가 위험보험료만으로 구성된 계약, 두 보험회사 간 보장성 재보험계약은 제외됩니다.",
+        "key_concept": "현금가치 보험계약 제외 3종 = 일반손해보험, 순보험료=위험보험료만 구성 계약, 두 보험사 간 보장성 재보험."
+      },
+      {
+        "question_id": "DEP-OX-U07-058",
+        "section": "3. 금융정보 자동교환 협정",
+        "sub_topic": "3-3. 현금가치 보험계약 제외 항목 함정",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "순보험료가 위험보험료만으로 구성된 계약이나 두 보험회사 간 보장성 재보험계약, 일반손해보험계약도 모두 현금가치 보험계약으로 보아 금융정보 자동교환 보고대상에 포함된다.",
+        "answer": "X",
+        "trap_type": "예외 삭제",
+        "correction": {
+          "wrong": "현금가치 보험계약으로 보아 보고대상에 포함",
+          "right": "일반손해보험계약, 순보험료가 위험보험료만으로 구성된 계약, 두 보험회사 간 보장성 재보험계약은 현금가치 보험계약에서 제외"
+        },
+        "explanation": "① 일반손해보험계약, ② 순보험료가 위험보험료만으로 구성된 계약, ③ 두 보험회사 간 보장성 재보험계약은 현금가치 보험계약의 범위에서 제외됩니다.",
+        "key_concept": "일반손해보험·위험보험료만 구성 계약·보장성 재보험계약 = 현금가치 보험계약 보고대상에서 제외."
+      },
+      {
+        "question_id": "DEP-OX-U07-059",
+        "section": "3. 금융정보 자동교환 협정",
+        "sub_topic": "3-3. 제외계좌의 효과 축소 함정(이행규정 제31조)",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "이행규정 제31조에 따른 제외계좌는 과세당국에 대한 보고 의무만 면제되며, 고액계좌 여부 판정을 위한 실사절차와 계좌 잔액 합산 대상 금융계좌에는 포함되어야 한다.",
+        "answer": "X",
+        "trap_type": "효과 축소 함정",
+        "correction": {
+          "wrong": "보고 의무만 면제 / 실사절차 및 계좌 잔액 합산 대상에는 포함",
+          "right": "보고 의무뿐만 아니라 실사절차 및 계좌 잔액 합산 대상 금융계좌에서도 제외"
+        },
+        "explanation": "이행규정 제31조의 제외계좌는 보고 의무뿐만 아니라 실사절차 및 계좌 잔액 합산 대상 금융계좌에서도 제외됩니다.",
+        "key_concept": "제외계좌 효과 = 보고 의무 제외 + 실사절차 제외 + 계좌 잔액 합산 대상 제외."
+      },
+      {
+        "question_id": "DEP-OX-U07-060",
+        "section": "3. 금융정보 자동교환 협정",
+        "sub_topic": "3-3. 제외계좌의 정의와 범위(이행규정 제31조)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "이행규정 제31조에 따른 제외계좌는 개인퇴직계좌, 생명보험계약 등 세제혜택 대상이고 과세당국에 보고되어 조세회피 위험이 낮은 특정 금융계좌로서, 보고 의무와 실사절차 및 계좌 잔액 합산 대상에서 모두 제외된다.",
+        "answer": "O",
+        "trap_type": "정의·효과 확인",
+        "correction": null,
+        "explanation": "제외계좌(이행규정 제31조)는 개인퇴직계좌, 생명보험계약 등 세제혜택 대상이면서 과세당국에 보고되어 조세회피 위험이 낮은 특정 금융계좌이며, 보고·실사·잔액 합산 대상에서 모두 제외됩니다.",
+        "key_concept": "제외계좌(이행규정 제31조) = 개인퇴직계좌·생명보험계약 등 조세회피 위험 낮은 계좌 → 보고·실사·잔액합산 모두 제외."
+      }
+    ];
+    /* ===================== [데이터 영역 끝] ===================== */
+
+    (function () {
+      const THEME_KEY = "dep_quiz_theme_pref";
+
+      const state = {
+        mode: "all", // "all" | "wrong"
+        currentIndex: 0,
+        allAnswers: {}, // question_id -> "O" | "X"
+        wrongAnswers: {}, // question_id -> "O" | "X"
+        wrongIds: loadWrongIds(),
+        wrongSessionIds: [],
+        allTimes: {}, // question_id -> elapsed seconds
+        wrongTimes: {}, // question_id -> elapsed seconds
+        showSummary: false,
+        questionStartAt: Date.now(),
+        timerHandle: null,
+        removedOnThisRetry: {}
+      };
+
+      const el = {
+        appTitle: document.getElementById("appTitle"),
+        appSubtitle: document.getElementById("appSubtitle"),
+        themeToggle: document.getElementById("themeToggle"),
+        tabAll: document.getElementById("tabAll"),
+        tabWrong: document.getElementById("tabWrong"),
+        allCount: document.getElementById("allCount"),
+        wrongCount: document.getElementById("wrongCount"),
+        progressFill: document.getElementById("progressFill"),
+        mainContent: document.getElementById("mainContent"),
+        bottomNav: document.getElementById("bottomNav"),
+        prevBtn: document.getElementById("prevBtn"),
+        nextBtn: document.getElementById("nextBtn"),
+        jumpBtn: document.getElementById("jumpBtn"),
+        sheetBackdrop: document.getElementById("sheetBackdrop"),
+        closeSheetBtn: document.getElementById("closeSheetBtn"),
+        qGrid: document.getElementById("qGrid")
+      };
+
+      function loadWrongIds() {
+        try {
+          const raw = localStorage.getItem(QUIZ_META.storageKey);
+          const parsed = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(parsed)) return [];
+          const validIds = new Set(questions.map(q => q.question_id));
+          return parsed.filter((id, idx) => validIds.has(id) && parsed.indexOf(id) === idx);
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveWrongIds() {
+        try {
+          localStorage.setItem(QUIZ_META.storageKey, JSON.stringify(state.wrongIds));
+        } catch (e) {
+          // private mode 등 localStorage 제한 시 무시
+        }
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        el.themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch (e) {}
+      }
+
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(THEME_KEY);
+        } catch (e) {}
+        if (saved === "dark" || saved === "light") {
+          applyTheme(saved);
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          applyTheme(prefersDark ? "dark" : "light");
+        }
+      }
+
+      function getQuestionById(id) {
+        return questions.find(q => q.question_id === id);
+      }
+
+      function getActiveList() {
+        if (state.mode === "all") return questions;
+        return state.wrongSessionIds.map(getQuestionById).filter(Boolean);
+      }
+
+      function getAnswerMap() {
+        return state.mode === "all" ? state.allAnswers : state.wrongAnswers;
+      }
+
+      function getTimeMap() {
+        return state.mode === "all" ? state.allTimes : state.wrongTimes;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatSeconds(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        if (m === 0) return `${r}초`;
+        return `${m}분 ${String(r).padStart(2, "0")}초`;
+      }
+
+      function difficultyClass(diff) {
+        if (diff === "상") return "diff-high";
+        if (diff === "하") return "diff-low";
+        return "diff-mid";
+      }
+
+      function stopTimer() {
+        if (state.timerHandle) {
+          clearInterval(state.timerHandle);
+          state.timerHandle = null;
+        }
+      }
+
+      function startTimerForCurrent() {
+        stopTimer();
+        const list = getActiveList();
+        if (state.showSummary || list.length === 0) return;
+        const q = list[state.currentIndex];
+        if (!q) return;
+        const answers = getAnswerMap();
+        if (answers[q.question_id] !== undefined) return;
+
+        state.questionStartAt = Date.now();
+        state.timerHandle = setInterval(() => {
+          const pill = document.getElementById("timerPill");
+          if (!pill) return;
+          const elapsed = Math.floor((Date.now() - state.questionStartAt) / 1000);
+          pill.textContent = `⏱ ${elapsed}초 / 목표 ${q.target_time_sec}초`;
+          pill.classList.toggle("over", elapsed > q.target_time_sec);
+        }, 500);
+      }
+
+      function updateHeaderCounts() {
+        el.allCount.textContent = questions.length;
+        el.wrongCount.textContent = state.wrongIds.length;
+        el.tabAll.classList.toggle("active", state.mode === "all");
+        el.tabAll.setAttribute("aria-selected", String(state.mode === "all"));
+        el.tabWrong.classList.toggle("active", state.mode === "wrong");
+        el.tabWrong.setAttribute("aria-selected", String(state.mode === "wrong"));
+
+        const list = getActiveList();
+        const answers = getAnswerMap();
+        const answeredCount = list.filter(q => answers[q.question_id] !== undefined).length;
+        const pct = list.length === 0 ? 0 : Math.round((answeredCount / list.length) * 100);
+        el.progressFill.style.width = `${pct}%`;
+      }
+
+      function renderExplanationHtml(q, selectedVal) {
+        const isCorrect = selectedVal === q.answer;
+        const isSaved = state.wrongIds.includes(q.question_id);
+        const autoRemoved = state.mode === "wrong" && isCorrect && state.removedOnThisRetry[q.question_id];
+        const answerLabel = q.answer === "O" ? "O (맞다)" : "X (틀리다)";
+
+        let bannerText = isCorrect
+          ? `정답입니다! · 정답 ${answerLabel}`
+          : `오답입니다 · 정답은 ${answerLabel}`;
+        if (autoRemoved && !isSaved) {
+          bannerText = `정답! 오답노트에서 자동 제거됨 · 정답 ${answerLabel}`;
+        } else if (!isCorrect && state.mode === "all" && isSaved) {
+          bannerText = `오답 (오답노트 자동 저장됨) · 정답 ${answerLabel}`;
+        }
+
+        const bookmarkLabel = isSaved ? "오답노트 빼기" : "오답노트 담기";
+
+        const correctionHtml = (q.answer === "X" && q.correction)
+          ? `
+            <div class="correction-box">
+              <span class="correction-label">틀린 키워드 교정 · ${escapeHtml(q.trap_type)}</span>
+              <div class="correction-row">
+                <div class="corr-item">
+                  <span class="corr-tag bad">오답</span>
+                  <span class="corr-text-bad">${escapeHtml(q.correction.wrong)}</span>
+                </div>
+                <div class="corr-item">
+                  <span class="corr-tag good">교정</span>
+                  <span class="corr-text-good">${escapeHtml(q.correction.right)}</span>
+                </div>
+              </div>
+            </div>
+          `
+          : "";
+
+        return `
+          <section class="explanation-box" aria-live="polite">
+            <div class="result-banner ${isCorrect ? "correct" : "wrong"}">
+              <span>${escapeHtml(bannerText)}</span>
+              <button type="button" class="bookmark-btn ${isSaved ? "saved" : ""}" id="toggleWrongBtn">
+                ${isSaved ? "★ " : "☆ "}${bookmarkLabel}
+              </button>
+            </div>
+            ${correctionHtml}
+            <h3 class="exp-section-title">상세 해설</h3>
+            <div class="exp-body ${q.answer === "O" ? "is-ok" : "is-no"}">${escapeHtml(q.explanation)}</div>
+            <div class="key-concept-box">
+              <div class="key-concept-title">핵심 한 줄 요약</div>
+              ${escapeHtml(q.key_concept)}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderSummary() {
+        stopTimer();
+        const list = getActiveList();
+        const answers = getAnswerMap();
+        const times = getTimeMap();
+
+        let correctCount = 0;
+        let answeredCount = 0;
+        let totalTime = 0;
+
+        list.forEach(q => {
+          const sel = answers[q.question_id];
+          if (sel !== undefined) {
+            answeredCount += 1;
+            if (sel === q.answer) correctCount += 1;
+          }
+          if (times[q.question_id] !== undefined) {
+            totalTime += times[q.question_id];
+          }
+        });
+
+        const wrongNow = answeredCount - correctCount;
+        const rate = list.length > 0 ? Math.round((correctCount / list.length) * 100) : 0;
+        const modeTitle = state.mode === "all"
+          ? `전체 ${questions.length}문항 풀이 완료!`
+          : "오답노트 재풀이 완료!";
+
+        el.mainContent.innerHTML = `
+          <div class="state-card">
+            <div class="state-emoji">${rate >= 80 ? "🎉" : rate >= 50 ? "💪" : "📚"}</div>
+            <h2 class="state-title">${modeTitle}</h2>
+            <p class="state-desc">
+              ${answeredCount < list.length
+                ? `총 ${list.length}문항 중 ${answeredCount}문항을 풀었습니다. 미풀이 문항도 확인해 보세요.`
+                : `수고하셨습니다! 아래 성적과 오답노트를 확인하고 틀린 지문을 집중 복습하세요.`}
+              <br/>총 소요 시간: <strong>${formatSeconds(totalTime)}</strong>
+            </p>
+            <div class="stat-grid">
+              <div class="stat-item">
+                <div class="stat-value ok-val">${correctCount}/${list.length}</div>
+                <div class="stat-label">정답 수</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">${rate}%</div>
+                <div class="stat-label">정답률</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value wrong-val">${state.wrongIds.length}</div>
+                <div class="stat-label">오답노트</div>
+              </div>
+            </div>
+            <div class="btn-stack">
+              ${state.wrongIds.length > 0
+                ? `<button type="button" class="primary-btn" id="retryWrongFromSummary">틀린 문제만 다시 풀기 (${state.wrongIds.length}문항)</button>`
+                : ""}
+              <button type="button" class="secondary-btn" id="restartModeBtn">
+                ${state.mode === "all" ? "전체 문제 처음부터 다시 풀기" : "전체 풀기 탭으로 돌아가기"}
+              </button>
+              ${wrongNow === 0 && answeredCount === list.length && state.mode === "wrong"
+                ? `<div style="font-size: 13px; color: var(--correct); font-weight: 700; margin-top: 4px;">이번 재풀이에서 모든 문제를 맞혔습니다!</div>`
+                : ""}
+            </div>
+          </div>
+        `;
+
+        el.bottomNav.classList.add("hidden");
+
+        const retryBtn = document.getElementById("retryWrongFromSummary");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", () => switchMode("wrong"));
+        }
+        document.getElementById("restartModeBtn").addEventListener("click", () => {
+          if (state.mode === "all") {
+            state.allAnswers = {};
+            state.allTimes = {};
+            state.currentIndex = 0;
+            state.showSummary = false;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            switchMode("all");
+          }
+        });
+      }
+
+      function renderEmptyWrongState() {
+        stopTimer();
+        el.bottomNav.classList.add("hidden");
+        el.mainContent.innerHTML = `
+          <div class="state-card">
+            <div class="state-emoji">✨</div>
+            <h2 class="state-title">저장된 오답이 없습니다</h2>
+            <p class="state-desc">
+              [전체 풀기] 탭에서 O/X 문제를 풀고 틀리면 자동으로 이 오답노트에 저장됩니다.<br/>
+              맞힌 문제도 해설 화면의 <strong>☆ 오답노트 담기</strong> 버튼으로 직접 추가할 수 있습니다.
+            </p>
+            <button type="button" class="primary-btn" id="goAllBtn">전체 문제 풀러 가기</button>
+          </div>
+        `;
+        document.getElementById("goAllBtn").addEventListener("click", () => switchMode("all"));
+      }
+
+      function renderOxButton(val, label, q, selectedVal, isAnswered) {
+        let cls = `ox-btn ${val === "O" ? "ox-o" : "ox-x"}`;
+        let badge = "";
+        if (isAnswered) {
+          if (val === q.answer) {
+            cls += " is-correct";
+            badge = `<span class="ox-badge">✓ 정답</span>`;
+          } else if (val === selectedVal) {
+            cls += " is-wrong";
+            badge = `<span class="ox-badge">✕ 내 선택</span>`;
+          } else {
+            cls += " is-dimmed";
+          }
+        }
+        return `
+          <button type="button" class="${cls}" data-choice="${val}" ${isAnswered ? "disabled" : ""}>
+            ${badge}
+            <span class="ox-symbol">${val}</span>
+            <span class="ox-label">${label}</span>
+          </button>
+        `;
+      }
+
+      function render() {
+        updateHeaderCounts();
+
+        if (state.showSummary) {
+          renderSummary();
+          return;
+        }
+
+        const list = getActiveList();
+        if (state.mode === "wrong" && list.length === 0) {
+          renderEmptyWrongState();
+          return;
+        }
+
+        el.bottomNav.classList.remove("hidden");
+
+        if (state.currentIndex >= list.length) {
+          state.currentIndex = Math.max(0, list.length - 1);
+        }
+
+        const q = list[state.currentIndex];
+        const answers = getAnswerMap();
+        const times = getTimeMap();
+        const selectedVal = answers[q.question_id];
+        const isAnswered = selectedVal !== undefined;
+        const savedElapsed = times[q.question_id];
+
+        const wrongToolbarHtml = state.mode === "wrong"
+          ? `
+            <div class="wrong-toolbar">
+              <span>오답 재풀이 모드 · 현재 저장 ${state.wrongIds.length}문항</span>
+              <button type="button" class="text-action-btn" id="clearWrongAllBtn">오답 전체 비우기</button>
+            </div>
+          `
+          : "";
+
+        const timerText = isAnswered
+          ? `⏱ ${savedElapsed !== undefined ? savedElapsed : 0}초 / 목표 ${q.target_time_sec}초`
+          : `⏱ 0초 / 목표 ${q.target_time_sec}초`;
+        const timerOver = isAnswered && savedElapsed > q.target_time_sec;
+
+        el.mainContent.innerHTML = `
+          ${wrongToolbarHtml}
+          <article class="card">
+            <div class="meta-row">
+              <div class="chip-group">
+                <span class="chip type">${escapeHtml(q.section)}</span>
+                <span class="chip ${difficultyClass(q.difficulty)}">난이도 ${escapeHtml(q.difficulty)}</span>
+              </div>
+              <span class="timer-pill ${timerOver ? "over" : ""}" id="timerPill">${timerText}</span>
+            </div>
+            <div class="q-number-line">
+              <span class="q-index-label">Q${String(state.currentIndex + 1).padStart(2, "0")} · ${escapeHtml(q.question_id)}</span>
+              <span class="q-subtopic">${escapeHtml(q.sub_topic)}</span>
+            </div>
+            <p class="stem">${escapeHtml(q.stem)}</p>
+            <div class="ox-choices" role="group" aria-label="O/X 정답 선택">
+              ${renderOxButton("O", "맞다", q, selectedVal, isAnswered)}
+              ${renderOxButton("X", "틀리다", q, selectedVal, isAnswered)}
+            </div>
+          </article>
+          ${isAnswered ? renderExplanationHtml(q, selectedVal) : ""}
+        `;
+
+        el.prevBtn.disabled = state.currentIndex === 0;
+        el.jumpBtn.textContent = `${state.currentIndex + 1} / ${list.length}`;
+        el.nextBtn.textContent = state.currentIndex === list.length - 1 ? "결과 보기" : "다음 →";
+
+        el.mainContent.querySelectorAll(".ox-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-choice");
+            handleAnswer(q, val);
+          });
+        });
+
+        const toggleBtn = document.getElementById("toggleWrongBtn");
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            const exists = state.wrongIds.includes(q.question_id);
+            if (exists) {
+              state.wrongIds = state.wrongIds.filter(id => id !== q.question_id);
+            } else {
+              state.wrongIds = [...state.wrongIds, q.question_id];
+            }
+            saveWrongIds();
+            render();
+          });
+        }
+
+        const clearBtn = document.getElementById("clearWrongAllBtn");
+        if (clearBtn) {
+          clearBtn.addEventListener("click", () => {
+            if (!confirm("저장된 오답노트를 모두 비울까요?")) return;
+            state.wrongIds = [];
+            state.wrongSessionIds = [];
+            state.wrongAnswers = {};
+            state.wrongTimes = {};
+            state.removedOnThisRetry = {};
+            state.currentIndex = 0;
+            saveWrongIds();
+            render();
+          });
+        }
+
+        if (!isAnswered) {
+          startTimerForCurrent();
+        } else {
+          stopTimer();
+        }
+      }
+
+      function handleAnswer(q, selectedVal) {
+        const answers = getAnswerMap();
+        if (answers[q.question_id] !== undefined) return;
+
+        const times = getTimeMap();
+        const elapsed = Math.max(1, Math.round((Date.now() - state.questionStartAt) / 1000));
+        times[q.question_id] = elapsed;
+        answers[q.question_id] = selectedVal;
+        stopTimer();
+
+        const isCorrect = selectedVal === q.answer;
+        if (!isCorrect) {
+          if (!state.wrongIds.includes(q.question_id)) {
+            state.wrongIds = [...state.wrongIds, q.question_id];
+            saveWrongIds();
+          }
+          delete state.removedOnThisRetry[q.question_id];
+        } else if (state.mode === "wrong" && state.wrongIds.includes(q.question_id)) {
+          state.wrongIds = state.wrongIds.filter(id => id !== q.question_id);
+          state.removedOnThisRetry[q.question_id] = true;
+          saveWrongIds();
+        }
+
+        render();
+      }
+
+      function switchMode(newMode) {
+        stopTimer();
+        state.mode = newMode;
+        state.currentIndex = 0;
+        state.showSummary = false;
+
+        if (newMode === "wrong") {
+          state.wrongSessionIds = [...state.wrongIds];
+          state.wrongAnswers = {};
+          state.wrongTimes = {};
+          state.removedOnThisRetry = {};
+        }
+
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function openSheet() {
+        const list = getActiveList();
+        if (list.length === 0) return;
+        const answers = getAnswerMap();
+
+        el.qGrid.innerHTML = list.map((q, idx) => {
+          const sel = answers[q.question_id];
+          let cls = "q-cell";
+          if (idx === state.currentIndex && !state.showSummary) cls += " current";
+          if (sel !== undefined) {
+            cls += sel === q.answer ? " correct" : " wrong";
+          }
+          if (state.wrongIds.includes(q.question_id)) cls += " saved";
+          return `<button type="button" class="${cls}" data-jump="${idx}">${idx + 1}</button>`;
+        }).join("");
+
+        el.qGrid.querySelectorAll(".q-cell").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.currentIndex = Number(btn.getAttribute("data-jump"));
+            state.showSummary = false;
+            closeSheet();
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+
+        el.sheetBackdrop.classList.add("open");
+      }
+
+      function closeSheet() {
+        el.sheetBackdrop.classList.remove("open");
+      }
+
+      el.appTitle.textContent = QUIZ_META.title;
+      el.appSubtitle.textContent = QUIZ_META.subtitle;
+      document.title = `${QUIZ_META.title} · 전 범위 ${questions.length}제`;
+
+      el.themeToggle.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      el.tabAll.addEventListener("click", () => switchMode("all"));
+      el.tabWrong.addEventListener("click", () => switchMode("wrong"));
+
+      el.prevBtn.addEventListener("click", () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex -= 1;
+          state.showSummary = false;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      el.nextBtn.addEventListener("click", () => {
+        const list = getActiveList();
+        if (state.currentIndex < list.length - 1) {
+          state.currentIndex += 1;
+          state.showSummary = false;
+        } else {
+          state.showSummary = true;
+        }
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      el.jumpBtn.addEventListener("click", openSheet);
+      el.closeSheetBtn.addEventListener("click", closeSheet);
+      el.sheetBackdrop.addEventListener("click", (e) => {
+        if (e.target === el.sheetBackdrop) closeSheet();
+      });
+
+      initTheme();
+      render();
+    })();
+  </script>
+</body>
+</html>

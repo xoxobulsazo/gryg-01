@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="예금일반 O/X" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>예금일반 제1편 제4장 · 전 범위 O/X 퀴즈 48제</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-muted: #f0f3f8;
+      --surface-accent: #eef4ff;
+      --text: #161b26;
+      --text-secondary: #525d73;
+      --text-muted: #768299;
+      --border: #dfe5f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #e8f0fe;
+      --correct: #0f9d58;
+      --correct-bg: #e7f6ee;
+      --correct-border: #34a853;
+      --wrong: #dc2626;
+      --wrong-bg: #fdecec;
+      --wrong-border: #ef4444;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #f59e0b;
+      --ox-o: #2563eb;
+      --ox-x: #dc2626;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --header-bg: rgba(244, 246, 250, 0.92);
+      --footer-bg: rgba(255, 255, 255, 0.95);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0e1117;
+      --surface: #171c26;
+      --surface-muted: #1f2633;
+      --surface-accent: #1a263f;
+      --text: #eef2f9;
+      --text-secondary: #b4bfd3;
+      --text-muted: #8895ad;
+      --border: #2a3344;
+      --primary: #4f8cff;
+      --primary-hover: #6da0ff;
+      --primary-soft: #1b2c4e;
+      --correct: #34d399;
+      --correct-bg: #0f2c22;
+      --correct-border: #10b981;
+      --wrong: #f87171;
+      --wrong-bg: #321619;
+      --wrong-border: #ef4444;
+      --amber: #fbbf24;
+      --amber-bg: #31250e;
+      --amber-border: #d97706;
+      --ox-o: #60a5fa;
+      --ox-x: #f87171;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      --header-bg: rgba(14, 17, 23, 0.92);
+      --footer-bg: rgba(23, 28, 38, 0.96);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--bg);
+    }
+
+    /* Sticky Top Header & Tabs */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 16px 12px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-muted);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      min-height: 40px;
+      padding: 6px 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-count {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tab-btn.wrong-tab .tab-count {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+    }
+
+    .progress-track {
+      height: 5px;
+      background: var(--surface-muted);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Main Scroll Area */
+    .content {
+      flex: 1;
+      padding: 14px 16px calc(112px + env(safe-area-inset-bottom));
+    }
+
+    .wrong-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--wrong-bg);
+      border: 1px solid var(--wrong-border);
+      font-size: 13px;
+      color: var(--wrong);
+      font-weight: 600;
+    }
+
+    .text-action-btn {
+      border: 1px solid currentColor;
+      background: var(--surface);
+      color: var(--wrong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .chip.type {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+    }
+
+    .chip.diff-high {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border-color: transparent;
+    }
+
+    .chip.diff-mid {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: transparent;
+    }
+
+    .chip.diff-low {
+      background: var(--correct-bg);
+      color: var(--correct);
+      border-color: transparent;
+    }
+
+    .timer-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      background: var(--surface-muted);
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .timer-pill.over {
+      color: var(--wrong);
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .q-number-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-index-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .q-subtopic {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .stem {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -0.015em;
+      margin: 0;
+      word-break: keep-all;
+    }
+
+    /* Large Thumb-Friendly O / X Buttons */
+    .ox-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .ox-btn {
+      position: relative;
+      min-height: 116px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ox-btn:active:not(:disabled) {
+      transform: scale(0.965);
+    }
+
+    .ox-btn.ox-o:hover:not(:disabled),
+    .ox-btn.ox-o:active:not(:disabled) {
+      border-color: var(--ox-o);
+      background: var(--surface-accent);
+    }
+
+    .ox-btn.ox-x:hover:not(:disabled),
+    .ox-btn.ox-x:active:not(:disabled) {
+      border-color: var(--ox-x);
+      background: var(--wrong-bg);
+    }
+
+    .ox-symbol {
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .ox-btn.ox-o .ox-symbol {
+      color: var(--ox-o);
+    }
+
+    .ox-btn.ox-x .ox-symbol {
+      color: var(--ox-x);
+    }
+
+    .ox-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .ox-badge {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .ox-btn.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.16);
+    }
+
+    .ox-btn.is-correct .ox-symbol,
+    .ox-btn.is-correct .ox-label {
+      color: var(--correct);
+    }
+
+    .ox-btn.is-correct .ox-badge {
+      background: var(--correct);
+      color: #ffffff;
+    }
+
+    .ox-btn.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.16);
+    }
+
+    .ox-btn.is-wrong .ox-symbol,
+    .ox-btn.is-wrong .ox-label {
+      color: var(--wrong);
+    }
+
+    .ox-btn.is-wrong .ox-badge {
+      background: var(--wrong);
+      color: #ffffff;
+    }
+
+    .ox-btn.is-dimmed {
+      opacity: 0.52;
+    }
+
+    .ox-btn:disabled {
+      cursor: default;
+    }
+
+    /* Explanation Card */
+    .explanation-box {
+      margin-top: 16px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .result-banner.correct {
+      background: var(--correct-bg);
+      color: var(--correct);
+      border: 1px solid var(--correct-border);
+    }
+
+    .result-banner.wrong {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border: 1px solid var(--wrong-border);
+    }
+
+    .bookmark-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .bookmark-btn.saved {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border-color: var(--wrong-border);
+    }
+
+    /* Keyword Correction Box for X items */
+    .correction-box {
+      padding: 12px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .correction-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--amber);
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+
+    .correction-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .corr-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .corr-tag {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-top: 1px;
+    }
+
+    .corr-tag.bad {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+    }
+
+    .corr-tag.good {
+      background: var(--correct-bg);
+      color: var(--correct);
+    }
+
+    .corr-text-bad {
+      color: var(--wrong);
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+
+    .corr-text-good {
+      color: var(--correct);
+      font-weight: 800;
+    }
+
+    .exp-section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      margin: 0 0 8px;
+    }
+
+    .exp-body {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border-left: 3px solid var(--primary);
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .exp-body.is-ok {
+      border-left-color: var(--correct);
+    }
+
+    .exp-body.is-no {
+      border-left-color: var(--wrong);
+    }
+
+    .key-concept-box {
+      margin-top: 12px;
+      padding: 12px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      font-size: 14px;
+      line-height: 1.58;
+      word-break: keep-all;
+    }
+
+    .key-concept-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    /* Empty & Summary States */
+    .state-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .state-emoji {
+      font-size: 40px;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .state-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .state-desc {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin: 0 0 20px;
+      word-break: keep-all;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .stat-item {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 8px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .stat-value.wrong-val {
+      color: var(--wrong);
+    }
+
+    .stat-value.ok-val {
+      color: var(--correct);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .primary-btn, .secondary-btn {
+      width: 100%;
+      min-height: 52px;
+      border-radius: var(--radius-md);
+      font-size: 15.5px;
+      font-weight: 800;
+      border: none;
+      padding: 12px 16px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.985);
+      background: var(--primary-hover);
+    }
+
+    .secondary-btn {
+      background: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .secondary-btn:active {
+      transform: scale(0.985);
+    }
+
+    /* Sticky Bottom Navigation Bar (iOS Safari Safe Area) */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 520px;
+      z-index: 25;
+      background: var(--footer-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 12px;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .nav-btn.next {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .nav-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .jump-trigger {
+      min-height: 48px;
+      min-width: 92px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      padding: 0 12px;
+    }
+
+    /* Jump Drawer Modal */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 75dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .sheet-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .sheet-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .q-cell {
+      min-height: 46px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      position: relative;
+    }
+
+    .q-cell.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .q-cell.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+    }
+
+    .q-cell.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+    }
+
+    .q-cell.saved::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--wrong);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="header-row">
+        <div class="brand">
+          <div class="brand-title" id="appTitle">예금일반 제1편 제4장 · O/X</div>
+          <div class="brand-sub" id="appSubtitle">우체국금융 일반현황 전 범위 O/X 48제</div>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="화면 테마 전환">🌙</button>
+      </div>
+      <div class="segmented" role="tablist" aria-label="학습 모드 선택">
+        <button type="button" class="tab-btn active" id="tabAll" role="tab" aria-selected="true">
+          <span>전체 풀기</span>
+          <span class="tab-count" id="allCount">48</span>
+        </button>
+        <button type="button" class="tab-btn wrong-tab" id="tabWrong" role="tab" aria-selected="false">
+          <span>틀린 문제만 다시 풀기</span>
+          <span class="tab-count" id="wrongCount">0</span>
+        </button>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </header>
+
+    <main class="content" id="mainContent"></main>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="문항 이동">
+      <button type="button" class="nav-btn" id="prevBtn">← 이전</button>
+      <button type="button" class="jump-trigger" id="jumpBtn" aria-label="문항 목록 열기">1 / 48</button>
+      <button type="button" class="nav-btn next" id="nextBtn">다음 →</button>
+    </nav>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet">
+      <div class="sheet-header">
+        <div class="sheet-title" id="sheetTitle">문항 한눈에 보기</div>
+        <button type="button" class="icon-btn" id="closeSheetBtn" aria-label="닫기">✕</button>
+      </div>
+      <div class="sheet-legend">
+        <span><span class="legend-dot" style="background: var(--correct);"></span>정답</span>
+        <span><span class="legend-dot" style="background: var(--wrong);"></span>오답</span>
+        <span><span class="legend-dot" style="background: var(--surface-muted); border: 1px solid var(--border);"></span>미풀이</span>
+        <span><span class="legend-dot" style="background: var(--wrong); border-radius: 999px;"></span>오답노트 저장</span>
+      </div>
+      <div class="q-grid" id="qGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       [O/X 세트 메타 정보 & 문제 데이터 영역]
+       근거 자료: docs/notes/04_예금제1편제4장.md (외부 내용 미포함)
+       총 48문항 (O 24문항 / X 24문항, 전 소주제 누락 없이 출제)
+       ========================================================================= */
+    const QUIZ_META = {
+      setId: "ox_u1_04",
+      title: "예금일반 제1편 제4장 · O/X",
+      subtitle: "우체국금융 일반현황 전 범위 48제 (04_예금제1편제4장.md)",
+      storageKey: "dep_ox_wrong_u1_04"
+    };
+
+    const questions = [
+      {
+        "question_id": "DEP-OX-U04-001",
+        "section": "1. 우체국금융의 연혁",
+        "sub_topic": "초기 우체국금융 도입",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우리나라 우체국금융은 1905년에 우편저금과 우편환을 실시하였고, 1929년에 우편보험을 실시하였다.",
+        "answer": "O",
+        "trap_type": "연도 확인",
+        "correction": null,
+        "explanation": "우체국금융 연혁상 1905년에 우편저금과 우편환이 실시되었고, 1929년에 우편보험이 실시되었습니다.",
+        "key_concept": "1905년 = 우편저금·우편환 실시 / 1929년 = 우편보험 실시."
+      },
+      {
+        "question_id": "DEP-OX-U04-002",
+        "section": "1. 우체국금융의 연혁",
+        "sub_topic": "1977년 사업 중단 및 이관",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "1977년 과도한 국가 재정 목적 활용에 따른 적자 누적 및 전문성 부재 논란으로 우체국금융 사업이 중단되면서 그 업무는 신용협동조합으로 이관되었다.",
+        "answer": "X",
+        "trap_type": "주체 치환",
+        "correction": {
+          "wrong": "신용협동조합으로 이관",
+          "right": "농업협동조합으로 이관"
+        },
+        "explanation": "1977년 과도한 국가 재정 목적 활용에 따른 적자 누적과 전문성 부재 논란으로 사업이 중단되었고, 업무는 신용협동조합이 아니라 농업협동조합으로 이관되었습니다.",
+        "key_concept": "1977년 적자 누적·전문성 부재 논란으로 사업 중단 → 농업협동조합으로 이관."
+      },
+      {
+        "question_id": "DEP-OX-U04-003",
+        "section": "1. 우체국금융의 연혁",
+        "sub_topic": "법률 제정 및 사업 재개 시점",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "「우체국예금·보험에 관한 법률」은 1983년 1월에 제정되었으며, 이를 근거로 같은 달에 우체국 금융사업이 재개되었다.",
+        "answer": "X",
+        "trap_type": "연도·시점 치환",
+        "correction": {
+          "wrong": "1983년 1월에 「우체국예금·보험에 관한 법률」 제정",
+          "right": "1982년 12월에 「우체국예금·보험에 관한 법률」 제정 → 1983년 1월 금융사업 재개"
+        },
+        "explanation": "「우체국예금·보험에 관한 법률」은 1982년 12월에 제정되었고, 그 다음 달인 1983년 1월에 우체국 금융사업이 재개되었습니다.",
+        "key_concept": "1982년 12월 「우체국예금·보험에 관한 법률」 제정 → 1983년 1월 금융사업 재개."
+      },
+      {
+        "question_id": "DEP-OX-U04-004",
+        "section": "1. 우체국금융의 연혁",
+        "sub_topic": "1983년 금융사업 재개 목적",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "1983년 1월 우편사업의 재정지원과 금융의 대중화 실현을 위해 금융사업이 재개되면서 현재의 국영금융기관 역할이 시작되었다.",
+        "answer": "O",
+        "trap_type": "연도·개념 확인",
+        "correction": null,
+        "explanation": "1983년 1월 우편사업의 재정지원과 금융의 대중화 실현을 목적으로 금융사업이 재개되었고, 이때부터 현재의 국영금융기관 역할이 시작되었습니다.",
+        "key_concept": "1983년 1월 금융사업 재개 목적 = 우편사업의 재정지원 + 금융의 대중화 실현."
+      },
+      {
+        "question_id": "DEP-OX-U04-005",
+        "section": "1. 우체국금융의 연혁",
+        "sub_topic": "전산망·온라인망 구축 연도",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "1990년 6월에 우체국 전산망과 은행 전산망을 연결하였고, 1995년에 전국 우체국 온라인망을 구축하였다.",
+        "answer": "X",
+        "trap_type": "연도 반전",
+        "correction": {
+          "wrong": "1990년 6월 은행 전산망 연결 / 1995년 전국 온라인망 구축",
+          "right": "1990년 6월 전국 우체국 온라인망 구축 / 1995년 우체국 전산망과 은행 전산망 연결"
+        },
+        "explanation": "1990년 6월에 전국 우체국 온라인망을 먼저 구축하였고, 이후 1995년에 우체국 전산망과 은행 전산망을 연결하였습니다.",
+        "key_concept": "1990년 6월 = 전국 우체국 온라인망 구축 / 1995년 = 우체국 전산망과 은행 전산망 연결."
+      },
+      {
+        "question_id": "DEP-OX-U04-006",
+        "section": "1. 우체국금융의 연혁",
+        "sub_topic": "2000년 우정사업본부 설치",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "2000년 7월 책임경영체제 확립을 위해 정보통신부(현 과학기술정보통신부) 산하에 우정사업본부가 설치되었다.",
+        "answer": "O",
+        "trap_type": "연도·주체 확인",
+        "correction": null,
+        "explanation": "2000년 7월 책임경영체제 확립을 위해 당시 정보통신부(현 과학기술정보통신부) 산하에 우정사업본부가 설치되었습니다.",
+        "key_concept": "2000년 7월 = 책임경영체제 확립을 위해 정보통신부(현 과기정통부) 산하 우정사업본부 설치."
+      },
+      {
+        "question_id": "DEP-OX-U04-007",
+        "section": "1. 우체국금융의 연혁",
+        "sub_topic": "2007년 조직 및 특별회계 분리",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "2000년 7월 우정사업본부 설치와 함께 우체국예금과 보험 조직을 분리 운영하고 통신사업특별회계를 우편·예금·보험사업 특별회계로 완전 분리하였다.",
+        "answer": "X",
+        "trap_type": "연도 치환",
+        "correction": {
+          "wrong": "2000년 7월 우정사업본부 설치와 함께 조직 및 특별회계 완전 분리",
+          "right": "2007년에 우체국예금·보험 조직 분리 운영 및 「우정사업운영에 관한 특례법」에 의거 통신사업특별회계 완전 분리"
+        },
+        "explanation": "우체국예금과 보험 조직의 분리 운영 및 「우정사업운영에 관한 특례법」에 의거한 통신사업특별회계 완전 분리(우편·예금·보험사업 특별회계)는 2000년 7월이 아니라 2007년에 이루어졌습니다.",
+        "key_concept": "2007년 = 예금·보험 조직 분리 운영 + 「우정사업운영에 관한 특례법」 의거 특별회계 완전 분리."
+      },
+      {
+        "question_id": "DEP-OX-U04-008",
+        "section": "1. 우체국금융의 연혁",
+        "sub_topic": "체크카드·스마트금융 도입",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우체국은 2011년에 독자 체크카드 사업을 시작하였고, 2012년에 스마트금융 시스템을 오픈하였다.",
+        "answer": "O",
+        "trap_type": "연도 확인",
+        "correction": null,
+        "explanation": "2011년에 우체국 독자 체크카드 사업을 시작하였고, 이듬해인 2012년에 스마트금융 시스템을 오픈하였습니다.",
+        "key_concept": "2011년 = 우체국 독자 체크카드 사업 시작 / 2012년 = 스마트금융 시스템 오픈."
+      },
+      {
+        "question_id": "DEP-OX-U04-009",
+        "section": "1. 우체국금융의 연혁",
+        "sub_topic": "스마트뱅킹 개편·차세대 시스템",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "2012년 스마트금융 시스템 오픈 이후 2018년에 스마트뱅킹을 전면 개편하였고, 2022년에 차세대 금융시스템을 도입하였다.",
+        "answer": "X",
+        "trap_type": "연도 치환",
+        "correction": {
+          "wrong": "2018년 스마트뱅킹 전면 개편 / 2022년 차세대 금융시스템 도입",
+          "right": "2019년 스마트뱅킹 전면 개편 / 2023년 차세대 금융시스템 도입"
+        },
+        "explanation": "스마트금융 시스템 오픈(2012년) 이후 스마트뱅킹 전면 개편은 2019년, 차세대 금융시스템 도입은 2023년에 이루어졌습니다.",
+        "key_concept": "스마트금융 3단계: 2012년 오픈 → 2019년 스마트뱅킹 전면 개편 → 2023년 차세대 금융시스템 도입."
+      },
+      {
+        "question_id": "DEP-OX-U04-010",
+        "section": "1. 우체국금융의 연혁",
+        "sub_topic": "우체국공익재단 설립",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "2013년에 설립된 우체국공익재단은 1995년부터 추진하던 공익사업을 승계하였다.",
+        "answer": "O",
+        "trap_type": "연도·개념 확인",
+        "correction": null,
+        "explanation": "2013년에 설립된 우체국공익재단은 1995년부터 추진해 온 공익사업을 승계하여 체계적으로 수행하고 있습니다.",
+        "key_concept": "2013년 우체국공익재단 설립 = 1995년부터 추진하던 공익사업 승계."
+      },
+      {
+        "question_id": "DEP-OX-U04-011",
+        "section": "1. 우체국금융의 연혁",
+        "sub_topic": "대국민 우체국 펀드판매",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "농어촌 등 금융소외 지역 서민의 자산형성을 지원하기 위한 대국민 우체국 펀드판매는 2013년부터 실시되었다.",
+        "answer": "X",
+        "trap_type": "연도 치환",
+        "correction": {
+          "wrong": "2013년부터 대국민 우체국 펀드판매 실시",
+          "right": "2018년부터 대국민 우체국 펀드판매 실시 (2013년은 우체국공익재단 설립)"
+        },
+        "explanation": "대국민 우체국 펀드판매는 농어촌 등 금융소외 지역 서민 자산형성 지원을 목적으로 2018년에 실시되었습니다. 2013년은 우체국공익재단이 설립된 해입니다.",
+        "key_concept": "2013년 = 우체국공익재단 설립 / 2018년 = 대국민 우체국 펀드판매 실시."
+      },
+      {
+        "question_id": "DEP-OX-U04-012",
+        "section": "1. 우체국금융의 연혁",
+        "sub_topic": "2023년 마이데이터 본허가",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "2023년에 우체국금융은 국가기관 최초로 마이데이터(본인신용정보관리업) 본허가를 획득하고 차세대 금융시스템을 도입하였다.",
+        "answer": "O",
+        "trap_type": "연도·개념 확인",
+        "correction": null,
+        "explanation": "2023년에 국가기관 최초로 마이데이터(본인신용정보관리업) 본허가를 획득하였으며, 차세대 금융시스템도 도입하였습니다.",
+        "key_concept": "2023년 = 국가기관 최초 마이데이터(본인신용정보관리업) 본허가 획득 + 차세대 금융시스템 도입."
+      },
+      {
+        "question_id": "DEP-OX-U04-013",
+        "section": "2. 우체국금융의 업무범위",
+        "sub_topic": "2-1. 법적 지위와 운영 목적",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우체국금융은 경영주체가 국가이므로 사업의 영리만을 목적으로 하지 않으며, 「우정사업운영에 관한 특례법」 및 「우체국예금·보험에 관한 법률」 등 소관 특별법에 의해 운영되는 국내 유일의 소매금융 중심 국영금융기관이다.",
+        "answer": "O",
+        "trap_type": "개념 확인",
+        "correction": null,
+        "explanation": "우체국금융은 국가가 경영주체인 국영금융기관(국내 유일의 소매금융 중심 국영 금융기관)으로, 영리만을 목적으로 하지 않으며 「우정사업운영에 관한 특례법」과 「우체국예금·보험에 관한 법률」 등 소관 특별법에 의해 운영됩니다.",
+        "key_concept": "우체국금융 = 경영주체 '국가', 소관 특별법 운영, 국내 유일 소매금융 중심 국영금융기관."
+      },
+      {
+        "question_id": "DEP-OX-U04-014",
+        "section": "2. 우체국금융의 업무범위",
+        "sub_topic": "2-1. 국가 지급 보장 근거",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "「우체국예금·보험에 관한 법률」 제4조에 따라 우체국예금의 원금과 이자 및 우체국보험의 보험금 등 전액을 국가가 법으로 지급 보장한다.",
+        "answer": "O",
+        "trap_type": "법령·조항 확인",
+        "correction": null,
+        "explanation": "「우체국예금·보험에 관한 법률」 제4조는 우체국예금의 원금과 이자, 우체국보험의 보험금 등 전액에 대한 국가의 지급 보장을 명시하고 있습니다.",
+        "key_concept": "「우체국예금·보험에 관한 법률」 제4조 = 예금 원금·이자 및 보험금 등 전액 국가 지급 보장."
+      },
+      {
+        "question_id": "DEP-OX-U04-015",
+        "section": "2. 우체국금융의 업무범위",
+        "sub_topic": "2-1. 취급 제한 업무",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우체국금융은 「은행법」과 「보험업법」의 적용을 받으므로 일반은행이나 보험회사와 마찬가지로 대출(여신), 신탁, 신용카드 업무를 제한 없이 취급한다.",
+        "answer": "X",
+        "trap_type": "근거법·업무범위 반전",
+        "correction": {
+          "wrong": "은행법·보험업법 적용으로 대출(여신)·신탁·신용카드 업무를 제한 없이 취급",
+          "right": "소관 특별법에 의해 운영되므로 대출(여신), 신탁, 신용카드 등 일부 금융 업무에 제한을 받음"
+        },
+        "explanation": "우체국금융은 일반은행(은행법)이나 보험회사(보험업법)와 달리 소관 특별법에 의해 운영되므로 대출(여신), 신탁, 신용카드 등 일부 금융 업무의 취급에 제한을 받습니다.",
+        "key_concept": "소관 특별법 운영 → 대출(여신)·신탁·신용카드 등 일부 금융 업무 취급 제한."
+      },
+      {
+        "question_id": "DEP-OX-U04-016",
+        "section": "2. 우체국금융의 업무범위",
+        "sub_topic": "2-1. 우체국예금 예금자보호 비교",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "우체국예금은 「예금자보호법」에 따른 예금보험공사 보호대상으로서 1인당 최고 1억 원(세전)까지 지급이 보장된다.",
+        "answer": "X",
+        "trap_type": "보호 주체·한도 치환",
+        "correction": {
+          "wrong": "「예금자보호법」에 따라 예금보험공사가 1인당 최고 1억 원까지 보장",
+          "right": "「우체국예금·보험에 관한 법률」 제4조에 따라 국가가 원금·이자 전액 지급 보장 (예금보험공사 보호대상 아님)"
+        },
+        "explanation": "우체국예금은 예금보험공사 보호대상이 아니며, 「우체국예금·보험에 관한 법률」 제4조에 따라 국가가 원금과 이자 전액을 지급 보장합니다.",
+        "key_concept": "우체국예금 = 예금보험공사 보호대상 아님 → 국가가 원금·이자 전액 지급 보장."
+      },
+      {
+        "question_id": "DEP-OX-U04-017",
+        "section": "2. 우체국금융의 업무범위",
+        "sub_topic": "2-1. 은행·저축은행 예금자보호",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "은행과 저축은행의 예금은 「예금자보호법」에 근거하여 예금보험공사가 1인당 최고 1억 원(세전)까지 지급을 보장한다.",
+        "answer": "O",
+        "trap_type": "수치·기관 확인",
+        "correction": null,
+        "explanation": "은행 및 저축은행은 「예금자보호법」에 따라 예금보험공사가 1인당 최고 1억 원(세전)까지 지급을 보장합니다.",
+        "key_concept": "은행·저축은행 = 「예금자보호법」(예금보험공사), 1인당 최고 1억 원(세전) 보장."
+      },
+      {
+        "question_id": "DEP-OX-U04-018",
+        "section": "2. 우체국금융의 업무범위",
+        "sub_topic": "2-1. 상호금융 보호 기금 주체",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "농·축협, 신협, 새마을금고 등 상호금융의 예금은 「예금자보호법」에 따라 예금보험공사가 1인당 1억 원까지 보호한다.",
+        "answer": "X",
+        "trap_type": "보호 주체 치환",
+        "correction": {
+          "wrong": "「예금자보호법」에 따라 예금보험공사가 보호",
+          "right": "소관 법률 내 예금자보호준비금(자체 기금)으로 1인당 1억 원까지 보호"
+        },
+        "explanation": "상호금융(농·축협, 신협, 새마을금고 등)은 예금보험공사가 아니라 각 소관 법률 내 예금자보호준비금(자체 기금)으로 1인당 1억 원까지 보호합니다.",
+        "key_concept": "상호금융(농·축협, 신협, 새마을금고 등) = 예보 아님, 소관 법률 내 자체 기금(예금자보호준비금) 1억 원 보호."
+      },
+      {
+        "question_id": "DEP-OX-U04-019",
+        "section": "2. 우체국금융의 업무범위",
+        "sub_topic": "2-1. 상호금융 조합별 적용 원칙",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "상호금융 등 2금융권은 영업점이 독립 법인체로 운영되므로 예금자보호 한도(1억 원)는 거래하는 각 사업체(조합)별로 적용된다.",
+        "answer": "O",
+        "trap_type": "개념 확인",
+        "correction": null,
+        "explanation": "2금융권 상호금융은 영업점이 독립 법인체로 운영되기 때문에 1인당 1억 원의 보호 한도가 거래하는 각 사업체(조합)별로 적용됩니다.",
+        "key_concept": "상호금융 = 영업점이 독립 법인체 → 거래하는 각 사업체(조합)별로 1억 원 적용."
+      },
+      {
+        "question_id": "DEP-OX-U04-020",
+        "section": "2. 우체국금융의 업무범위",
+        "sub_topic": "2-1. 상호금융 본점·지점 합산",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "상호금융은 독립 법인체로 운영되므로 동일한 지역 조합 내의 본점과 지점에 예치한 예금도 각각 별도로 1억 원씩 보호된다.",
+        "answer": "X",
+        "trap_type": "합산 규정 반전",
+        "correction": {
+          "wrong": "각 지역 본점과 지점의 예금도 각각 별도로 1억 원씩 보호",
+          "right": "각 지역 본점과 지점의 예금은 합산하여 1억 원까지 보호"
+        },
+        "explanation": "상호금융은 서로 다른 사업체(조합)별로 1억 원이 적용되지만, 각 지역 본점과 지점의 예금은 합산하여 1억 원까지 보호됩니다.",
+        "key_concept": "상호금융 보호 한도: 각 사업체(조합)별 적용 / 동일 지역 본점·지점 예금은 합산하여 1억 원."
+      },
+      {
+        "question_id": "DEP-OX-U04-021",
+        "section": "2. 우체국금융의 업무범위",
+        "sub_topic": "2-2. 우체국예금 구분·고시 주체",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우체국예금은 크게 요구불예금과 저축성예금으로 구분되며, 예금상품의 구체적인 종류, 가입대상, 금리 등은 과학기술정보통신부장관이 정하여 고시한다.",
+        "answer": "O",
+        "trap_type": "주체·분류 확인",
+        "correction": null,
+        "explanation": "우체국예금은 요구불예금과 저축성예금으로 구분되며, 예금상품의 구체적인 종류, 가입대상, 금리 등은 과학기술정보통신부장관이 정하여 고시합니다.",
+        "key_concept": "우체국예금 = 요구불·저축성 구분 / 종류·가입대상·금리 고시 주체 = 과학기술정보통신부장관."
+      },
+      {
+        "question_id": "DEP-OX-U04-022",
+        "section": "2. 우체국금융의 업무범위",
+        "sub_topic": "2-2. 예금 고시 주체 함정",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "우체국예금 상품의 구체적인 종류, 가입대상, 금리 등은 우정사업본부장이 정하여 고시한다.",
+        "answer": "X",
+        "trap_type": "주체 반전",
+        "correction": {
+          "wrong": "우체국예금 상품 종류·가입대상·금리 고시 주체 = 우정사업본부장",
+          "right": "우체국예금 고시 주체 = 과학기술정보통신부장관 (우정사업본부장은 우체국보험 고시 주체)"
+        },
+        "explanation": "우체국예금 상품의 종류·가입대상·금리 등의 고시 주체는 '과학기술정보통신부장관'입니다. '우정사업본부장'은 우체국보험 상품별 명칭·특약·보장내용 등의 고시 주체입니다.",
+        "key_concept": "고시 주체 구분 필수! 예금 = 과학기술정보통신부장관 / 보험 = 우정사업본부장."
+      },
+      {
+        "question_id": "DEP-OX-U04-023",
+        "section": "2. 우체국금융의 업무범위",
+        "sub_topic": "2-2. 특별법 우선 원칙 (기출 함정)",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "우체국예금의 소멸시효와 제한능력자(법률상 무능력자)의 행위는 타 금융기관 예금과 같이 일반법인 민법·상법의 규정을 우선적으로 적용한다.",
+        "answer": "X",
+        "trap_type": "법령 우선순위 반전",
+        "correction": {
+          "wrong": "일반법인 민법·상법의 규정을 우선적으로 적용",
+          "right": "소관 특별법인 「우체국예금·보험에 관한 법률」이 일반법(민법·상법)보다 우선 적용"
+        },
+        "explanation": "타 금융기관 예금은 민법·상법의 적용을 받으나, 우체국예금은 소관 특별법인 「우체국예금·보험에 관한 법률」이 일반법(민법·상법)보다 우선 적용됩니다.",
+        "key_concept": "특별법 우선 원칙: 우체국예금은 민법·상법보다 「우체국예금·보험에 관한 법률」이 우선 적용."
+      },
+      {
+        "question_id": "DEP-OX-U04-024",
+        "section": "2. 우체국금융의 업무범위",
+        "sub_topic": "2-2. 소멸시효·제한능력자 특별 규정",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "우체국예금은 소관 특별법이 우선 적용되므로 10년간 거래 없을 시 소멸시효 완성 등 소멸시효와 제한능력자(법률상 무능력자)의 행위 등에 관해 일반법과 다른 특별 규정을 두고 있다.",
+        "answer": "O",
+        "trap_type": "기간·개념 확인",
+        "correction": null,
+        "explanation": "우체국예금은 「우체국예금·보험에 관한 법률」이 우선 적용되어 10년간 거래 없을 시 소멸시효 완성 등 소멸시효와 제한능력자(법률상 무능력자)의 행위 등에 관해 일반법과 다른 특별 규정을 둡니다.",
+        "key_concept": "특별법 우선 적용 예시 = 소멸시효(10년간 거래 없을 시 완성 등), 제한능력자(법률상 무능력자) 행위."
+      },
+      {
+        "question_id": "DEP-OX-U04-025",
+        "section": "2. 우체국금융의 업무범위",
+        "sub_topic": "2-2. 건전성 기준 — 자기자본",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "건전성 관리 기준상 우체국예금은 일반은행과 달리 주식 발행이 없으므로 자기자본에 자본금 및 주식발행 초과금이 없다.",
+        "answer": "O",
+        "trap_type": "개념 확인",
+        "correction": null,
+        "explanation": "우체국예금은 국가가 경영하여 주식 발행이 없으므로, 건전성 관리 기준상 자기자본에 자본금 및 주식발행 초과금이 없다는 점에서 일반은행과 차이가 있습니다.",
+        "key_concept": "우체국예금 자기자본 특징 = 주식 발행 없음 → 자본금 및 주식발행 초과금 없음."
+      },
+      {
+        "question_id": "DEP-OX-U04-026",
+        "section": "2. 우체국금융의 업무범위",
+        "sub_topic": "2-2. 건전성 기준 — 타인자본 예외",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "우체국예금은 예금을 통한 예수부채만 존재하므로 은행채 발행이나 금융기관 차입은 물론, 환매조건부채권(RP) 매도를 통한 차입부채도 일절 존재할 수 없다.",
+        "answer": "X",
+        "trap_type": "예외 삭제",
+        "correction": {
+          "wrong": "환매조건부채권(RP) 매도를 통한 차입부채도 일절 존재할 수 없음",
+          "right": "은행채 발행·금융기관 차입을 통한 차입부채는 없으나, 환매조건부채권(RP) 매도 등을 통한 차입부채는 있을 수 있음"
+        },
+        "explanation": "우체국예금은 원칙적으로 예수부채만 있고 은행채 발행·금융기관 차입을 통한 차입부채는 없지만, 예외적으로 환매조건부채권(RP) 매도 등을 통한 차입부채는 있을 수 있습니다.",
+        "key_concept": "타인자본: 은행채·금융기관 차입부채 없음 / 단, 환매조건부채권(RP) 매도 등 차입부채는 예외적으로 가능."
+      },
+      {
+        "question_id": "DEP-OX-U04-027",
+        "section": "2. 우체국금융의 업무범위",
+        "sub_topic": "2-2. 건전성 기준 — 여신 예외",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "우체국예금은 대출 업무가 제한되므로 우편대체 계좌대월과 같은 특수한 경우를 포함하여 어떠한 경우에도 여신(대출)이 존재하지 않는다.",
+        "answer": "X",
+        "trap_type": "예외 삭제",
+        "correction": {
+          "wrong": "우편대체 계좌대월을 포함해 어떠한 경우에도 여신(대출)이 존재하지 않음",
+          "right": "우편대체 계좌대월 등 일부 특수한 경우를 제외하고는 여신(대출)이 없음 (특수한 경우 예외 존재)"
+        },
+        "explanation": "건전성 관리 기준상 우체국예금은 원칙적으로 여신(대출)이 없으나, 우편대체 계좌대월 등 일부 특수한 경우에는 여신이 존재할 수 있습니다.",
+        "key_concept": "여신: 원칙적으로 여신(대출) 없음 / 단, 우편대체 계좌대월 등 일부 특수한 경우 예외."
+      },
+      {
+        "question_id": "DEP-OX-U04-028",
+        "section": "2. 우체국금융의 업무범위",
+        "sub_topic": "2-2. 우체국보험 목적과 종류",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우체국보험은 피보험자의 생명·신체의 상해를 보험사고로 취급하여 국민 경제생활 안정과 공공복리 증진에 이바지하며, 보장성보험·저축성보험·연금보험으로 구분된다.",
+        "answer": "O",
+        "trap_type": "개념 확인",
+        "correction": null,
+        "explanation": "우체국보험은 피보험자의 생명·신체의 상해를 보험사고로 취급하며, 보험의 보편화를 통해 재해 위험에 공동 대처하고 국민 경제생활 안정과 공공복리 증진에 이바지합니다. 종류는 보장성보험, 저축성보험, 연금보험입니다.",
+        "key_concept": "우체국보험 = 생명·신체 상해 보험사고 / 종류 = 보장성·저축성·연금보험."
+      },
+      {
+        "question_id": "DEP-OX-U04-029",
+        "section": "2. 우체국금융의 업무범위",
+        "sub_topic": "2-2. 우체국보험 계약 한도액",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "우체국보험의 계약 보험금 한도액은 보험종류별로 피보험자 1인당 5천만 원으로 제한된다.",
+        "answer": "X",
+        "trap_type": "숫자 치환",
+        "correction": {
+          "wrong": "피보험자 1인당 5천만 원으로 제한",
+          "right": "피보험자 1인당 4천만 원으로 제한"
+        },
+        "explanation": "우체국보험의 계약 보험금 한도액은 보험종류별로 피보험자 1인당 4천만 원으로 제한됩니다.",
+        "key_concept": "우체국보험 계약 보험금 한도액 = 보험종류별 피보험자 1인당 4천만 원."
+      },
+      {
+        "question_id": "DEP-OX-U04-030",
+        "section": "2. 우체국금융의 업무범위",
+        "sub_topic": "2-2. 우체국보험 고시 주체",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "우체국보험의 상품별 명칭, 특약, 보험기간, 보험료납입기간, 가입연령, 보장내용 등은 우정사업본부장이 정하여 고시한다.",
+        "answer": "O",
+        "trap_type": "주체 확인",
+        "correction": null,
+        "explanation": "우체국예금의 종류·가입대상·금리 등은 과학기술정보통신부장관이 고시하지만, 우체국보험의 상품별 명칭, 특약, 보험기간, 보험료납입기간, 가입연령, 보장내용 등은 우정사업본부장이 정하여 고시합니다.",
+        "key_concept": "우체국보험(명칭·특약·보험기간·납입기간·가입연령·보장내용) 고시 주체 = 우정사업본부장."
+      },
+      {
+        "question_id": "DEP-OX-U04-031",
+        "section": "2. 우체국금융의 업무범위",
+        "sub_topic": "2-3. 직접 취급 기타 금융업무",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우체국이 직접 취급하는 기타 금융업무에는 우편환, 우편대체, 체크카드, 집합투자증권(펀드) 판매, 외국환, 전자금융 업무가 포함된다.",
+        "answer": "O",
+        "trap_type": "업무 범위 확인",
+        "correction": null,
+        "explanation": "우체국은 우체국예금·보험 외에 우편환, 우편대체, 체크카드, 집합투자증권(펀드) 판매, 외국환, 전자금융 업무를 직접 취급합니다.",
+        "key_concept": "직접 취급 기타 금융업무 = 우편환, 우편대체, 체크카드, 집합투자증권(펀드) 판매, 외국환, 전자금융."
+      },
+      {
+        "question_id": "DEP-OX-U04-032",
+        "section": "2. 우체국금융의 업무범위",
+        "sub_topic": "2-3. 직접 취급 vs 제휴 대행 구분",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "신용카드 자체 발급, 증권계좌 개설, 노란우산 공제 판매는 우체국이 민영금융기관과 제휴 없이 독자적으로 직접 취급하는 금융업무이다.",
+        "answer": "X",
+        "trap_type": "업무 구분 반전",
+        "correction": {
+          "wrong": "우체국이 독자적으로 직접 취급하는 금융업무",
+          "right": "민영금융기관과의 업무제휴를 통한 대행 업무(신용카드 발급 대행, 증권계좌 개설 대행, 노란우산 공제 판매대행)"
+        },
+        "explanation": "신용카드 업무는 우체국이 직접 취급하지 못하며, 신용카드 발급 대행, 증권계좌 개설 대행, 노란우산 공제 판매대행은 모두 민영금융기관과의 업무제휴를 통한 대행 업무입니다.",
+        "key_concept": "신용카드 발급·증권계좌 개설·노란우산 공제 판매 = 직접 취급(X), 민영금융기관 제휴 대행 업무(O)."
+      },
+      {
+        "question_id": "DEP-OX-U04-033",
+        "section": "2. 우체국금융의 업무범위",
+        "sub_topic": "2-3. 창구망 개방·제휴 대행 업무",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우체국은 전국 금융창구망을 민영금융기관에 개방하여 도시·농어촌 간 금융서비스 격차를 해소하고 있으며, 결제대금 수납, 은행 입·출금서비스 제공, 건설근로자퇴직공제금 접수대행 등을 업무제휴로 대행할 수 있다.",
+        "answer": "O",
+        "trap_type": "업무 범위 확인",
+        "correction": null,
+        "explanation": "우체국은 창구망 개방을 통해 신용카드 발급 대행, 증권계좌 개설 대행, 결제대금 수납, 은행 입·출금서비스 제공, 노란우산 공제 판매대행, 건설근로자퇴직공제금 접수대행 등을 대행합니다.",
+        "key_concept": "제휴 대행 업무 = 신용카드 발급·증권계좌 개설·결제대금 수납·은행 입출금·노란우산·건설근로자퇴직공제금 접수."
+      },
+      {
+        "question_id": "DEP-OX-U04-034",
+        "section": "2. 우체국금융의 업무범위",
+        "sub_topic": "2-3. 신탁 제휴 대행 불가 (기출 함정)",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "우체국은 신탁 업무를 직접 취급할 수는 없지만, 민영금융기관과의 업무제휴를 통해 신탁서비스를 대행하여 취급할 수 있다.",
+        "answer": "X",
+        "trap_type": "제휴 가능 범위 오류",
+        "correction": {
+          "wrong": "업무제휴를 통해 신탁서비스를 대행하여 취급 가능",
+          "right": "우체국이 직접 취급하지 못하는 '신탁'은 제휴 대행 업무에도 포함되지 않음"
+        },
+        "explanation": "우체국은 대출(여신)·신탁·신용카드 업무에 제한을 받으며, 그중 '신탁'은 직접 취급하지 못할 뿐 아니라 민영금융기관과의 제휴 대행 업무에도 포함되지 않습니다.",
+        "key_concept": "신탁 = 직접 취급 불가 + 민영금융기관 제휴 대행 업무에도 미포함!"
+      },
+      {
+        "question_id": "DEP-OX-U04-035",
+        "section": "3. 우체국금융의 4대 핵심 역할",
+        "sub_topic": "보편적 금융서비스 제공",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우체국금융은 민간 금융기관의 점포 통·폐합과 수도권·도시 집중화 속에서도 수익성과 관계없이 전국 우체국 국사를 금융창구로 운영하여 농어촌·도서산간 등 금융소외 지역에 지역 차별 없는 금융 접근성을 제공한다.",
+        "answer": "O",
+        "trap_type": "개념 확인",
+        "correction": null,
+        "explanation": "보편적 금융서비스 제공은 우체국금융의 핵심 역할 중 하나로, 수익성과 관계없이 전국 우체국 국사를 금융창구로 운영해 농어촌·도서산간 등 금융소외 지역의 접근성을 보장합니다.",
+        "key_concept": "역할 1(보편적 금융서비스) = 수익성과 무관하게 전국 국사 운영, 농어촌·도서산간 금융 접근성 제공."
+      },
+      {
+        "question_id": "DEP-OX-U04-036",
+        "section": "3. 우체국금융의 4대 핵심 역할",
+        "sub_topic": "우편사업 지원 — 시설 공유·전용",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "우체국금융은 ICT 발달에 따른 우편 물량 감소 환경에서 기존 시설·인력 공유로 인건비를 절감하고 시너지를 창출하며, 「우정사업운영에 관한 특례법」상 적자 발생 등 필요 시 우편·예금·보험 특별회계 세출예산 각각의 총액 범위에서 상호 이용·전용하여 우편서비스를 재정적으로 지원한다.",
+        "answer": "O",
+        "trap_type": "법령·제도 확인",
+        "correction": null,
+        "explanation": "우체국금융은 기존 시설·인력 공유로 시너지를 내며, 「우정사업운영에 관한 특례법」상 적자 발생 등 필요 시 우편·예금·보험 특별회계 세출예산 각각의 총액 범위에서 상호 이용·전용하여 우편사업을 재정적으로 지원합니다.",
+        "key_concept": "역할 2(우편사업 지원) = 시설·인력 공유 + 「우정사업운영에 관한 특례법」상 특별회계 세출예산 총액 범위 상호 이용·전용."
+      },
+      {
+        "question_id": "DEP-OX-U04-037",
+        "section": "3. 우체국금융의 4대 핵심 역할",
+        "sub_topic": "특별회계 상호 이용·전용 금지 함정",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "우편·예금·보험사업 특별회계는 완전히 분리되어 있으므로, 우편사업에 적자가 발생하더라도 예금·보험 특별회계 세출예산과의 상호 이용·전용은 법률상 허용되지 않는다.",
+        "answer": "X",
+        "trap_type": "예외 삭제",
+        "correction": {
+          "wrong": "적자 발생 시에도 특별회계 세출예산 간 상호 이용·전용은 허용되지 않음",
+          "right": "「우정사업운영에 관한 특례법」상 적자 발생 등 필요 시 우편·예금·보험 특별회계 세출예산 각각의 총액 범위에서 상호 이용·전용 가능"
+        },
+        "explanation": "2007년 특별회계가 분리되었더라도 「우정사업운영에 관한 특례법」에 따라 적자 발생 등 필요한 경우에는 우편·예금·보험 특별회계 세출예산 각각의 총액 범위에서 상호 이용·전용할 수 있습니다.",
+        "key_concept": "특별회계 분리 후에도 「우정사업운영에 관한 특례법」상 필요 시 세출예산 총액 범위 내 상호 이용·전용 가능."
+      },
+      {
+        "question_id": "DEP-OX-U04-038",
+        "section": "3. 우체국금융의 4대 핵심 역할",
+        "sub_topic": "국가 재정 지원 — 일반회계 전출",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "우체국금융은 「국가재정법」 및 「정부기업예산법」에 의거하여 1998년(IMF 외환위기)부터 이익금 일부를 일반회계로 전출하여 국가 재정에 귀속시키고 있다.",
+        "answer": "O",
+        "trap_type": "법령·연도 확인",
+        "correction": null,
+        "explanation": "우체국금융은 「국가재정법」 및 「정부기업예산법」에 근거해 1998년(IMF 외환위기)부터 이익금 일부를 일반회계로 전출해 국가 재정에 기여하고 있습니다.",
+        "key_concept": "「국가재정법」·「정부기업예산법」 의거 1998년(IMF 외환위기)부터 이익금 일부 일반회계 전출."
+      },
+      {
+        "question_id": "DEP-OX-U04-039",
+        "section": "3. 우체국금융의 4대 핵심 역할",
+        "sub_topic": "공적자금상환기금 출연 여부",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "우체국금융은 외환위기 당시 정부로부터 공적자금을 지원받지 않았기 때문에 공적자금상환기금에는 출연하지 않는다.",
+        "answer": "X",
+        "trap_type": "사실 반전",
+        "correction": {
+          "wrong": "공적자금을 지원받지 않아 공적자금상환기금에 출연하지 않음",
+          "right": "공적자금을 지원받지 않았음에도 2004년부터 매년 공적자금상환기금에 출연"
+        },
+        "explanation": "우체국금융은 공적자금을 지원받지 않았음에도 국가 재정 및 경제 회복 지원 역할의 일환으로 2004년부터 매년 공적자금상환기금에 출연하고 있습니다.",
+        "key_concept": "우체국금융 = 공적자금 미지원에도 2004년부터 매년 공적자금상환기금 출연."
+      },
+      {
+        "question_id": "DEP-OX-U04-040",
+        "section": "3. 우체국금융의 4대 핵심 역할",
+        "sub_topic": "일반회계 전출 vs 기금 출연 연도",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "우체국금융은 2004년부터 이익금 일부를 일반회계로 전출하기 시작하였고, 1998년부터 매년 공적자금상환기금에 출연하고 있다.",
+        "answer": "X",
+        "trap_type": "연도 반전",
+        "correction": {
+          "wrong": "2004년 일반회계 전출 시작 / 1998년 공적자금상환기금 출연 시작",
+          "right": "1998년(IMF 외환위기) 일반회계 전출 시작 / 2004년 공적자금상환기금 출연 시작"
+        },
+        "explanation": "일반회계 전출 시작 연도가 1998년(IMF 외환위기)이고, 공적자금상환기금 출연 시작 연도가 2004년입니다.",
+        "key_concept": "1998년 = 이익금 일부 일반회계 전출 시작 / 2004년 = 공적자금상환기금 매년 출연 시작."
+      },
+      {
+        "question_id": "DEP-OX-U04-041",
+        "section": "3. 우체국금융의 4대 핵심 역할",
+        "sub_topic": "공공자금관리기금 예탁",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "우체국금융은 「공공자금관리기금법」에 의해 금융자금 일부를 공공자금관리기금에 예탁하여 국가 재정 부담을 완화하고 중소·벤처기업 투자 등 공적 투자를 수행한다.",
+        "answer": "O",
+        "trap_type": "법령·개념 확인",
+        "correction": null,
+        "explanation": "우체국금융은 「공공자금관리기금법」에 따라 금융자금 일부를 공공자금관리기금에 예탁하여 국가 재정 부담을 완화하고 중소·벤처기업 투자 등 공적 투자를 수행합니다.",
+        "key_concept": "「공공자금관리기금법」 → 금융자금 일부 공공자금관리기금 예탁, 국가 재정 부담 완화·중소·벤처기업 투자."
+      },
+      {
+        "question_id": "DEP-OX-U04-042",
+        "section": "3. 우체국금융의 4대 핵심 역할",
+        "sub_topic": "서민경제 활성화 및 공익재단",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "우체국금융은 기초생활수급자·장애인·소년소녀가장·다문화가정 등 취약계층과 서민·소상공인을 대상으로 압류방지통장, 특별우대이율, 수수료 면제, 정부 지원금 신청 대행을 지원하며, 2007년 우체국공익재단을 설립하여 공익사업을 수행하고 있다.",
+        "answer": "X",
+        "trap_type": "연도 치환",
+        "correction": {
+          "wrong": "2007년 우체국공익재단 설립",
+          "right": "2013년 우체국공익재단 설립 (미래세대 육성, 의료복지 인프라 조성, 친환경 활동 등 수행)"
+        },
+        "explanation": "취약계층 대상 공익형 금융상품(압류방지통장, 특별우대이율), 수수료 면제, 정부 지원금 신청 대행 내용은 맞으나, 우체국공익재단 설립 연도는 2007년이 아니라 2013년입니다(미래세대 육성, 의료복지 인프라 조성, 친환경 활동 등 수행).",
+        "key_concept": "서민경제 활성화 지원 + 2013년 우체국공익재단 설립(미래세대 육성·의료복지 인프라·친환경 활동)."
+      },
+      {
+        "question_id": "DEP-OX-U04-043",
+        "section": "4. 우체국금융 관련 소관 법령 체계",
+        "sub_topic": "우정사업운영에 관한 특례법 체계",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "우체국금융 관련 소관 법령 체계상 「우정사업운영에 관한 특례법」은 대통령령인 「우정사업운영에 관한 특례법 시행령」을 두고 있으나, 별도의 부령은 두고 있지 않다.",
+        "answer": "O",
+        "trap_type": "법령 체계 확인",
+        "correction": null,
+        "explanation": "소관 법령 체계표상 「우정사업운영에 관한 특례법」에는 대통령령인 「우정사업운영에 관한 특례법 시행령」만 있고 부령은 없습니다.",
+        "key_concept": "「우정사업운영에 관한 특례법」 = 시행령(대통령령) 있음 / 부령 없음."
+      },
+      {
+        "question_id": "DEP-OX-U04-044",
+        "section": "4. 우체국금융 관련 소관 법령 체계",
+        "sub_topic": "우체국예금·보험법 하위 법령",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "「체신관서의 국채·공채 매도 등에 관한 규칙」은 「우체국예금·보험에 관한 법률」의 대통령령에 해당한다.",
+        "answer": "X",
+        "trap_type": "법령 계층 치환",
+        "correction": {
+          "wrong": "대통령령에 해당",
+          "right": "부령(과기정통부령 등)에 해당 (대통령령은 「우체국예금·보험에 관한 법률 시행령」)"
+        },
+        "explanation": "「우체국예금·보험에 관한 법률」의 대통령령은 「우체국예금·보험에 관한 법률 시행령」이며, 「우체국예금·보험에 관한 법률 시행규칙」과 「체신관서의 국채·공채 매도 등에 관한 규칙」은 모두 부령입니다.",
+        "key_concept": "「우체국예금·보험에 관한 법률」 부령 = 시행규칙 + 「체신관서의 국채·공채 매도 등에 관한 규칙」."
+      },
+      {
+        "question_id": "DEP-OX-U04-045",
+        "section": "4. 우체국금융 관련 소관 법령 체계",
+        "sub_topic": "보험특별회계법·창구업무위탁법",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "「우체국보험특별회계법」과 「우체국창구업무의 위탁에 관한 법률」은 모두 각각의 대통령령(시행령)과 부령(시행규칙)을 두고 있다.",
+        "answer": "O",
+        "trap_type": "법령 체계 확인",
+        "correction": null,
+        "explanation": "「우체국보험특별회계법」은 시행령과 시행규칙을, 「우체국창구업무의 위탁에 관한 법률」도 시행령과 시행규칙을 각각 모두 두고 있습니다.",
+        "key_concept": "「우체국보험특별회계법」·「우체국창구업무의 위탁에 관한 법률」 = 법률·시행령·시행규칙 모두 완비."
+      },
+      {
+        "question_id": "DEP-OX-U04-046",
+        "section": "4. 우체국금융 관련 소관 법령 체계",
+        "sub_topic": "우편환법 하위 법령 계층",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "「우편환법」의 하위 법령 중 「우체국어음교환소 참가규정」은 부령에 해당하고, 「국제환 규칙」은 대통령령에 해당한다.",
+        "answer": "X",
+        "trap_type": "법령 계층 반전",
+        "correction": {
+          "wrong": "우체국어음교환소 참가규정 = 부령 / 국제환 규칙 = 대통령령",
+          "right": "우체국어음교환소 참가규정 = 대통령령 / 우편환법 시행규칙·국제환 규칙 = 부령"
+        },
+        "explanation": "「우편환법」의 대통령령은 「우체국어음교환소 참가규정」이고, 부령은 「우편환법 시행규칙」과 「국제환 규칙」입니다.",
+        "key_concept": "「우편환법」: 대통령령 = 「우체국어음교환소 참가규정」 / 부령 = 「우편환법 시행규칙」, 「국제환 규칙」."
+      },
+      {
+        "question_id": "DEP-OX-U04-047",
+        "section": "4. 우체국금융 관련 소관 법령 체계",
+        "sub_topic": "우편대체법·현금출납규정 체계",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "「우편대체법」에는 별도의 대통령령 없이 부령으로 「우편대체법 시행규칙」을 두고 있으며, 기타 관련 부령 규정으로 「우체국예금·보험 현금출납규정」이 있다.",
+        "answer": "O",
+        "trap_type": "법령 체계 확인",
+        "correction": null,
+        "explanation": "소관 법령 체계표상 「우편대체법」은 대통령령 없이 부령인 「우편대체법 시행규칙」만 두며, 기타 관련 부령으로 「우체국예금·보험 현금출납규정」이 있습니다.",
+        "key_concept": "「우편대체법」 = 대통령령 없음·시행규칙(부령) 있음 / 기타 부령 = 「우체국예금·보험 현금출납규정」."
+      },
+      {
+        "question_id": "DEP-OX-U04-048",
+        "section": "4. 우체국금융 관련 소관 법령 체계",
+        "sub_topic": "우편대체법 시행령·현금출납규정 함정",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "「우편대체법」은 하위 대통령령으로 「우편대체법 시행령」을 두고 있으며, 「우체국예금·보험 현금출납규정」도 대통령령에 해당한다.",
+        "answer": "X",
+        "trap_type": "법령 계층 오류",
+        "correction": {
+          "wrong": "「우편대체법 시행령」(대통령령) 존재 / 「우체국예금·보험 현금출납규정」 = 대통령령",
+          "right": "「우편대체법」은 대통령령 없이 부령(「우편대체법 시행규칙」)만 존재 / 「우체국예금·보험 현금출납규정」 = 기타 관련 부령"
+        },
+        "explanation": "「우편대체법」에는 대통령령이 없고 부령인 「우편대체법 시행규칙」만 존재하며, 「우체국예금·보험 현금출납규정」 역시 대통령령이 아니라 기타 관련 부령(과기정통부령 등)에 해당합니다.",
+        "key_concept": "대통령령 없음 = 「우편대체법」 / 부령 없음 = 「우정사업운영에 관한 특례법」 / 현금출납규정 = 부령."
+      }
+    ];
+    /* ===================== [데이터 영역 끝] ===================== */
+
+    (function () {
+      const THEME_KEY = "dep_quiz_theme_pref";
+
+      const state = {
+        mode: "all", // "all" | "wrong"
+        currentIndex: 0,
+        allAnswers: {}, // question_id -> "O" | "X"
+        wrongAnswers: {}, // question_id -> "O" | "X"
+        wrongIds: loadWrongIds(),
+        wrongSessionIds: [],
+        allTimes: {}, // question_id -> elapsed seconds
+        wrongTimes: {}, // question_id -> elapsed seconds
+        showSummary: false,
+        questionStartAt: Date.now(),
+        timerHandle: null,
+        removedOnThisRetry: {}
+      };
+
+      const el = {
+        appTitle: document.getElementById("appTitle"),
+        appSubtitle: document.getElementById("appSubtitle"),
+        themeToggle: document.getElementById("themeToggle"),
+        tabAll: document.getElementById("tabAll"),
+        tabWrong: document.getElementById("tabWrong"),
+        allCount: document.getElementById("allCount"),
+        wrongCount: document.getElementById("wrongCount"),
+        progressFill: document.getElementById("progressFill"),
+        mainContent: document.getElementById("mainContent"),
+        bottomNav: document.getElementById("bottomNav"),
+        prevBtn: document.getElementById("prevBtn"),
+        nextBtn: document.getElementById("nextBtn"),
+        jumpBtn: document.getElementById("jumpBtn"),
+        sheetBackdrop: document.getElementById("sheetBackdrop"),
+        closeSheetBtn: document.getElementById("closeSheetBtn"),
+        qGrid: document.getElementById("qGrid")
+      };
+
+      function loadWrongIds() {
+        try {
+          const raw = localStorage.getItem(QUIZ_META.storageKey);
+          const parsed = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(parsed)) return [];
+          const validIds = new Set(questions.map(q => q.question_id));
+          return parsed.filter((id, idx) => validIds.has(id) && parsed.indexOf(id) === idx);
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveWrongIds() {
+        try {
+          localStorage.setItem(QUIZ_META.storageKey, JSON.stringify(state.wrongIds));
+        } catch (e) {
+          // private mode 등 localStorage 제한 시 무시
+        }
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        el.themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch (e) {}
+      }
+
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(THEME_KEY);
+        } catch (e) {}
+        if (saved === "dark" || saved === "light") {
+          applyTheme(saved);
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          applyTheme(prefersDark ? "dark" : "light");
+        }
+      }
+
+      function getQuestionById(id) {
+        return questions.find(q => q.question_id === id);
+      }
+
+      function getActiveList() {
+        if (state.mode === "all") return questions;
+        return state.wrongSessionIds.map(getQuestionById).filter(Boolean);
+      }
+
+      function getAnswerMap() {
+        return state.mode === "all" ? state.allAnswers : state.wrongAnswers;
+      }
+
+      function getTimeMap() {
+        return state.mode === "all" ? state.allTimes : state.wrongTimes;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatSeconds(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        if (m === 0) return `${r}초`;
+        return `${m}분 ${String(r).padStart(2, "0")}초`;
+      }
+
+      function difficultyClass(diff) {
+        if (diff === "상") return "diff-high";
+        if (diff === "하") return "diff-low";
+        return "diff-mid";
+      }
+
+      function stopTimer() {
+        if (state.timerHandle) {
+          clearInterval(state.timerHandle);
+          state.timerHandle = null;
+        }
+      }
+
+      function startTimerForCurrent() {
+        stopTimer();
+        const list = getActiveList();
+        if (state.showSummary || list.length === 0) return;
+        const q = list[state.currentIndex];
+        if (!q) return;
+        const answers = getAnswerMap();
+        if (answers[q.question_id] !== undefined) return;
+
+        state.questionStartAt = Date.now();
+        state.timerHandle = setInterval(() => {
+          const pill = document.getElementById("timerPill");
+          if (!pill) return;
+          const elapsed = Math.floor((Date.now() - state.questionStartAt) / 1000);
+          pill.textContent = `⏱ ${elapsed}초 / 목표 ${q.target_time_sec}초`;
+          pill.classList.toggle("over", elapsed > q.target_time_sec);
+        }, 500);
+      }
+
+      function updateHeaderCounts() {
+        el.allCount.textContent = questions.length;
+        el.wrongCount.textContent = state.wrongIds.length;
+        el.tabAll.classList.toggle("active", state.mode === "all");
+        el.tabAll.setAttribute("aria-selected", String(state.mode === "all"));
+        el.tabWrong.classList.toggle("active", state.mode === "wrong");
+        el.tabWrong.setAttribute("aria-selected", String(state.mode === "wrong"));
+
+        const list = getActiveList();
+        const answers = getAnswerMap();
+        const answeredCount = list.filter(q => answers[q.question_id] !== undefined).length;
+        const pct = list.length === 0 ? 0 : Math.round((answeredCount / list.length) * 100);
+        el.progressFill.style.width = `${pct}%`;
+      }
+
+      function renderExplanationHtml(q, selectedVal) {
+        const isCorrect = selectedVal === q.answer;
+        const isSaved = state.wrongIds.includes(q.question_id);
+        const autoRemoved = state.mode === "wrong" && isCorrect && state.removedOnThisRetry[q.question_id];
+        const answerLabel = q.answer === "O" ? "O (맞다)" : "X (틀리다)";
+
+        let bannerText = isCorrect
+          ? `정답입니다! · 정답 ${answerLabel}`
+          : `오답입니다 · 정답은 ${answerLabel}`;
+        if (autoRemoved && !isSaved) {
+          bannerText = `정답! 오답노트에서 자동 제거됨 · 정답 ${answerLabel}`;
+        } else if (!isCorrect && state.mode === "all" && isSaved) {
+          bannerText = `오답 (오답노트 자동 저장됨) · 정답 ${answerLabel}`;
+        }
+
+        const bookmarkLabel = isSaved ? "오답노트 빼기" : "오답노트 담기";
+
+        const correctionHtml = (q.answer === "X" && q.correction)
+          ? `
+            <div class="correction-box">
+              <span class="correction-label">틀린 키워드 교정 · ${escapeHtml(q.trap_type)}</span>
+              <div class="correction-row">
+                <div class="corr-item">
+                  <span class="corr-tag bad">오답</span>
+                  <span class="corr-text-bad">${escapeHtml(q.correction.wrong)}</span>
+                </div>
+                <div class="corr-item">
+                  <span class="corr-tag good">교정</span>
+                  <span class="corr-text-good">${escapeHtml(q.correction.right)}</span>
+                </div>
+              </div>
+            </div>
+          `
+          : "";
+
+        return `
+          <section class="explanation-box" aria-live="polite">
+            <div class="result-banner ${isCorrect ? "correct" : "wrong"}">
+              <span>${escapeHtml(bannerText)}</span>
+              <button type="button" class="bookmark-btn ${isSaved ? "saved" : ""}" id="toggleWrongBtn">
+                ${isSaved ? "★ " : "☆ "}${bookmarkLabel}
+              </button>
+            </div>
+            ${correctionHtml}
+            <h3 class="exp-section-title">상세 해설</h3>
+            <div class="exp-body ${q.answer === "O" ? "is-ok" : "is-no"}">${escapeHtml(q.explanation)}</div>
+            <div class="key-concept-box">
+              <div class="key-concept-title">핵심 한 줄 요약</div>
+              ${escapeHtml(q.key_concept)}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderSummary() {
+        stopTimer();
+        const list = getActiveList();
+        const answers = getAnswerMap();
+        const times = getTimeMap();
+
+        let correctCount = 0;
+        let answeredCount = 0;
+        let totalTime = 0;
+
+        list.forEach(q => {
+          const sel = answers[q.question_id];
+          if (sel !== undefined) {
+            answeredCount += 1;
+            if (sel === q.answer) correctCount += 1;
+          }
+          if (times[q.question_id] !== undefined) {
+            totalTime += times[q.question_id];
+          }
+        });
+
+        const wrongNow = answeredCount - correctCount;
+        const rate = list.length > 0 ? Math.round((correctCount / list.length) * 100) : 0;
+        const modeTitle = state.mode === "all"
+          ? `전체 ${questions.length}문항 풀이 완료!`
+          : "오답노트 재풀이 완료!";
+
+        el.mainContent.innerHTML = `
+          <div class="state-card">
+            <div class="state-emoji">${rate >= 80 ? "🎉" : rate >= 50 ? "💪" : "📚"}</div>
+            <h2 class="state-title">${modeTitle}</h2>
+            <p class="state-desc">
+              ${answeredCount < list.length
+                ? `총 ${list.length}문항 중 ${answeredCount}문항을 풀었습니다. 미풀이 문항도 확인해 보세요.`
+                : `수고하셨습니다! 아래 성적과 오답노트를 확인하고 틀린 지문을 집중 복습하세요.`}
+              <br/>총 소요 시간: <strong>${formatSeconds(totalTime)}</strong>
+            </p>
+            <div class="stat-grid">
+              <div class="stat-item">
+                <div class="stat-value ok-val">${correctCount}/${list.length}</div>
+                <div class="stat-label">정답 수</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">${rate}%</div>
+                <div class="stat-label">정답률</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value wrong-val">${state.wrongIds.length}</div>
+                <div class="stat-label">오답노트</div>
+              </div>
+            </div>
+            <div class="btn-stack">
+              ${state.wrongIds.length > 0
+                ? `<button type="button" class="primary-btn" id="retryWrongFromSummary">틀린 문제만 다시 풀기 (${state.wrongIds.length}문항)</button>`
+                : ""}
+              <button type="button" class="secondary-btn" id="restartModeBtn">
+                ${state.mode === "all" ? "전체 문제 처음부터 다시 풀기" : "전체 풀기 탭으로 돌아가기"}
+              </button>
+              ${wrongNow === 0 && answeredCount === list.length && state.mode === "wrong"
+                ? `<div style="font-size: 13px; color: var(--correct); font-weight: 700; margin-top: 4px;">이번 재풀이에서 모든 문제를 맞혔습니다!</div>`
+                : ""}
+            </div>
+          </div>
+        `;
+
+        el.bottomNav.classList.add("hidden");
+
+        const retryBtn = document.getElementById("retryWrongFromSummary");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", () => switchMode("wrong"));
+        }
+        document.getElementById("restartModeBtn").addEventListener("click", () => {
+          if (state.mode === "all") {
+            state.allAnswers = {};
+            state.allTimes = {};
+            state.currentIndex = 0;
+            state.showSummary = false;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            switchMode("all");
+          }
+        });
+      }
+
+      function renderEmptyWrongState() {
+        stopTimer();
+        el.bottomNav.classList.add("hidden");
+        el.mainContent.innerHTML = `
+          <div class="state-card">
+            <div class="state-emoji">✨</div>
+            <h2 class="state-title">저장된 오답이 없습니다</h2>
+            <p class="state-desc">
+              [전체 풀기] 탭에서 O/X 문제를 풀고 틀리면 자동으로 이 오답노트에 저장됩니다.<br/>
+              맞힌 문제도 해설 화면의 <strong>☆ 오답노트 담기</strong> 버튼으로 직접 추가할 수 있습니다.
+            </p>
+            <button type="button" class="primary-btn" id="goAllBtn">전체 문제 풀러 가기</button>
+          </div>
+        `;
+        document.getElementById("goAllBtn").addEventListener("click", () => switchMode("all"));
+      }
+
+      function renderOxButton(val, label, q, selectedVal, isAnswered) {
+        let cls = `ox-btn ${val === "O" ? "ox-o" : "ox-x"}`;
+        let badge = "";
+        if (isAnswered) {
+          if (val === q.answer) {
+            cls += " is-correct";
+            badge = `<span class="ox-badge">✓ 정답</span>`;
+          } else if (val === selectedVal) {
+            cls += " is-wrong";
+            badge = `<span class="ox-badge">✕ 내 선택</span>`;
+          } else {
+            cls += " is-dimmed";
+          }
+        }
+        return `
+          <button type="button" class="${cls}" data-choice="${val}" ${isAnswered ? "disabled" : ""}>
+            ${badge}
+            <span class="ox-symbol">${val}</span>
+            <span class="ox-label">${label}</span>
+          </button>
+        `;
+      }
+
+      function render() {
+        updateHeaderCounts();
+
+        if (state.showSummary) {
+          renderSummary();
+          return;
+        }
+
+        const list = getActiveList();
+        if (state.mode === "wrong" && list.length === 0) {
+          renderEmptyWrongState();
+          return;
+        }
+
+        el.bottomNav.classList.remove("hidden");
+
+        if (state.currentIndex >= list.length) {
+          state.currentIndex = Math.max(0, list.length - 1);
+        }
+
+        const q = list[state.currentIndex];
+        const answers = getAnswerMap();
+        const times = getTimeMap();
+        const selectedVal = answers[q.question_id];
+        const isAnswered = selectedVal !== undefined;
+        const savedElapsed = times[q.question_id];
+
+        const wrongToolbarHtml = state.mode === "wrong"
+          ? `
+            <div class="wrong-toolbar">
+              <span>오답 재풀이 모드 · 현재 저장 ${state.wrongIds.length}문항</span>
+              <button type="button" class="text-action-btn" id="clearWrongAllBtn">오답 전체 비우기</button>
+            </div>
+          `
+          : "";
+
+        const timerText = isAnswered
+          ? `⏱ ${savedElapsed !== undefined ? savedElapsed : 0}초 / 목표 ${q.target_time_sec}초`
+          : `⏱ 0초 / 목표 ${q.target_time_sec}초`;
+        const timerOver = isAnswered && savedElapsed > q.target_time_sec;
+
+        el.mainContent.innerHTML = `
+          ${wrongToolbarHtml}
+          <article class="card">
+            <div class="meta-row">
+              <div class="chip-group">
+                <span class="chip type">${escapeHtml(q.section)}</span>
+                <span class="chip ${difficultyClass(q.difficulty)}">난이도 ${escapeHtml(q.difficulty)}</span>
+              </div>
+              <span class="timer-pill ${timerOver ? "over" : ""}" id="timerPill">${timerText}</span>
+            </div>
+            <div class="q-number-line">
+              <span class="q-index-label">Q${String(state.currentIndex + 1).padStart(2, "0")} · ${escapeHtml(q.question_id)}</span>
+              <span class="q-subtopic">${escapeHtml(q.sub_topic)}</span>
+            </div>
+            <p class="stem">${escapeHtml(q.stem)}</p>
+            <div class="ox-choices" role="group" aria-label="O/X 정답 선택">
+              ${renderOxButton("O", "맞다", q, selectedVal, isAnswered)}
+              ${renderOxButton("X", "틀리다", q, selectedVal, isAnswered)}
+            </div>
+          </article>
+          ${isAnswered ? renderExplanationHtml(q, selectedVal) : ""}
+        `;
+
+        el.prevBtn.disabled = state.currentIndex === 0;
+        el.jumpBtn.textContent = `${state.currentIndex + 1} / ${list.length}`;
+        el.nextBtn.textContent = state.currentIndex === list.length - 1 ? "결과 보기" : "다음 →";
+
+        el.mainContent.querySelectorAll(".ox-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-choice");
+            handleAnswer(q, val);
+          });
+        });
+
+        const toggleBtn = document.getElementById("toggleWrongBtn");
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            const exists = state.wrongIds.includes(q.question_id);
+            if (exists) {
+              state.wrongIds = state.wrongIds.filter(id => id !== q.question_id);
+            } else {
+              state.wrongIds = [...state.wrongIds, q.question_id];
+            }
+            saveWrongIds();
+            render();
+          });
+        }
+
+        const clearBtn = document.getElementById("clearWrongAllBtn");
+        if (clearBtn) {
+          clearBtn.addEventListener("click", () => {
+            if (!confirm("저장된 오답노트를 모두 비울까요?")) return;
+            state.wrongIds = [];
+            state.wrongSessionIds = [];
+            state.wrongAnswers = {};
+            state.wrongTimes = {};
+            state.removedOnThisRetry = {};
+            state.currentIndex = 0;
+            saveWrongIds();
+            render();
+          });
+        }
+
+        if (!isAnswered) {
+          startTimerForCurrent();
+        } else {
+          stopTimer();
+        }
+      }
+
+      function handleAnswer(q, selectedVal) {
+        const answers = getAnswerMap();
+        if (answers[q.question_id] !== undefined) return;
+
+        const times = getTimeMap();
+        const elapsed = Math.max(1, Math.round((Date.now() - state.questionStartAt) / 1000));
+        times[q.question_id] = elapsed;
+        answers[q.question_id] = selectedVal;
+        stopTimer();
+
+        const isCorrect = selectedVal === q.answer;
+        if (!isCorrect) {
+          if (!state.wrongIds.includes(q.question_id)) {
+            state.wrongIds = [...state.wrongIds, q.question_id];
+            saveWrongIds();
+          }
+          delete state.removedOnThisRetry[q.question_id];
+        } else if (state.mode === "wrong" && state.wrongIds.includes(q.question_id)) {
+          state.wrongIds = state.wrongIds.filter(id => id !== q.question_id);
+          state.removedOnThisRetry[q.question_id] = true;
+          saveWrongIds();
+        }
+
+        render();
+      }
+
+      function switchMode(newMode) {
+        stopTimer();
+        state.mode = newMode;
+        state.currentIndex = 0;
+        state.showSummary = false;
+
+        if (newMode === "wrong") {
+          state.wrongSessionIds = [...state.wrongIds];
+          state.wrongAnswers = {};
+          state.wrongTimes = {};
+          state.removedOnThisRetry = {};
+        }
+
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function openSheet() {
+        const list = getActiveList();
+        if (list.length === 0) return;
+        const answers = getAnswerMap();
+
+        el.qGrid.innerHTML = list.map((q, idx) => {
+          const sel = answers[q.question_id];
+          let cls = "q-cell";
+          if (idx === state.currentIndex && !state.showSummary) cls += " current";
+          if (sel !== undefined) {
+            cls += sel === q.answer ? " correct" : " wrong";
+          }
+          if (state.wrongIds.includes(q.question_id)) cls += " saved";
+          return `<button type="button" class="${cls}" data-jump="${idx}">${idx + 1}</button>`;
+        }).join("");
+
+        el.qGrid.querySelectorAll(".q-cell").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.currentIndex = Number(btn.getAttribute("data-jump"));
+            state.showSummary = false;
+            closeSheet();
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+
+        el.sheetBackdrop.classList.add("open");
+      }
+
+      function closeSheet() {
+        el.sheetBackdrop.classList.remove("open");
+      }
+
+      el.appTitle.textContent = QUIZ_META.title;
+      el.appSubtitle.textContent = QUIZ_META.subtitle;
+      document.title = `${QUIZ_META.title} · 전 범위 ${questions.length}제`;
+
+      el.themeToggle.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      el.tabAll.addEventListener("click", () => switchMode("all"));
+      el.tabWrong.addEventListener("click", () => switchMode("wrong"));
+
+      el.prevBtn.addEventListener("click", () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex -= 1;
+          state.showSummary = false;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      el.nextBtn.addEventListener("click", () => {
+        const list = getActiveList();
+        if (state.currentIndex < list.length - 1) {
+          state.currentIndex += 1;
+          state.showSummary = false;
+        } else {
+          state.showSummary = true;
+        }
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      el.jumpBtn.addEventListener("click", openSheet);
+      el.closeSheetBtn.addEventListener("click", closeSheet);
+      el.sheetBackdrop.addEventListener("click", (e) => {
+        if (e.target === el.sheetBackdrop) closeSheet();
+      });
+
+      initTheme();
+      render();
+    })();
+  </script>
+</body>
+</html>

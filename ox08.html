@@ -1,0 +1,2457 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="예금일반 O/X" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>예금일반 제3편 제8장 · 전 범위 O/X 퀴즈 62제</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-muted: #f0f3f8;
+      --surface-accent: #eef4ff;
+      --text: #161b26;
+      --text-secondary: #525d73;
+      --text-muted: #768299;
+      --border: #dfe5f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #e8f0fe;
+      --correct: #0f9d58;
+      --correct-bg: #e7f6ee;
+      --correct-border: #34a853;
+      --wrong: #dc2626;
+      --wrong-bg: #fdecec;
+      --wrong-border: #ef4444;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #f59e0b;
+      --ox-o: #2563eb;
+      --ox-x: #dc2626;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --header-bg: rgba(244, 246, 250, 0.92);
+      --footer-bg: rgba(255, 255, 255, 0.95);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0e1117;
+      --surface: #171c26;
+      --surface-muted: #1f2633;
+      --surface-accent: #1a263f;
+      --text: #eef2f9;
+      --text-secondary: #b4bfd3;
+      --text-muted: #8895ad;
+      --border: #2a3344;
+      --primary: #4f8cff;
+      --primary-hover: #6da0ff;
+      --primary-soft: #1b2c4e;
+      --correct: #34d399;
+      --correct-bg: #0f2c22;
+      --correct-border: #10b981;
+      --wrong: #f87171;
+      --wrong-bg: #321619;
+      --wrong-border: #ef4444;
+      --amber: #fbbf24;
+      --amber-bg: #31250e;
+      --amber-border: #d97706;
+      --ox-o: #60a5fa;
+      --ox-x: #f87171;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      --header-bg: rgba(14, 17, 23, 0.92);
+      --footer-bg: rgba(23, 28, 38, 0.96);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--bg);
+    }
+
+    /* Sticky Top Header & Tabs */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 16px 12px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-muted);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      min-height: 40px;
+      padding: 6px 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-count {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tab-btn.wrong-tab .tab-count {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+    }
+
+    .progress-track {
+      height: 5px;
+      background: var(--surface-muted);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Main Scroll Area */
+    .content {
+      flex: 1;
+      padding: 14px 16px calc(112px + env(safe-area-inset-bottom));
+    }
+
+    .wrong-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--wrong-bg);
+      border: 1px solid var(--wrong-border);
+      font-size: 13px;
+      color: var(--wrong);
+      font-weight: 600;
+    }
+
+    .text-action-btn {
+      border: 1px solid currentColor;
+      background: var(--surface);
+      color: var(--wrong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .chip.type {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+    }
+
+    .chip.diff-high {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border-color: transparent;
+    }
+
+    .chip.diff-mid {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: transparent;
+    }
+
+    .chip.diff-low {
+      background: var(--correct-bg);
+      color: var(--correct);
+      border-color: transparent;
+    }
+
+    .timer-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      background: var(--surface-muted);
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .timer-pill.over {
+      color: var(--wrong);
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .q-number-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-index-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .q-subtopic {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .stem {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -0.015em;
+      margin: 0;
+      word-break: keep-all;
+    }
+
+    /* Large Thumb-Friendly O / X Buttons */
+    .ox-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .ox-btn {
+      position: relative;
+      min-height: 116px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ox-btn:active:not(:disabled) {
+      transform: scale(0.965);
+    }
+
+    .ox-btn.ox-o:hover:not(:disabled),
+    .ox-btn.ox-o:active:not(:disabled) {
+      border-color: var(--ox-o);
+      background: var(--surface-accent);
+    }
+
+    .ox-btn.ox-x:hover:not(:disabled),
+    .ox-btn.ox-x:active:not(:disabled) {
+      border-color: var(--ox-x);
+      background: var(--wrong-bg);
+    }
+
+    .ox-symbol {
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .ox-btn.ox-o .ox-symbol {
+      color: var(--ox-o);
+    }
+
+    .ox-btn.ox-x .ox-symbol {
+      color: var(--ox-x);
+    }
+
+    .ox-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .ox-badge {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .ox-btn.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.16);
+    }
+
+    .ox-btn.is-correct .ox-symbol,
+    .ox-btn.is-correct .ox-label {
+      color: var(--correct);
+    }
+
+    .ox-btn.is-correct .ox-badge {
+      background: var(--correct);
+      color: #ffffff;
+    }
+
+    .ox-btn.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.16);
+    }
+
+    .ox-btn.is-wrong .ox-symbol,
+    .ox-btn.is-wrong .ox-label {
+      color: var(--wrong);
+    }
+
+    .ox-btn.is-wrong .ox-badge {
+      background: var(--wrong);
+      color: #ffffff;
+    }
+
+    .ox-btn.is-dimmed {
+      opacity: 0.52;
+    }
+
+    .ox-btn:disabled {
+      cursor: default;
+    }
+
+    /* Explanation Card */
+    .explanation-box {
+      margin-top: 16px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .result-banner.correct {
+      background: var(--correct-bg);
+      color: var(--correct);
+      border: 1px solid var(--correct-border);
+    }
+
+    .result-banner.wrong {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border: 1px solid var(--wrong-border);
+    }
+
+    .bookmark-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .bookmark-btn.saved {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border-color: var(--wrong-border);
+    }
+
+    /* Keyword Correction Box for X items */
+    .correction-box {
+      padding: 12px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .correction-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--amber);
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+
+    .correction-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .corr-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .corr-tag {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-top: 1px;
+    }
+
+    .corr-tag.bad {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+    }
+
+    .corr-tag.good {
+      background: var(--correct-bg);
+      color: var(--correct);
+    }
+
+    .corr-text-bad {
+      color: var(--wrong);
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+
+    .corr-text-good {
+      color: var(--correct);
+      font-weight: 800;
+    }
+
+    .exp-section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      margin: 0 0 8px;
+    }
+
+    .exp-body {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border-left: 3px solid var(--primary);
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .exp-body.is-ok {
+      border-left-color: var(--correct);
+    }
+
+    .exp-body.is-no {
+      border-left-color: var(--wrong);
+    }
+
+    .key-concept-box {
+      margin-top: 12px;
+      padding: 12px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      font-size: 14px;
+      line-height: 1.58;
+      word-break: keep-all;
+    }
+
+    .key-concept-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    /* Empty & Summary States */
+    .state-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .state-emoji {
+      font-size: 40px;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .state-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .state-desc {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin: 0 0 20px;
+      word-break: keep-all;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .stat-item {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 8px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .stat-value.wrong-val {
+      color: var(--wrong);
+    }
+
+    .stat-value.ok-val {
+      color: var(--correct);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .primary-btn, .secondary-btn {
+      width: 100%;
+      min-height: 52px;
+      border-radius: var(--radius-md);
+      font-size: 15.5px;
+      font-weight: 800;
+      border: none;
+      padding: 12px 16px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.985);
+      background: var(--primary-hover);
+    }
+
+    .secondary-btn {
+      background: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .secondary-btn:active {
+      transform: scale(0.985);
+    }
+
+    /* Sticky Bottom Navigation Bar (iOS Safari Safe Area) */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 520px;
+      z-index: 25;
+      background: var(--footer-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 12px;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .nav-btn.next {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .nav-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .jump-trigger {
+      min-height: 48px;
+      min-width: 92px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      padding: 0 12px;
+    }
+
+    /* Jump Drawer Modal */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 75dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .sheet-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .sheet-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .q-cell {
+      min-height: 46px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      position: relative;
+    }
+
+    .q-cell.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .q-cell.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+    }
+
+    .q-cell.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+    }
+
+    .q-cell.saved::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--wrong);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="header-row">
+        <div class="brand">
+          <div class="brand-title" id="appTitle">예금일반 제3편 제8장 · O/X</div>
+          <div class="brand-sub" id="appSubtitle">우체국금융 상품 전 범위 62제 (08_예금제3편제8장.md)</div>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="화면 테마 전환">🌙</button>
+      </div>
+      <div class="segmented" role="tablist" aria-label="학습 모드 선택">
+        <button type="button" class="tab-btn active" id="tabAll" role="tab" aria-selected="true">
+          <span>전체 풀기</span>
+          <span class="tab-count" id="allCount">62</span>
+        </button>
+        <button type="button" class="tab-btn wrong-tab" id="tabWrong" role="tab" aria-selected="false">
+          <span>틀린 문제만 다시 풀기</span>
+          <span class="tab-count" id="wrongCount">0</span>
+        </button>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </header>
+
+    <main class="content" id="mainContent"></main>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="문항 이동">
+      <button type="button" class="nav-btn" id="prevBtn">← 이전</button>
+      <button type="button" class="jump-trigger" id="jumpBtn" aria-label="문항 목록 열기">1 / 62</button>
+      <button type="button" class="nav-btn next" id="nextBtn">다음 →</button>
+    </nav>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet">
+      <div class="sheet-header">
+        <div class="sheet-title" id="sheetTitle">문항 한눈에 보기</div>
+        <button type="button" class="icon-btn" id="closeSheetBtn" aria-label="닫기">✕</button>
+      </div>
+      <div class="sheet-legend">
+        <span><span class="legend-dot" style="background: var(--correct);"></span>정답</span>
+        <span><span class="legend-dot" style="background: var(--wrong);"></span>오답</span>
+        <span><span class="legend-dot" style="background: var(--surface-muted); border: 1px solid var(--border);"></span>미풀이</span>
+        <span><span class="legend-dot" style="background: var(--wrong); border-radius: 999px;"></span>오답노트 저장</span>
+      </div>
+      <div class="q-grid" id="qGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       [O/X 세트 메타 정보 & 문제 데이터 영역]
+       근거 자료: docs/notes/08_예금제3편제8장.md (외부 내용 미포함)
+       총 62문항 (O 31문항 / X 31문항, 전 소주제 누락 없이 출제)
+       ========================================================================= */
+    const QUIZ_META = {
+      setId: "ox_u1_08",
+      title: "예금일반 제3편 제8장 · O/X",
+      subtitle: "우체국금융 상품 전 범위 62제 (08_예금제3편제8장.md)",
+      storageKey: "dep_ox_wrong_u1_08"
+    };
+
+    const questions = [
+      {
+        "question_id": "DEP-OX-U08-001",
+        "section": "1. 우체국 예금상품 개관",
+        "sub_topic": "1-1. 예금상품 개발 4대 고려 요소",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우체국은 예금상품을 개발할 때 수익성, 공공성, 안정성, 소비자보호의 4가지 요소를 고려한다.",
+        "answer": "O",
+        "trap_type": "개념 확인",
+        "correction": null,
+        "explanation": "우체국은 예금상품 개발 시 수익성, 공공성, 안정성, 소비자보호의 4대 요소를 고려합니다.",
+        "key_concept": "예금상품 개발 4대 고려 요소 = 수익성 · 공공성 · 안정성 · 소비자보호."
+      },
+      {
+        "question_id": "DEP-OX-U08-002",
+        "section": "1. 우체국 예금상품 개관",
+        "sub_topic": "1-2. 이자율 고시 주체",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "우체국 예금의 기본이자율은 「우체국예금·보험에 관한 법률」에 따라 우정사업본부장 또는 한국은행 총재가 고시한다.",
+        "answer": "X",
+        "trap_type": "주체 반전",
+        "correction": {
+          "wrong": "우정사업본부장 또는 한국은행 총재가 고시",
+          "right": "과학기술정보통신부 장관이 고시 (우체국보험은 우정사업본부장 고시)"
+        },
+        "explanation": "우체국 예금의 기본이자율·중도해지이율·만기후이율은 「우체국예금·보험에 관한 법률」에 따라 과학기술정보통신부 장관이 고시합니다. 반면 우체국보험은 우정사업본부장이 고시합니다.",
+        "key_concept": "우체국 예금 이율 고시 주체 = 과학기술정보통신부 장관 (우체국보험 = 우정사업본부장)."
+      },
+      {
+        "question_id": "DEP-OX-U08-003",
+        "section": "1. 우체국 예금상품 개관",
+        "sub_topic": "1-2. 기본이자율과 우대이자율 구조",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "총 이자율은 기본이자율과 우대이자율의 합으로 구성되며, 우대이자율은 우체국 금리정책에 따라 예금 종류별로 기본적으로 부여되는 금리이고 기본이자율은 특정 조건에 따라 선택적으로 제공하는 금리이다.",
+        "answer": "X",
+        "trap_type": "개념 반전",
+        "correction": {
+          "wrong": "우대이자율 = 예금 종류별 기본 부여 / 기본이자율 = 특정 조건에 따라 선택 제공",
+          "right": "기본이자율 = 예금 종류별 기본 부여 / 우대이자율 = 특정 조건에 따라 선택 제공"
+        },
+        "explanation": "총 이자율은 기본이자율 + 우대이자율로 구성됩니다. 기본이자율은 우체국 금리정책에 따라 예금 종류별로 기본적으로 부여되는 금리이고, 우대이자율은 상품에서 특정 조건에 따라 선택적으로 제공하는 금리입니다.",
+        "key_concept": "총 이자율 = 기본이자율(예금 종류별 기본 부여) + 우대이자율(특정 조건 선택 제공)."
+      },
+      {
+        "question_id": "DEP-OX-U08-004",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-1. 수시입출식 기본형(보통·저축예금)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "보통예금은 가입대상 제한과 예입·지급에 관한 특별 조건이 없는 수시입출식 기본형 상품이며, 저축예금은 개인고객을 대상으로 보통예금보다 높은 이자를 지급한다.",
+        "answer": "O",
+        "trap_type": "상품 확인",
+        "correction": null,
+        "explanation": "수시입출식 기본형 중 보통예금은 가입대상 제한 및 예입·지급 특별 조건이 없고, 저축예금은 개인고객을 대상으로 보통예금보다 높은 이자를 제공합니다.",
+        "key_concept": "보통예금(가입대상 제한 없음) vs 저축예금(개인고객 대상, 보통예금보다 높은 이자)."
+      },
+      {
+        "question_id": "DEP-OX-U08-005",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-1. 수시입출식 MMDA 상품 구분",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "듬뿍우대저축예금은 법인·고유번호증 부여 단체·개인사업자를 대상으로 하는 기업 MMDA이며, 기업든든MMDA통장은 개인고객을 대상으로 예치금액별 차등 금리를 적용하는 개인 MMDA이다.",
+        "answer": "X",
+        "trap_type": "상품·대상 반전",
+        "correction": {
+          "wrong": "듬뿍우대저축예금(기업 MMDA) / 기업든든MMDA통장(개인 MMDA)",
+          "right": "듬뿍우대저축예금(개인고객 대상 개인 MMDA) / 기업든든MMDA통장(법인·고유번호증 부여 단체·개인사업자 대상 기업 MMDA)"
+        },
+        "explanation": "듬뿍우대저축예금은 개인고객 대상 예치금액별 차등 금리를 적용하는 개인 MMDA이고, 기업든든MMDA통장은 법인·고유번호증 부여 단체·개인사업자 대상 기업 MMDA입니다.",
+        "key_concept": "개인 MMDA = 듬뿍우대저축예금 / 기업 MMDA = 기업든든MMDA통장(법인·고유번호증 단체·개인사업자)."
+      },
+      {
+        "question_id": "DEP-OX-U08-006",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-1. 디지털 수시입출식(e-Postbank예금)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "e-Postbank예금은 실명 개인을 대상으로 별도 통장 발행 없이 전자금융 채널로 거래하는 디지털 상품이며, 최고 연 0.5%p의 우대금리를 제공한다.",
+        "answer": "O",
+        "trap_type": "상품·수치 확인",
+        "correction": null,
+        "explanation": "e-Postbank예금은 실명 개인이 별도 통장 발행 없이 전자금융 채널로 거래하는 수시입출식 상품으로 우대금리는 최고 연 0.5%p입니다.",
+        "key_concept": "e-Postbank예금 = 실명 개인, 통장 미발행, 전자금융 거래, 우대 최고 연 0.5%p."
+      },
+      {
+        "question_id": "DEP-OX-U08-007",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-1. 압류방지(우체국 행복지킴이통장)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "우체국 행복지킴이통장은 기초생활수급자·기초연금·장애인연금·수당·아동수당·실업급여 등 복지급여 수급자 전용 상품으로, 압류방지 수급금뿐만 아니라 일반 개인 자금도 함께 입금할 수 있다.",
+        "answer": "X",
+        "trap_type": "제한 규정 삭제",
+        "correction": {
+          "wrong": "압류방지 수급금뿐만 아니라 일반 개인 자금도 함께 입금 가능",
+          "right": "압류방지 수급금만 입금 가능"
+        },
+        "explanation": "우체국 행복지킴이통장은 각종 복지급여 수급자 전용 압류방지 통장으로, 압류방지 수급금만 입금할 수 있습니다.",
+        "key_concept": "우체국 행복지킴이통장 = 복지급여 수급자 전용, 압류방지 수급금만 입금 가능."
+      },
+      {
+        "question_id": "DEP-OX-U08-008",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-1. 연금·보훈 압류방지 통장 3종",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "우체국 국민연금안심통장(국민연금 급여), 공무원연금평생안심통장(공무원·별정우체국연금), 호국보훈지킴이통장(보훈급여금·참전명예수당·고엽제수당 등)은 모두 실명 개인을 대상으로 해당 급여·수당만 입금할 수 있으며 우대금리는 최고 연 0.2%p이다.",
+        "answer": "O",
+        "trap_type": "상품·비율 확인",
+        "correction": null,
+        "explanation": "국민연금안심통장, 공무원연금평생안심통장, 호국보훈지킴이통장은 모두 실명 개인이 각 해당 수급금만 입금할 수 있는 압류방지 전용 통장이며, 우대금리는 각각 최고 연 0.2%p입니다.",
+        "key_concept": "국민연금안심·공무원연금평생안심·호국보훈지킴이통장 = 해당 수급금만 입금 가능, 각 우대 최고 연 0.2%p."
+      },
+      {
+        "question_id": "DEP-OX-U08-009",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-1. 우체국 생계비 계좌",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "우체국 생계비 계좌는 실명 개인이 금융기관별로 1계좌씩 개설할 수 있으며, 민사집행법상 압류금지 생계비 300만 원 이내로 개인별 잔액과 월간 입금금액이 제한되고 평잔 30만 원 이상 시 연 0.5%p가 우대된다.",
+        "answer": "X",
+        "trap_type": "한도·숫자 치환",
+        "correction": {
+          "wrong": "금융기관별 1계좌 / 압류금지 생계비 300만 원 이내",
+          "right": "전 금융기관 1인 1계좌 / 압류금지 생계비 250만 원 이내"
+        },
+        "explanation": "우체국 생계비 계좌는 전 금융기관 1인 1계좌만 개설 가능하며, 민사집행법상 압류금지 생계비인 250만 원 이내로 개인별 잔액 및 월간 입금금액이 제한됩니다(평잔 30만 원 이상 시 연 0.5%p 우대).",
+        "key_concept": "우체국 생계비 계좌 = 전 금융기관 1인 1계좌, 잔액·월 입금한도 250만 원, 평잔 30만 원 이상 연 0.5%p."
+      },
+      {
+        "question_id": "DEP-OX-U08-010",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-1. 공공·관리(선거비관리·정부보관금통장)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우체국 선거비관리통장은 선거 입후보자·회계책임자·선관위를 대상으로 선거기간 전후 수수료를 면제하며, 우체국 정부보관금통장은 출납공무원이 배치된 국가기관 전용 통장이다.",
+        "answer": "O",
+        "trap_type": "대상·특징 확인",
+        "correction": null,
+        "explanation": "선거비관리통장은 선거 입후보자·회계책임자·선관위 대상(선거기간 전후 수수료 면제)이며, 정부보관금통장은 출납공무원이 배치된 국가기관 전용 상품입니다.",
+        "key_concept": "선거비관리통장(입후보자·회계책임자·선관위, 수수료 면제) / 정부보관금통장(출납공무원 배치 국가기관 전용)."
+      },
+      {
+        "question_id": "DEP-OX-U08-011",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-1. 우체국 하도급지킴이통장 출금 제한",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "우체국 하도급지킴이통장은 법인·개인사업자·단체를 대상으로 하며, 조달청 '정부계약 하도급관리시스템' 이체요청 외에도 우체국 창구와 ATM을 통해 출금할 수 있다.",
+        "answer": "X",
+        "trap_type": "제한 규정 삭제",
+        "correction": {
+          "wrong": "우체국 창구와 ATM을 통해서도 출금 가능",
+          "right": "정부계약 하도급관리시스템 이체요청으로만 출금 가능 (창구·전자금융·ATM 출금 불가)"
+        },
+        "explanation": "우체국 하도급지킴이통장은 조달청 '정부계약 하도급관리시스템'의 이체요청으로만 출금할 수 있으며, 창구·전자금융·ATM 출금은 불가합니다.",
+        "key_concept": "하도급지킴이통장 = 조달청 '정부계약 하도급관리시스템' 이체요청 전용 출금(창구·전자금융·ATM 출금 불가)."
+      },
+      {
+        "question_id": "DEP-OX-U08-012",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-1. 패키지·특화(다드림·생활든든통장)",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "우체국 다드림통장은 주니어(19세 미만, 최고 0.4%p)·직장인(최고 0.6%p)·사업자(최고 0.6%p)·실버(50세 이상, 최고 0.6%p)·베이직(최고 0.15%p)으로 구성되며, 우체국 생활든든통장은 50세 이상 실명 개인 시니어 특화 상품으로 평잔 200만 원 이하 최고 연 1.3%p를 우대한다.",
+        "answer": "O",
+        "trap_type": "연령·비율 확인",
+        "correction": null,
+        "explanation": "다드림통장의 5가지 유형별 연령·우대율과 생활든든통장의 50세 이상 시니어 특화·평잔 200만 원 이하 최고 연 1.3%p 우대 조건이 모두 정확합니다.",
+        "key_concept": "다드림통장(주니어 0.4 / 직장인·사업자·실버 0.6 / 베이직 0.15%p) / 생활든든(50세 이상, 200만 원 이하 1.3%p)."
+      },
+      {
+        "question_id": "DEP-OX-U08-013",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-1. 특화(페이든든+·청년미래든든통장)",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "우체국 청년미래든든통장은 19세 이상~34세 이하 실명 개인을 대상으로 평잔 200만 원 이하 최고 연 1.0%p를 우대하며, 우체국 페이든든+ 통장은 개인 전용으로 최고 연 0.9%p를 우대한다.",
+        "answer": "X",
+        "trap_type": "연령·한도·대상 치환",
+        "correction": {
+          "wrong": "청년미래든든(19~34세, 평잔 200만 원 이하) / 페이든든+(개인 전용)",
+          "right": "청년미래든든(18세 이상~35세 이하, 평잔 100만 원 이하 최고 연 1.0%p) / 페이든든+(개인·사업자 구분, 각 최고 연 0.9%p)"
+        },
+        "explanation": "우체국 청년미래든든통장은 18세 이상~35세 이하 실명 개인 대상 평잔 100만 원 이하 최고 연 1.0%p 우대 상품입니다. 또한 우체국 페이든든+ 통장은 개인과 사업자로 구분되어 각 최고 연 0.9%p를 우대합니다.",
+        "key_concept": "청년미래든든(18~35세, 100만 원 이하 1.0%p) / 페이든든+(개인·사업자 각 0.9%p)."
+      },
+      {
+        "question_id": "DEP-OX-U08-014",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-1. 우체국 건설하나로 통장",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우체국 건설하나로 통장은 건설업 종사자(개인·개인사업자)를 대상으로 '우체국 건설 올패스 카드'(구 하나로 전자카드)와 연계되며, 평잔 100만 원 이하 최고 연 0.8%p를 우대한다.",
+        "answer": "O",
+        "trap_type": "대상·비율 확인",
+        "correction": null,
+        "explanation": "건설하나로 통장은 건설업 종사자(개인·개인사업자)가 '우체국 건설 올패스 카드'(구 하나로 전자카드)와 연계하여 이용하는 상품으로 평잔 100만 원 이하 최고 연 0.8%p가 우대됩니다.",
+        "key_concept": "건설하나로 통장 = 건설업 종사자, '우체국 건설 올패스 카드' 연계, 평잔 100만 원 이하 최고 연 0.8%p."
+      },
+      {
+        "question_id": "DEP-OX-U08-015",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-2. 거치식(정기예금·챔피언·퇴직연금/ISA)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "정기예금과 챔피언정기예금은 가입대상 제한이 없고 챔피언정기예금은 가입기간(연·월·일 단위)과 이자지급방식(만기일시/월이자)을 자유롭게 선택할 수 있으며, 우체국 퇴직연금 정기예금과 ISA 전용 정기예금은 각각 퇴직연금사업자와 ISA 취급 금융기관 대상 전용 상품이다.",
+        "answer": "O",
+        "trap_type": "상품 확인",
+        "correction": null,
+        "explanation": "정기예금·챔피언정기예금은 가입대상 제한이 없고 챔피언정기예금은 기간(연·월·일)과 이자지급방식(만기일시/월이자)을 자유 선택합니다. 퇴직연금·ISA 전용 정기예금은 각각 해당 사업자 및 취급 금융기관 대상입니다.",
+        "key_concept": "챔피언정기예금(기간·이자지급방식 자유 선택) / 퇴직연금·ISA 정기예금(해당 사업자·취급 금융기관 전용)."
+      },
+      {
+        "question_id": "DEP-OX-U08-016",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-2. 이웃사랑정기예금",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "이웃사랑정기예금은 기초수급자·장애인·한부모·다문화 등 소외계층, 장기·골수기증자, 헌혈자(3회 이상), 입양자, 읍·면 지역 거주자를 대상으로 하며, 예치금액과 무관하게 일률적으로 최고 연 0.5%p를 우대한다.",
+        "answer": "X",
+        "trap_type": "숫자 치환·차등 삭제",
+        "correction": {
+          "wrong": "헌혈자(3회 이상) / 예치금액과 무관하게 일률 적용",
+          "right": "헌혈자(5회 이상) / 1억 원 이하·초과 차등 적용(우대 최고 연 0.5%p)"
+        },
+        "explanation": "이웃사랑정기예금의 헌혈자 기준은 '5회 이상'이며, 우대금리(최고 연 0.5%p)는 예치금액 1억 원 이하와 초과로 차등 적용됩니다.",
+        "key_concept": "이웃사랑정기예금 = 헌혈자 5회 이상, 우대 최고 연 0.5%p(1억 원 이하/초과 차등)."
+      },
+      {
+        "question_id": "DEP-OX-U08-017",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-2. 거치식(소상공인·파트너든든 정기예금)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우체국 소상공인정기예금은 소상공인·소기업 대표자를 대상으로 노란우산 보유·자동이체 등 우대 최고 연 0.5%p를 제공하며, 우체국 파트너든든 정기예금은 1·3·6개월의 회전주기를 적용하고 우편 계약고객 등에게 최고 연 0.4%p를 우대한다.",
+        "answer": "O",
+        "trap_type": "상품·비율 확인",
+        "correction": null,
+        "explanation": "소상공인정기예금은 소상공인·소기업 대표자 대상(노란우산 보유·자동이체 등 최고 연 0.5%p)이고, 파트너든든 정기예금은 회전주기(1·3·6개월) 적용 및 우편 계약고객 등 최고 연 0.4%p 우대 상품입니다.",
+        "key_concept": "소상공인정기예금(노란우산 등 최고 0.5%p) / 파트너든든(회전주기 1·3·6개월, 최고 0.4%p)."
+      },
+      {
+        "question_id": "DEP-OX-U08-018",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-2. 거치식(편리한 e·초록별 사랑 정기예금)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우체국 편리한 e정기예금은 실명 개인 대상 디지털 전용으로 보너스입금·비상금 출금·자동재예치가 가능(최고 연 0.4%p)하며, 초록별 사랑 정기예금은 종이통장 미발행·친환경 가입확인서·한국백혈병소아암협회 기부 등 ESG 연계 시 최고 연 0.4%p를 우대한다.",
+        "answer": "O",
+        "trap_type": "상품·특징 확인",
+        "correction": null,
+        "explanation": "편리한 e정기예금(디지털 전용, 보너스입금·비상금 출금·자동재예치)과 초록별 사랑 정기예금(ESG 연계: 종이통장 미발행, 친환경 가입확인서, 한국백혈병소아암협회 기부)은 모두 최고 연 0.4%p를 우대합니다.",
+        "key_concept": "편리한 e(보너스입금·비상금 출금·자동재예치, 0.4%p) / 초록별 사랑(ESG·백혈병소아암협회 기부, 0.4%p)."
+      },
+      {
+        "question_id": "DEP-OX-U08-019",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-2. 시니어 싱글벙글 정기예금",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "50세 이상 우대 상품인 시니어 싱글벙글 정기예금은 거치식 예금이므로 추가입금과 분할해지가 불가능하며, 우대금리는 최고 연 0.6%p이다.",
+        "answer": "X",
+        "trap_type": "기능 반전·비율 치환",
+        "correction": {
+          "wrong": "추가입금·분할해지 불가 / 최고 연 0.6%p",
+          "right": "추가입금 및 분할해지 가능 / 최고 연 0.4%p"
+        },
+        "explanation": "시니어 싱글벙글 정기예금은 50세 이상 우대 상품으로, 거치식 예금이지만 추가입금 및 분할해지가 가능하며 우대금리는 최고 연 0.4%p입니다.",
+        "key_concept": "시니어 싱글벙글 정기예금 = 50세 이상 우대, 추가입금·분할해지 가능, 최고 연 0.4%p."
+      },
+      {
+        "question_id": "DEP-OX-U08-020",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-3. 적립식(정기적금·다드림·아이LOVE)",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "stem": "정기적금은 가입대상 제한 없이 일정기간 매월 정액을 납입하며, 우체국 다드림적금(주거래 실적 연계)과 우체국 아이LOVE 적금(19세 미만, 1만 원 미만 자투리 저축·주니어보험 무료가입·대표가족 실적 연계)은 모두 최고 연 1.0%p를 우대한다.",
+        "answer": "O",
+        "trap_type": "상품·비율 확인",
+        "correction": null,
+        "explanation": "정기적금은 가입대상 제한 없는 기본 적립식 상품이며, 다드림적금(3년 장기거래·급여·연금·공과금 이체 등)과 아이LOVE 적금(19세 미만, 자투리 저축·주니어보험 무료가입·대표가족 실적 연계) 모두 최고 연 1.0%p의 우대금리를 제공합니다.",
+        "key_concept": "다드림적금(주거래 3년 등) · 아이LOVE 적금(19세 미만·1만 원 미만 자투리·주니어보험) = 각 최고 연 1.0%p."
+      },
+      {
+        "question_id": "DEP-OX-U08-021",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-3. 우체국 새출발자유적금",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "공익형 자유적금인 우체국 새출발자유적금은 헌혈·장기기증·다자녀·읍면거주 등을 대상으로 하는 '새출발 희망'에 최고 연 2.2%p, 기초수급·장애인·한부모·북한이탈 등을 대상으로 하는 '새출발 행복'에 최고 연 0.5%p를 우대한다.",
+        "answer": "X",
+        "trap_type": "대상 반전",
+        "correction": {
+          "wrong": "희망(헌혈·장기기증·다자녀·읍면거주) / 행복(기초수급·장애인·한부모·북한이탈)",
+          "right": "희망(기초수급·장애인·한부모·북한이탈 등, 최고 연 2.2%p) / 행복(헌혈·장기기증·다자녀·읍면거주 등, 최고 연 0.5%p)"
+        },
+        "explanation": "우체국 새출발자유적금은 취약계층 대상 '새출발 희망'(기초수급·장애인·한부모·북한이탈 등)에 최고 연 2.2%p, 사회공헌·다자녀 등 대상 '새출발 행복'(헌혈·장기기증·다자녀·읍면거주 등)에 최고 연 0.5%p를 우대합니다.",
+        "key_concept": "새출발자유적금 = 희망(기초수급·장애인·한부모·북한이탈, 2.2%p) / 행복(헌혈·장기기증·다자녀·읍면거주, 0.5%p)."
+      },
+      {
+        "question_id": "DEP-OX-U08-022",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-3. 적립식(마미든든·가치모아·매일모아 e)",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "우체국 마미든든 적금은 워킹맘·다자녀(태아 포함)·한부모·결혼이민여성 우대(최고 연 1.4%p), 가치모아적금은 모임추천번호(3~5명)·함께 자동이체(최대 10명)·목표저축액 연계(최고 연 0.8%p), 매일모아 e적금은 매일 자동이체·매주 알림저축 디지털 전용(최고 연 1.1%p) 상품이다.",
+        "answer": "O",
+        "trap_type": "상품·수치 확인",
+        "correction": null,
+        "explanation": "마미든든 적금(최고 연 1.4%p, 태아 포함 다자녀 등), 가치모아적금(모임추천번호 3~5명·함께 자동이체 최대 10명, 최고 연 0.8%p), 매일모아 e적금(매일 자동이체·매주 알림저축, 최고 연 1.1%p)의 조건이 모두 정확합니다.",
+        "key_concept": "마미든든(1.4%p, 태아 포함) / 가치모아(3~5명·최대 10명, 0.8%p) / 매일모아 e(1.1%p)."
+      },
+      {
+        "question_id": "DEP-OX-U08-023",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-3. 우체국 장병내일준비적금 한도·금리",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "우체국 장병내일준비적금은 현역병·상근예비역·사회복무요원 등을 대상으로 만기일을 전역예정일로 하며, 우체국 월 20만 원 한도 및 전 14개 취급기관 합산 월 40만 원 한도로 최고 연 6.0%p(6개월 미만 최고 5.0%p)를 우대한다.",
+        "answer": "X",
+        "trap_type": "한도·비율 치환",
+        "correction": {
+          "wrong": "우체국 월 20만 원 / 전 기관 합산 월 40만 원 / 6개월 미만 최고 5.0%p",
+          "right": "우체국 월 30만 원 / 전 14개 취급기관 합산 월 55만 원 / 6개월 미만 최고 5.4%p"
+        },
+        "explanation": "우체국 장병내일준비적금의 납입한도는 우체국 월 30만 원, 전 14개 취급기관 합산 월 55만 원이며, 우대금리는 최고 연 6.0%p(가입기간 6개월 미만은 최고 5.4%p)입니다.",
+        "key_concept": "장병내일준비적금 = 우체국 월 30만 원 / 14개 기관 합산 월 55만 원, 최고 연 6.0%p(6개월 미만 5.4%p)."
+      },
+      {
+        "question_id": "DEP-OX-U08-024",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-3. 달달하이(high) 적금 및 청년미래적금",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "달달하이(high) 적금은 1개월 또는 2개월 초단기 스마트뱅킹 전용 상품으로 19~34세 청년 우대 0.5%p를 포함해 최고 연 3.2%p를 제공하며, 청년미래적금은 소득 기준 충족 청년이 전 금융기관 1인 1계좌·월 50만 원 한도로 가입해 정부기여금·비과세 및 최고 연 2.0%p 우대를 받는다.",
+        "answer": "O",
+        "trap_type": "기간·한도·혜택 확인",
+        "correction": null,
+        "explanation": "달달하이(high) 적금(1~2개월 초단기 스마트뱅킹 전용, 19~34세 청년 우대 0.5%p 포함 최고 연 3.2%p)과 청년미래적금(전 금융기관 1인 1계좌, 월 50만 원 한도, 정부기여금·비과세, 최고 연 2.0%p)의 내용이 모두 정확합니다.",
+        "key_concept": "달달하이(1·2개월 초단기, 최고 3.2%p) / 청년미래적금(1인 1계좌, 월 50만 원, 정부기여금·비과세, 최고 2.0%p)."
+      },
+      {
+        "question_id": "DEP-OX-U08-025",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-3. 청년미래적금·달달하이 적금 조건 함정",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "청년미래적금은 월 70만 원 한도로 가입할 수 있으나 이자소득에 대한 비과세 혜택은 없으며, 달달하이(high) 적금은 3개월 또는 6개월 단기 스마트뱅킹 전용 적금이다.",
+        "answer": "X",
+        "trap_type": "한도·기간·혜택 치환",
+        "correction": {
+          "wrong": "월 70만 원·비과세 없음 / 3개월 또는 6개월 단기",
+          "right": "월 50만 원·정부기여금 및 비과세 적용 / 1개월 또는 2개월 초단기"
+        },
+        "explanation": "청년미래적금은 월 50만 원 한도이며 정부기여금과 비과세 혜택이 모두 제공됩니다. 달달하이(high) 적금은 1개월 또는 2개월의 초단기 스마트뱅킹 전용 적금입니다.",
+        "key_concept": "청년미래적금 = 월 50만 원 + 비과세 / 달달하이 = 1개월 또는 2개월 초단기."
+      },
+      {
+        "question_id": "DEP-OX-U08-026",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-4. 국고예금 및 공익형 예금상품 분류 수",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "국고예금은 관서운영경비 출납공무원이 개설하는 일종의 정기예금이며, 우체국 공익형 예금상품 12종은 수시입출식 6종, 적립식 3종, 거치식 3종으로 분류된다.",
+        "answer": "X",
+        "trap_type": "종류·개수 치환",
+        "correction": {
+          "wrong": "일종의 정기예금 / 수시입출식 6종·적립식 3종·거치식 3종",
+          "right": "일종의 보통예금 / 수시입출식 7종·적립식 3종·거치식 2종"
+        },
+        "explanation": "국고예금은 정부의 관서운영경비를 지급하는 관서운영경비 출납공무원이 개설하는 '일종의 보통예금'입니다. 또한 공익형 예금상품 12종은 수시입출식 7종, 적립식 3종, 거치식 2종으로 구성됩니다.",
+        "key_concept": "국고예금 = 일종의 보통예금 / 공익형 12종 = 수시입출식 7종 + 적립식 3종 + 거치식 2종."
+      },
+      {
+        "question_id": "DEP-OX-U08-027",
+        "section": "2. 우체국 예금상품 분류 및 주요 상품",
+        "sub_topic": "2-4. 공익형 예금상품 12종 구성",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "우체국 공익형 예금상품 12종은 수시입출식 7종(행복지킴이·국민연금안심·공무원연금평생안심·호국보훈지킴이·청년미래든든·건설하나로·생계비계좌), 적립식 3종(새출발자유적금·장병내일준비적금·청년미래적금), 거치식 2종(이웃사랑정기예금·소상공인정기예금)으로 구성된다.",
+        "answer": "O",
+        "trap_type": "분류 확인",
+        "correction": null,
+        "explanation": "공익형 예금상품 총 12종의 수시입출식(7종)·적립식(3종)·거치식(2종) 편성 목록이 모두 정확합니다.",
+        "key_concept": "공익형 12종: 수시 7(압류방지 5+청년미래든든+건설하나로) / 적립 3(새출발·장병·청년미래) / 거치 2(이웃사랑·소상공인)."
+      },
+      {
+        "question_id": "DEP-OX-U08-028",
+        "section": "3. 우체국 예금상품 약관 핵심 규정",
+        "sub_topic": "3-1. 입출금 자유 예금 이자 계산(제3조)",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "입출금이 자유로운 예금의 이자는 기준일에 계산하여 기준일 다음날(지급일) 원금에 가산하며 매일 최종잔액을 평균하여 계산하되, 최종거래일로부터 5년이 경과한 경우 원금 가산 없이 해지 또는 추가 입출금일에 일괄 계산하여 지급할 수 있다.",
+        "answer": "O",
+        "trap_type": "약관·기간 확인",
+        "correction": null,
+        "explanation": "입출금이 자유로운 예금 약관 제3조에 따라 기준일 계산 후 다음날 원금에 가산(매일 최종잔액 평균)하며, 최종거래일로부터 5년 경과 시 원금 가산 없이 해지·추가 입출금일에 일괄 계산 지급이 가능합니다.",
+        "key_concept": "입출금 자유 예금 이자(제3조) = 매일 최종잔액 평균, 기준일 다음날 원금 가산, 5년 무거래 시 해지·거래일 일괄 계산 가능."
+      },
+      {
+        "question_id": "DEP-OX-U08-029",
+        "section": "3. 우체국 예금상품 약관 핵심 규정",
+        "sub_topic": "3-1. 거래중지계좌 기준(제4조)",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "입출금이 자유로운 예금 약관 제4조상 잔고 1만 원 미만 1년 이상, 1만 원 이상~5만 원 미만 2년 이상, 5만 원 이상~10만 원 미만 5년 이상 무거래 시 거래중지계좌로 관리하며, 거래중지 해제 시 별도 서류 징구 없이 입출금으로 자동 해제된다.",
+        "answer": "X",
+        "trap_type": "기간 치환·절차 삭제",
+        "correction": {
+          "wrong": "5만 원 이상~10만 원 미만 5년 이상 / 서류 징구 없이 자동 해제",
+          "right": "5만 원 이상~10만 원 미만 3년 이상 / 해제 시 금융거래목적확인서 등 징구"
+        },
+        "explanation": "거래중지계좌 기준은 ① 1만 원 미만 1년 이상, ② 1만 원 이상~5만 원 미만 2년 이상, ③ 5만 원 이상~10만 원 미만 3년 이상 무거래이며, 해제 시 금융거래목적확인서 등을 징구합니다.",
+        "key_concept": "거래중지계좌 = 1만 미만(1년) / 1만~5만 미만(2년) / 5만~10만 미만(3년), 해제 시 금융거래목적확인서 등 징구."
+      },
+      {
+        "question_id": "DEP-OX-U08-030",
+        "section": "3. 우체국 예금상품 약관 핵심 규정",
+        "sub_topic": "3-1. 질권설정 금지(기본약관 제13조)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "입출금이 자유로운 예금은 우체국의 사전 승낙을 받은 경우에 한하여 예외적으로 질권을 설정할 수 있다.",
+        "answer": "X",
+        "trap_type": "예외 허위 추가",
+        "correction": {
+          "wrong": "우체국의 사전 승낙을 받으면 예외적으로 질권설정 가능",
+          "right": "입출금이 자유로운 예금은 질권설정 불가 (기본약관 제13조)"
+        },
+        "explanation": "예금거래 기본약관 제13조에 따라 입출금이 자유로운 예금은 질권설정이 불가능합니다.",
+        "key_concept": "기본약관 제13조: 입출금이 자유로운 예금은 질권설정 불가."
+      },
+      {
+        "question_id": "DEP-OX-U08-031",
+        "section": "3. 우체국 예금상품 약관 핵심 규정",
+        "sub_topic": "3-2. 거치식예금 지급시기·일할 계산(제2·3조)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "거치식예금은 약정한 만기일 이후 청구 시 지급하되 부득이한 사정이 있는 경우 만기 전에도 지급할 수 있으며, 이자는 일할 계산을 원칙으로 한다.",
+        "answer": "O",
+        "trap_type": "약관 확인",
+        "correction": null,
+        "explanation": "거치식예금 약관 제2조에 따라 만기일 이후 청구 시 지급(부득이한 사정 시 만기 전 지급 가능)하고, 제3조에 따라 이자는 일할 계산이 원칙입니다.",
+        "key_concept": "거치식예금 = 만기 후 지급(부득이한 사정 시 만기 전 가능) / 이자는 일할 계산 원칙."
+      },
+      {
+        "question_id": "DEP-OX-U08-032",
+        "section": "3. 우체국 예금상품 약관 핵심 규정",
+        "sub_topic": "3-2. 거치식예금 만기 후·중도해지 이율 시점(제3조)",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "거치식예금을 만기 후 청구하거나 만기 전 중도해지하는 경우, 지급일 당시 과학기술정보통신부 장관이 고시한 만기 후 이율 또는 중도해지이율을 적용한다.",
+        "answer": "X",
+        "trap_type": "기준시점 치환",
+        "correction": {
+          "wrong": "지급일 당시 고시 이율 적용",
+          "right": "예금일 당시 과기정통부 장관 고시 만기 후 이율 / 중도해지이율 적용(중도해지 시 기지급 이자 차감)"
+        },
+        "explanation": "거치식예금의 만기 후 이율(만기일~지급일 전날)과 중도해지이율(예금일~지급일 전날, 기지급 이자 차감)은 모두 '지급일 당시'가 아니라 '예금일 당시' 과기정통부 장관 고시 이율을 적용합니다.",
+        "key_concept": "거치식 만기 후·중도해지 이율 = '예금일 당시' 과기정통부 장관 고시 이율 적용."
+      },
+      {
+        "question_id": "DEP-OX-U08-033",
+        "section": "3. 우체국 예금상품 약관 핵심 규정",
+        "sub_topic": "3-2. 거치식예금 상속 특별중도해지(제4조)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "거치식예금의 저축가입자가 사망하여 상속인이 해지를 신청하는 경우, 중도해지이율이 아니라 당초 약정이율을 적용한다.",
+        "answer": "O",
+        "trap_type": "예외 확인",
+        "correction": null,
+        "explanation": "거치식예금 약관 제4조(상속에 의한 특별중도해지)에 따라 저축가입자 사망으로 상속인이 해지를 신청하면 당초 약정이율을 적용합니다.",
+        "key_concept": "거치식예금 상속 특별중도해지(제4조) = 가입자 사망 시 당초 약정이율 적용."
+      },
+      {
+        "question_id": "DEP-OX-U08-034",
+        "section": "3. 우체국 예금상품 약관 핵심 규정",
+        "sub_topic": "3-3. 적립식예금 이자·입금지연 처리(제4조)",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "적립식예금의 이자는 원 단위로 과기정통부 장관 고시 이율을 계산하며, 지연입금 시 순지연일수(= 총지연일수 - 총선납일수)에 대해 입금지연이율을 계산해 계약금액에서 차감하거나 월평균 지연일수(= 순지연일수 ÷ 계약월수)만큼 만기일을 이연할 수 있다.",
+        "answer": "O",
+        "trap_type": "산식·약관 확인",
+        "correction": null,
+        "explanation": "적립식예금 약관 제4조에 따라 원 단위로 계산하며, 지연입금 시 순지연일수에 대한 입금지연이율 차감 또는 월평균 지연일수만큼 만기일 이연이 가능합니다.",
+        "key_concept": "순지연일수 = 총지연일수 - 총선납일수 / 월평균 지연일수 = 순지연일수 ÷ 계약월수."
+      },
+      {
+        "question_id": "DEP-OX-U08-035",
+        "section": "3. 우체국 예금상품 약관 핵심 규정",
+        "sub_topic": "3-3. 적립식예금 선납일수 초과 시 처리(제4조)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "적립식예금에서 총선납일수가 총지연일수보다 큰 경우에는 그 초과 선납일수에 해당하는 이자를 계약금액에 추가로 가산하여 지급한다.",
+        "answer": "X",
+        "trap_type": "예외 규정 왜곡",
+        "correction": {
+          "wrong": "초과 선납일수에 해당하는 이자를 계약금액에 추가 가산 지급",
+          "right": "총선납일수 > 총지연일수인 경우에도 계약금액만 지급"
+        },
+        "explanation": "적립식예금 약관 제4조상 총선납일수가 총지연일수보다 크더라도 추가 이자를 지급하지 않고 계약금액만 지급합니다.",
+        "key_concept": "적립식예금: 총선납일수 > 총지연일수인 경우에도 계약금액만 지급."
+      },
+      {
+        "question_id": "DEP-OX-U08-036",
+        "section": "3. 우체국 예금상품 약관 핵심 규정",
+        "sub_topic": "3-3. 적립식예금 만기도래전 지급(제5조)",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "적립식예금의 월부금을 전회 납입한 후 이연만기일 또는 당초 만기일 전에 해약하는 경우, 중도해약 지급이자와 만기도래전 지급이자 중 작은 금액을 지급하며 약정지급이자액 한도는 적용되지 않는다.",
+        "answer": "X",
+        "trap_type": "비교 방향 반전·한도 삭제",
+        "correction": {
+          "wrong": "둘 중 작은 금액 지급 / 약정지급이자액 한도 미적용",
+          "right": "둘 중 큰 금액 지급 / 단, 약정지급이자액 한도 적용"
+        },
+        "explanation": "적립식예금 약관 제5조에 따라 월부금 전회 납입 후 이연만기일 또는 당초 만기일 전 해약 시 중도해약 지급이자와 만기도래전 지급이자 중 '큰 금액'을 지급하되, '약정지급이자액 한도'를 초과할 수 없습니다.",
+        "key_concept": "만기도래전 지급(제5조) = MAX(중도해약 지급이자, 만기도래전 지급이자), 단 약정지급이자액 한도."
+      },
+      {
+        "question_id": "DEP-OX-U08-037",
+        "section": "3. 우체국 예금상품 약관 핵심 규정",
+        "sub_topic": "3-3. 적립식예금 중도해지이율(제6조)",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "적립식예금에서 만기 전 해약하는 경우뿐만 아니라, 만기일까지 모든 회차를 납입하지 않고 만기일 이후에 청구하는 경우에도 약정이율이 아닌 중도해지이율을 적용한다.",
+        "answer": "O",
+        "trap_type": "약관 함정 확인",
+        "correction": null,
+        "explanation": "적립식예금 약관 제6조에 따라 만기 전 해약은 물론, 만기일까지 모든 회차를 납입하지 않은 상태로 만기 후 청구할 때에도 중도해지이율이 적용됩니다.",
+        "key_concept": "적립식예금 제6조: 모든 회차 미납 후 만기 후 청구 시에도 약정이율이 아닌 '중도해지이율' 적용."
+      },
+      {
+        "question_id": "DEP-OX-U08-038",
+        "section": "3. 우체국 예금상품 약관 핵심 규정",
+        "sub_topic": "3-3. 적립식예금 상속 특별중도해지(제7조)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "거치식예금과 달리 적립식예금은 가입자가 사망하여 상속인이 중도해지를 신청하더라도 당초 약정이율이 아닌 중도해지이율을 적용한다.",
+        "answer": "X",
+        "trap_type": "규정 반전",
+        "correction": {
+          "wrong": "적립식예금은 가입자 사망 시 중도해지이율 적용",
+          "right": "적립식예금도 가입자 사망 시 상속 특별중도해지(제7조)로 당초 약정이율 적용"
+        },
+        "explanation": "거치식예금(제4조)뿐만 아니라 적립식예금(제7조)에서도 가입자 사망으로 상속인이 해지를 신청하면 당초 약정이율을 적용합니다.",
+        "key_concept": "거치식(제4조)·적립식(제7조) 모두 가입자 사망 시 당초 약정이율 적용."
+      },
+      {
+        "question_id": "DEP-OX-U08-039",
+        "section": "3. 우체국 예금상품 약관 핵심 규정",
+        "sub_topic": "3-3. 자유적립식 예금 특례(제8조)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "자유적립식 예금은 저축금마다 입금일부터 만기일 전날까지 약정이율로 이자를 계산하며, 정기적금의 지연·선납 및 만기도래전 지급 규정은 적용하지 않는다.",
+        "answer": "O",
+        "trap_type": "특례 확인",
+        "correction": null,
+        "explanation": "적립식예금 약관 제8조(자유적립식 예금 특례)에 따라 저축금마다 입금일~만기일 전날까지 약정이율을 계산하고, 정기적금의 지연·선납·만기도래전 지급 규정은 미적용합니다.",
+        "key_concept": "자유적립식 예금(제8조) = 저축금별 입금일~만기일 전날 약정이율, 지연·선납·만기도래전 지급 미적용."
+      },
+      {
+        "question_id": "DEP-OX-U08-040",
+        "section": "4. 우체국 카드상품 (체크카드)",
+        "sub_topic": "4-1. 체크카드 근거·시행·결제계좌",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우체국 체크카드는 「전자금융거래법」(제2조·제28조)에 근거하여 2011년 12월부터 시행되었고 연회비가 없으며, 국민행복 전용카드 등 계좌 없는 바우처 특수상품을 제외하고 원칙적으로 우체국 요구불 예금을 결제계좌로 지정한다.",
+        "answer": "O",
+        "trap_type": "근거·예외 확인",
+        "correction": null,
+        "explanation": "우체국 체크카드는 「전자금융거래법」 제2조·제28조 근거로 2011년 12월 시행되었으며 연회비가 없습니다. 결제계좌는 우체국 요구불 예금이 원칙이나 국민행복 전용카드 등 계좌 없는 바우처 특수상품은 예외입니다.",
+        "key_concept": "우체국 체크카드 = 「전자금융거래법」 제2·28조, 2011.12 시행, 연회비 없음, 요구불 예금 원칙(바우처 특수상품 예외)."
+      },
+      {
+        "question_id": "DEP-OX-U08-041",
+        "section": "4. 우체국 카드상품 (체크카드)",
+        "sub_topic": "4-1. 체크카드 가입연령 및 하이브리드 특칙",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "일반 체크카드는 7세 이상, 지역사랑상품권 체크카드는 12세 이상부터 발급 가능하며, 18세 이상은 하이브리드 체크카드를 발급받아 후불교통과 월 30만 원 소액신용 결제 기능을 모두 이용할 수 있다.",
+        "answer": "X",
+        "trap_type": "연령 치환·예외 삭제",
+        "correction": {
+          "wrong": "지역사랑상품권 12세 이상 / 18세도 소액신용 결제 이용 가능",
+          "right": "지역사랑상품권 14세 이상 / 18세는 후불교통만 가능, 소액신용 결제는 19세부터 가능"
+        },
+        "explanation": "지역사랑상품권 체크카드는 14세 이상부터 발급 가능합니다. 또한 하이브리드 체크카드는 18세 이상 발급 가능하나 18세는 후불교통 기능만 이용할 수 있고 소액신용 결제는 19세부터 가능합니다.",
+        "key_concept": "가입연령 = 일반 7세 / 지역사랑상품권 14세 / 하이브리드 18세(후불교통만, 소액신용은 19세부터)."
+      },
+      {
+        "question_id": "DEP-OX-U08-042",
+        "section": "4. 우체국 카드상품 (체크카드)",
+        "sub_topic": "4-1~4-2. 법인 발급대상 및 카드 주요 기능",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "법인 체크카드는 일반 법인·개인사업자·고유번호 또는 납세번호가 있는 단체가 발급대상이며, 우체국 체크카드는 현금카드(ATM)·선불교통(티머니)·하이브리드(월 최대 30만 원 소액신용)·해외결제·가족카드·점자카드·학생증카드·복지카드 등의 기능을 제공한다.",
+        "answer": "O",
+        "trap_type": "대상·기능 확인",
+        "correction": null,
+        "explanation": "법인 체크카드 발급대상(일반 법인, 개인사업자, 고유번호 또는 납세번호 있는 단체)과 체크카드의 다양한 부가 기능이 모두 정확합니다.",
+        "key_concept": "법인(일반 법인·개인사업자·고유/납세번호 단체) / 하이브리드 소액신용 월 최대 30만 원."
+      },
+      {
+        "question_id": "DEP-OX-U08-043",
+        "section": "4. 우체국 카드상품 (체크카드)",
+        "sub_topic": "4-2. 가족카드 책임 주체",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "우체국 가족체크카드의 사용으로 발생하는 대금 결제 등 모든 책임은 가족카드를 발급받아 사용한 가족회원 본인이 부담한다.",
+        "answer": "X",
+        "trap_type": "주체 반전",
+        "correction": {
+          "wrong": "가족회원 본인이 모든 책임 부담",
+          "right": "본인회원이 모든 책임 부담"
+        },
+        "explanation": "가족체크카드 사용에 따른 모든 책임은 가족회원이 아니라 '본인회원'이 부담합니다.",
+        "key_concept": "가족카드 = 본인회원이 모든 책임 부담."
+      },
+      {
+        "question_id": "DEP-OX-U08-044",
+        "section": "4. 우체국 카드상품 (체크카드)",
+        "sub_topic": "4-2. 체크카드 사용한도(표 8-4)",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "체크카드 사용한도는 개인(7~13세)의 경우 기본·최대 모두 일 3만 원/월 30만 원, 개인(14세 이상)은 기본 일 600만 원/월 2,000만 원(최대 일 5,000만 원/월 5,000만 원), 법인은 기본 일 600만 원/월 2,000만 원(최대 일 1억 원/월 3억 원)이다.",
+        "answer": "O",
+        "trap_type": "한도 수치 확인",
+        "correction": null,
+        "explanation": "<표 8-4>의 개인(7~13세), 개인(14세 이상), 법인별 기본 한도 및 최대 한도(일/월) 수치가 모두 정확합니다.",
+        "key_concept": "7~13세(3만/30만 고정) · 14세 이상(기본 600만/2,000만, 최대 5,000만/5,000만) · 법인(최대 1억/3억)."
+      },
+      {
+        "question_id": "DEP-OX-U08-045",
+        "section": "4. 우체국 카드상품 (체크카드)",
+        "sub_topic": "4-2. 7~13세 미성년자 한도 상향 절차",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "7~13세 미성년자가 체크카드를 보유하던 중 14세가 되면 별도의 신청 절차 없이도 14세 이상 기본 사용한도(일 600만 원/월 2,000만 원)로 자동 상향된다.",
+        "answer": "X",
+        "trap_type": "예외·절차 반전",
+        "correction": {
+          "wrong": "14세가 되면 별도 신청 없이 자동 상향",
+          "right": "자동으로 한도가 상향되지 않으며, 창구·인터넷·스마트뱅킹을 통해 별도 상향 신청 필요"
+        },
+        "explanation": "7~13세 미성년자가 14세가 되더라도 사용한도는 자동으로 상향되지 않으며, 창구·인터넷·스마트뱅킹을 통해 별도로 한도 상향을 신청해야 합니다.",
+        "key_concept": "7~13세 → 14세 도래 시 한도 자동 상향 불가, 창구·인터넷·스마트뱅킹 별도 신청 필수."
+      },
+      {
+        "question_id": "DEP-OX-U08-046",
+        "section": "4. 우체국 카드상품 (체크카드)",
+        "sub_topic": "4-3. 상품 수(26종) 및 효력 발생·상실",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "2026년 12월 기준 우체국 체크카드는 개인 21종과 법인 5종(성공파트너·e-나라도움·정부구매·Biz플러스 등)을 합쳐 총 26종이며, 효력은 심사·등록·교부(수령 전 빠른등록 또는 수령 후 창구·인터넷·스마트뱅킹·ARS 사용등록) 시 발생하고 유효기간 만료·사망·피성년/피한정후견인 신고·법인 폐업/청산 시 상실된다.",
+        "answer": "O",
+        "trap_type": "현황·효력 확인",
+        "correction": null,
+        "explanation": "우체국 체크카드 상품 수(총 26종 = 개인 21 + 법인 5)와 효력 발생·상실 사유가 모두 정확합니다.",
+        "key_concept": "체크카드 총 26종(개인 21+법인 5) / 효력 상실 = 유효기간 만료, 사망, 피성년·피한정후견인 신고, 법인 폐업·청산."
+      },
+      {
+        "question_id": "DEP-OX-U08-047",
+        "section": "4. 우체국 카드상품 (체크카드)",
+        "sub_topic": "4-3. 포인트 운영(개인 vs 법인)",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "우체국 체크카드 포인트(1포인트=1원)는 개인의 경우 1,000포인트 이상 시 1,000포인트 단위로 캐시백 전환이 가능하고, 법인의 경우 10,000포인트 이상 시 1,000포인트 단위로 캐시백 전환이 가능하다.",
+        "answer": "X",
+        "trap_type": "숫자 치환",
+        "correction": {
+          "wrong": "개인 1,000포인트 이상(1,000P 단위) / 법인 10,000포인트 이상",
+          "right": "개인 1포인트 이상 시 1포인트 단위(가맹점·잇다머니·캐시백) / 법인 30,000포인트 이상 시 1,000포인트 단위(캐시백)"
+        },
+        "explanation": "포인트(1포인트=1원)는 개인의 경우 1포인트 이상 시 1포인트 단위로 가맹점 사용·'잇다머니' 전환·캐시백 전환이 가능하고, 법인의 경우 30,000포인트 이상 시 1,000포인트 단위로 캐시백 전환이 가능합니다.",
+        "key_concept": "포인트(1P=1원): 개인 1P 이상(1P 단위, 가맹점·잇다머니·캐시백) vs 법인 30,000P 이상(1,000P 단위, 캐시백)."
+      },
+      {
+        "question_id": "DEP-OX-U08-048",
+        "section": "4. 우체국 카드상품 (체크카드)",
+        "sub_topic": "4-3. 하이브리드 5종 및 해외결제 20종",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "우체국 하이브리드 체크카드(행복한·다드림·go캐시백글로벌·브라보·어디서나plus 5종)는 월 소액신용 30만 원 한도를 제공하며, 해외결제 체크카드 20종은 VISA 8종과 Mastercard 12종으로 제휴되어 있다.",
+        "answer": "O",
+        "trap_type": "종수·제휴 확인",
+        "correction": null,
+        "explanation": "하이브리드 5종(월 소액신용 30만 원 한도)과 해외결제 20종(VISA 8종, Mastercard 12종)의 현황이 모두 정확합니다.",
+        "key_concept": "하이브리드 5종(소액신용 월 30만 원) / 해외결제 20종(VISA 8종 + Mastercard 12종)."
+      },
+      {
+        "question_id": "DEP-OX-U08-049",
+        "section": "4. 우체국 카드상품 (체크카드)",
+        "sub_topic": "4-3. 해외원화결제(DCC) 차단 원칙·예외",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "우체국 체크카드의 해외원화결제(DCC) 차단 서비스는 모든 체크카드에서 최초 발급 시 기본 설정(차단)되는 것이 원칙이다.",
+        "answer": "X",
+        "trap_type": "원칙·예외 반전",
+        "correction": {
+          "wrong": "모든 체크카드에서 최초 발급 시 기본 설정(차단)이 원칙",
+          "right": "최초 발급 시 해제가 원칙(단, 브라보·BizFit·공무원연금복지·어디로든그린·LUCK-KEY·어디서나plus·MY-TYPE·MY ALL DAY 카드는 기본 설정)"
+        },
+        "explanation": "해외원화결제(DCC) 차단 서비스는 최초 발급 시 '해제'가 원칙이나, 브라보·BizFit·공무원연금복지·어디로든그린·LUCK-KEY·어디서나plus·MY-TYPE·MY ALL DAY 카드는 예외적으로 기본 설정되어 있습니다.",
+        "key_concept": "DCC 차단 = 최초 발급 시 해제 원칙 (브라보·BizFit·공무원연금복지·어디로든그린·LUCK-KEY·어디서나plus·MY-TYPE·MY ALL DAY는 기본 설정)."
+      },
+      {
+        "question_id": "DEP-OX-U08-050",
+        "section": "4. 우체국 카드상품 (체크카드)",
+        "sub_topic": "4-3. 빠른등록 및 자동납부 제외 카드",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "실물 수령 전 알림톡으로 페이북 등 간편결제에 등록하는 빠른등록 서비스는 후불하이패스 카드에도 적용되며, 아파트관리비·사립유치원·초중고 납입금 자동납부는 법인카드와 e-나라도움 카드로도 이용할 수 있다.",
+        "answer": "X",
+        "trap_type": "제외 대상 삭제",
+        "correction": {
+          "wrong": "후불하이패스 빠른등록 가능 / 법인·e-나라도움 자동납부 가능",
+          "right": "빠른등록은 후불하이패스 제외 / 자동납부는 법인·후불하이패스·e-나라도움·국민행복 바우처 전용 불가"
+        },
+        "explanation": "빠른등록 서비스는 후불하이패스 카드를 제외하며, 아파트관리비·사립유치원·초중고 납입금 자동납부는 법인·후불하이패스·e-나라도움·국민행복 바우처 전용 카드에서는 이용할 수 없습니다.",
+        "key_concept": "빠른등록(후불하이패스 제외) / 자동납부 불가(법인·후불하이패스·e-나라도움·국민행복 바우처 전용)."
+      },
+      {
+        "question_id": "DEP-OX-U08-051",
+        "section": "4. 우체국 카드상품 (체크카드)",
+        "sub_topic": "4-3. 체크카드 해지 및 현금카드 기능",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우체국 체크카드 해지에는 일반해지, 당연해지(결제계좌 해지), 자동해지(본인 해지 시 가족카드 해지)가 있으며, 체크카드를 해지하면 현금카드 기능도 동시에 해지된다.",
+        "answer": "O",
+        "trap_type": "개념 확인",
+        "correction": null,
+        "explanation": "체크카드 해지 3가지 유형(일반·당연·자동해지)과 해지 시 현금카드 기능 동시 해지 규정이 모두 정확합니다.",
+        "key_concept": "해지 유형 = 일반해지 · 당연해지(계좌 해지) · 자동해지(본인 해지 시 가족카드 해지), 현금카드 동시 해지."
+      },
+      {
+        "question_id": "DEP-OX-U08-052",
+        "section": "4. 우체국 카드상품 (체크카드)",
+        "sub_topic": "4-3. 당연해지와 자동해지 구분",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "우체국 체크카드에서 결제계좌가 해지됨에 따라 카드가 해지되는 것을 '자동해지'라 하고, 본인회원 카드가 해지될 때 가족카드가 함께 해지되는 것을 '당연해지'라 한다.",
+        "answer": "X",
+        "trap_type": "개념 반전",
+        "correction": {
+          "wrong": "결제계좌 해지 = 자동해지 / 본인 해지 시 가족카드 해지 = 당연해지",
+          "right": "결제계좌 해지 = 당연해지 / 본인 해지 시 가족카드 해지 = 자동해지"
+        },
+        "explanation": "결제계좌 해지로 인한 체크카드 해지는 '당연해지', 본인 해지 시 가족카드가 함께 해지되는 것은 '자동해지'입니다.",
+        "key_concept": "결제계좌 해지 = 당연해지 / 본인 해지 시 가족카드 해지 = 자동해지."
+      },
+      {
+        "question_id": "DEP-OX-U08-053",
+        "section": "5. 우체국 펀드상품",
+        "sub_topic": "5-1. 우체국 펀드 도입 및 취급 현황(54종)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "우체국 펀드는 2016년 금융당국 허용 후 2018년 9월 판매를 개시하였으며, 2026년 12월 기준 안정형 위주로 MMF 9종, 채권형 24종, 주식 비중 30% 이하 채권혼합형 21종 등 총 54종을 취급한다.",
+        "answer": "O",
+        "trap_type": "연도·종수 확인",
+        "correction": null,
+        "explanation": "우체국 펀드는 2016년 허용·2018년 9월 판매 개시되었으며, 2026년 12월 기준 총 54종(MMF 9종, 채권형 24종, 주식 비중 30% 이하 채권혼합형 21종)을 취급합니다.",
+        "key_concept": "우체국 펀드 = 2016 허용·2018.9 개시, 총 54종(MMF 9 + 채권형 24 + 주식 30% 이하 채권혼합형 21)."
+      },
+      {
+        "question_id": "DEP-OX-U08-054",
+        "section": "5. 우체국 펀드상품",
+        "sub_topic": "5-1. 펀드 취급 제한 및 예금자보호 비대상",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "우체국은 주식형 펀드와 주식 비중 50% 이상 펀드도 함께 판매하며, 우체국예금·보험과 동일하게 예금자보호 대상에 해당하므로 원금 손실이 발생하지 않는다.",
+        "answer": "X",
+        "trap_type": "범위·보호 여부 반전",
+        "correction": {
+          "wrong": "주식형·주식 50% 이상 펀드 판매 / 예금자보호 대상(원금 손실 없음)",
+          "right": "MMF·채권형·주식 30% 이하 채권혼합형만 판매 / 실적배당 상품으로 예금자보호 비대상(원금 손실 가능)"
+        },
+        "explanation": "우체국은 주식형 펀드나 주식 비중 50% 이상 펀드를 팔지 않고 안정형 54종만 판매합니다. 또한 펀드는 실적배당 상품이므로 우체국예금·보험과 달리 예금자보호 대상이 아니며 원금 손실이 발생할 수 있습니다.",
+        "key_concept": "우체국 펀드 = 주식형·주식 50% 이상 미취급, 실적배당 상품 → 예금자보호 비대상(원금 손실 가능)."
+      },
+      {
+        "question_id": "DEP-OX-U08-055",
+        "section": "5. 우체국 펀드상품",
+        "sub_topic": "5-2. 펀드 종류(클래스) 구분",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "펀드명 끝의 종류(클래스) 중 A클래스는 후취수수료, B클래스는 선취수수료가 부과되며, C클래스는 온라인 전용, E클래스는 판매수수료 없이 보수 중심으로 운영되는 클래스를 뜻한다.",
+        "answer": "X",
+        "trap_type": "클래스 정의 반전",
+        "correction": {
+          "wrong": "A(후취)·B(선취)·C(온라인)·E(판매수수료 없음)",
+          "right": "A(선취수수료)·B(후취수수료)·C(판매수수료 없음·보수 중심)·E(온라인 전용)·S(공동온라인판매채널)"
+        },
+        "explanation": "펀드 클래스는 A(선취수수료), B(후취수수료), C(판매수수료 없음·보수 중심), E(온라인 전용), S(공동온라인판매채널)로 구분됩니다.",
+        "key_concept": "클래스 = A(선취), B(후취), C(수수료 없음·보수 중심), E(온라인 전용), S(공동온라인판매채널)."
+      },
+      {
+        "question_id": "DEP-OX-U08-056",
+        "section": "5. 우체국 펀드상품",
+        "sub_topic": "5-2. 펀드명 해독 규칙",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "stem": "'키움 단기국공채 증권 자 투자신탁 제1호 (채권) A'라는 펀드명에서 '키움'은 운용회사, '단기국공채'는 투자대상, '증권'은 투자자산 성격, '자'는 모펀드 통합 운용 구조의 자(子)펀드, '투자신탁'은 법적 성격, '제1호'는 순번, '(채권)'은 주된 운용자산을 나타낸다.",
+        "answer": "O",
+        "trap_type": "구성요소 확인",
+        "correction": null,
+        "explanation": "펀드명의 ① 운용회사, ② 투자대상, ③ 투자자산 성격(증권), ④ 자(子)펀드(모펀드 통합 운용), ⑤ 법적 성격(투자신탁), ⑥ 순번, ⑦ 주된 운용자산, ⑧ 종류(클래스)의 구조가 모두 정확합니다.",
+        "key_concept": "펀드명 = 운용회사 · 투자대상 · 증권 · 자(子)펀드 · 투자신탁 · 순번 · 주된 운용자산 · 클래스."
+      },
+      {
+        "question_id": "DEP-OX-U08-057",
+        "section": "5. 우체국 펀드상품",
+        "sub_topic": "5-3. MMF(단기금융펀드) 특징 및 리스크",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "MMF는 단기채권·CP·CD 등에 투자하는 펀드로 수시입출금이 가능하고 환매수수료와 입출금 제한이 없으나, 편입된 채권이 부도날 경우 원금손실이 발생할 수 있다.",
+        "answer": "O",
+        "trap_type": "특징·리스크 확인",
+        "correction": null,
+        "explanation": "MMF는 단기채권·CP·CD 등에 투자하여 수시입출금 가능·환매수수료 없음·입출금 제한 없음의 장점이 있으나, 채권 부도 시 원금손실 가능성이 존재합니다.",
+        "key_concept": "MMF = 단기채권·CP·CD 투자, 수시입출금·환매수수료 없음·입출금 제한 없음, 채권 부도 시 원금손실 가능."
+      },
+      {
+        "question_id": "DEP-OX-U08-058",
+        "section": "5. 우체국 펀드상품",
+        "sub_topic": "5-3. MMF '단기' 판단 기준",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "MMF(단기금융펀드)에서 말하는 '단기'는 편입 채권의 잔존만기가 아니라 최초 발행만기를 기준으로 판단한다.",
+        "answer": "X",
+        "trap_type": "기준 반전",
+        "correction": {
+          "wrong": "잔존만기가 아닌 최초 발행만기 기준",
+          "right": "발행만기가 아닌 '잔존만기' 기준"
+        },
+        "explanation": "MMF에서 '단기'의 기준은 채권의 최초 발행만기가 아니라 현재 남아 있는 만기인 '잔존만기'입니다.",
+        "key_concept": "MMF의 '단기' = 발행만기(X) → '잔존만기'(O) 기준."
+      },
+      {
+        "question_id": "DEP-OX-U08-059",
+        "section": "5. 우체국 펀드상품",
+        "sub_topic": "5-3. 채권형 펀드 비율 및 금리-가격 관계 함정",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "채권형 펀드는 집합투자재산의 50% 이상을 채권에 투자하는 펀드이며, 금리상승기에는 채권가격이 상승하여 수익이 높아지고 금리하락기에는 채권가격이 하락하여 수익이 낮아진다.",
+        "answer": "X",
+        "trap_type": "비율 치환·방향 반전",
+        "correction": {
+          "wrong": "50% 이상 채권 투자 / 금리상승기 → 가격 상승(수익↑)",
+          "right": "60% 이상 채권 투자 / 금리하락기 → 채권가격 상승(수익↑), 금리상승기 → 채권가격 하락(수익↓)"
+        },
+        "explanation": "채권형 펀드는 집합투자재산의 60% 이상을 채권에 투자합니다. 금리와 채권가격은 반대로 움직이므로 금리하락기에 채권가격이 상승(수익↑)하고 금리상승기에 채권가격이 하락(수익↓)합니다.",
+        "key_concept": "채권형 = 집합투자재산 60% 이상 채권 / 금리하락 → 채권가격↑(수익↑), 금리상승 → 채권가격↓(수익↓)."
+      },
+      {
+        "question_id": "DEP-OX-U08-060",
+        "section": "5. 우체국 펀드상품",
+        "sub_topic": "5-3. 채권형 펀드 시가평가 및 주요 위험",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "채권형 펀드는 집합투자재산의 60% 이상을 채권에 투자하고 시가평가하며, 투자 시 금리위험·듀레이션위험·신용위험에 주의해야 한다.",
+        "answer": "O",
+        "trap_type": "기준·위험 확인",
+        "correction": null,
+        "explanation": "채권형 펀드는 집합투자재산 60% 이상을 채권에 투자하고 시가평가하며, 금리·듀레이션·신용위험에 유의해야 합니다.",
+        "key_concept": "채권형 펀드 = 60% 이상 채권, 시가평가, 금리·듀레이션·신용위험 주의."
+      },
+      {
+        "question_id": "DEP-OX-U08-061",
+        "section": "5. 우체국 펀드상품",
+        "sub_topic": "5-3. 채권혼합형 펀드 투자 비중 및 장점",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "채권혼합형 펀드는 법적으로 주식을 50% 미만(우체국 취급 상품은 30% 이내) 투자하여 채권의 안정성과 주식의 수익성을 결합한 상품으로 자산배분효과가 크다.",
+        "answer": "O",
+        "trap_type": "비율·특징 확인",
+        "correction": null,
+        "explanation": "채권혼합형 펀드는 주식 50% 미만(우체국은 30% 이내)을 투자하여 채권 안정성과 주식 수익성을 조화시키며 자산배분효과가 큽니다.",
+        "key_concept": "채권혼합형 = 법적 주식 50% 미만(우체국 30% 이내), 채권 안정성 + 주식 수익성, 자산배분효과 큼."
+      },
+      {
+        "question_id": "DEP-OX-U08-062",
+        "section": "5. 우체국 펀드상품",
+        "sub_topic": "5-3. 채권혼합형 펀드 성과 영향 요인",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "채권혼합형 펀드는 주식보다 채권 투자 비중이 더 크기 때문에, 주식운용전략보다 채권전략이 펀드 성과에 더 큰 영향을 미친다.",
+        "answer": "X",
+        "trap_type": "인과·비중 함정",
+        "correction": {
+          "wrong": "주식운용전략보다 채권전략이 성과에 더 큰 영향",
+          "right": "채권전략보다 주식운용전략이 성과에 더 큰 영향을 미침"
+        },
+        "explanation": "채권혼합형 펀드는 채권 비중이 더 크더라도 변동성이 큰 주식의 영향력이 커서, 채권전략보다 '주식운용전략'이 펀드 성과에 더 큰 영향을 미칩니다.",
+        "key_concept": "채권혼합형 펀드 = 채권전략보다 '주식운용전략'이 성과에 더 큰 영향."
+      }
+    ];
+    /* ===================== [데이터 영역 끝] ===================== */
+
+    (function () {
+      const THEME_KEY = "dep_quiz_theme_pref";
+
+      const state = {
+        mode: "all", // "all" | "wrong"
+        currentIndex: 0,
+        allAnswers: {}, // question_id -> "O" | "X"
+        wrongAnswers: {}, // question_id -> "O" | "X"
+        wrongIds: loadWrongIds(),
+        wrongSessionIds: [],
+        allTimes: {}, // question_id -> elapsed seconds
+        wrongTimes: {}, // question_id -> elapsed seconds
+        showSummary: false,
+        questionStartAt: Date.now(),
+        timerHandle: null,
+        removedOnThisRetry: {}
+      };
+
+      const el = {
+        appTitle: document.getElementById("appTitle"),
+        appSubtitle: document.getElementById("appSubtitle"),
+        themeToggle: document.getElementById("themeToggle"),
+        tabAll: document.getElementById("tabAll"),
+        tabWrong: document.getElementById("tabWrong"),
+        allCount: document.getElementById("allCount"),
+        wrongCount: document.getElementById("wrongCount"),
+        progressFill: document.getElementById("progressFill"),
+        mainContent: document.getElementById("mainContent"),
+        bottomNav: document.getElementById("bottomNav"),
+        prevBtn: document.getElementById("prevBtn"),
+        nextBtn: document.getElementById("nextBtn"),
+        jumpBtn: document.getElementById("jumpBtn"),
+        sheetBackdrop: document.getElementById("sheetBackdrop"),
+        closeSheetBtn: document.getElementById("closeSheetBtn"),
+        qGrid: document.getElementById("qGrid")
+      };
+
+      function loadWrongIds() {
+        try {
+          const raw = localStorage.getItem(QUIZ_META.storageKey);
+          const parsed = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(parsed)) return [];
+          const validIds = new Set(questions.map(q => q.question_id));
+          return parsed.filter((id, idx) => validIds.has(id) && parsed.indexOf(id) === idx);
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveWrongIds() {
+        try {
+          localStorage.setItem(QUIZ_META.storageKey, JSON.stringify(state.wrongIds));
+        } catch (e) {
+          // private mode 등 localStorage 제한 시 무시
+        }
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        el.themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch (e) {}
+      }
+
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(THEME_KEY);
+        } catch (e) {}
+        if (saved === "dark" || saved === "light") {
+          applyTheme(saved);
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          applyTheme(prefersDark ? "dark" : "light");
+        }
+      }
+
+      function getQuestionById(id) {
+        return questions.find(q => q.question_id === id);
+      }
+
+      function getActiveList() {
+        if (state.mode === "all") return questions;
+        return state.wrongSessionIds.map(getQuestionById).filter(Boolean);
+      }
+
+      function getAnswerMap() {
+        return state.mode === "all" ? state.allAnswers : state.wrongAnswers;
+      }
+
+      function getTimeMap() {
+        return state.mode === "all" ? state.allTimes : state.wrongTimes;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatSeconds(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        if (m === 0) return `${r}초`;
+        return `${m}분 ${String(r).padStart(2, "0")}초`;
+      }
+
+      function difficultyClass(diff) {
+        if (diff === "상") return "diff-high";
+        if (diff === "하") return "diff-low";
+        return "diff-mid";
+      }
+
+      function stopTimer() {
+        if (state.timerHandle) {
+          clearInterval(state.timerHandle);
+          state.timerHandle = null;
+        }
+      }
+
+      function startTimerForCurrent() {
+        stopTimer();
+        const list = getActiveList();
+        if (state.showSummary || list.length === 0) return;
+        const q = list[state.currentIndex];
+        if (!q) return;
+        const answers = getAnswerMap();
+        if (answers[q.question_id] !== undefined) return;
+
+        state.questionStartAt = Date.now();
+        state.timerHandle = setInterval(() => {
+          const pill = document.getElementById("timerPill");
+          if (!pill) return;
+          const elapsed = Math.floor((Date.now() - state.questionStartAt) / 1000);
+          pill.textContent = `⏱ ${elapsed}초 / 목표 ${q.target_time_sec}초`;
+          pill.classList.toggle("over", elapsed > q.target_time_sec);
+        }, 500);
+      }
+
+      function updateHeaderCounts() {
+        el.allCount.textContent = questions.length;
+        el.wrongCount.textContent = state.wrongIds.length;
+        el.tabAll.classList.toggle("active", state.mode === "all");
+        el.tabAll.setAttribute("aria-selected", String(state.mode === "all"));
+        el.tabWrong.classList.toggle("active", state.mode === "wrong");
+        el.tabWrong.setAttribute("aria-selected", String(state.mode === "wrong"));
+
+        const list = getActiveList();
+        const answers = getAnswerMap();
+        const answeredCount = list.filter(q => answers[q.question_id] !== undefined).length;
+        const pct = list.length === 0 ? 0 : Math.round((answeredCount / list.length) * 100);
+        el.progressFill.style.width = `${pct}%`;
+      }
+
+      function renderExplanationHtml(q, selectedVal) {
+        const isCorrect = selectedVal === q.answer;
+        const isSaved = state.wrongIds.includes(q.question_id);
+        const autoRemoved = state.mode === "wrong" && isCorrect && state.removedOnThisRetry[q.question_id];
+        const answerLabel = q.answer === "O" ? "O (맞다)" : "X (틀리다)";
+
+        let bannerText = isCorrect
+          ? `정답입니다! · 정답 ${answerLabel}`
+          : `오답입니다 · 정답은 ${answerLabel}`;
+        if (autoRemoved && !isSaved) {
+          bannerText = `정답! 오답노트에서 자동 제거됨 · 정답 ${answerLabel}`;
+        } else if (!isCorrect && state.mode === "all" && isSaved) {
+          bannerText = `오답 (오답노트 자동 저장됨) · 정답 ${answerLabel}`;
+        }
+
+        const bookmarkLabel = isSaved ? "오답노트 빼기" : "오답노트 담기";
+
+        const correctionHtml = (q.answer === "X" && q.correction)
+          ? `
+            <div class="correction-box">
+              <span class="correction-label">틀린 키워드 교정 · ${escapeHtml(q.trap_type)}</span>
+              <div class="correction-row">
+                <div class="corr-item">
+                  <span class="corr-tag bad">오답</span>
+                  <span class="corr-text-bad">${escapeHtml(q.correction.wrong)}</span>
+                </div>
+                <div class="corr-item">
+                  <span class="corr-tag good">교정</span>
+                  <span class="corr-text-good">${escapeHtml(q.correction.right)}</span>
+                </div>
+              </div>
+            </div>
+          `
+          : "";
+
+        return `
+          <section class="explanation-box" aria-live="polite">
+            <div class="result-banner ${isCorrect ? "correct" : "wrong"}">
+              <span>${escapeHtml(bannerText)}</span>
+              <button type="button" class="bookmark-btn ${isSaved ? "saved" : ""}" id="toggleWrongBtn">
+                ${isSaved ? "★ " : "☆ "}${bookmarkLabel}
+              </button>
+            </div>
+            ${correctionHtml}
+            <h3 class="exp-section-title">상세 해설</h3>
+            <div class="exp-body ${q.answer === "O" ? "is-ok" : "is-no"}">${escapeHtml(q.explanation)}</div>
+            <div class="key-concept-box">
+              <div class="key-concept-title">핵심 한 줄 요약</div>
+              ${escapeHtml(q.key_concept)}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderSummary() {
+        stopTimer();
+        const list = getActiveList();
+        const answers = getAnswerMap();
+        const times = getTimeMap();
+
+        let correctCount = 0;
+        let answeredCount = 0;
+        let totalTime = 0;
+
+        list.forEach(q => {
+          const sel = answers[q.question_id];
+          if (sel !== undefined) {
+            answeredCount += 1;
+            if (sel === q.answer) correctCount += 1;
+          }
+          if (times[q.question_id] !== undefined) {
+            totalTime += times[q.question_id];
+          }
+        });
+
+        const wrongNow = answeredCount - correctCount;
+        const rate = list.length > 0 ? Math.round((correctCount / list.length) * 100) : 0;
+        const modeTitle = state.mode === "all"
+          ? `전체 ${questions.length}문항 풀이 완료!`
+          : "오답노트 재풀이 완료!";
+
+        el.mainContent.innerHTML = `
+          <div class="state-card">
+            <div class="state-emoji">${rate >= 80 ? "🎉" : rate >= 50 ? "💪" : "📚"}</div>
+            <h2 class="state-title">${modeTitle}</h2>
+            <p class="state-desc">
+              ${answeredCount < list.length
+                ? `총 ${list.length}문항 중 ${answeredCount}문항을 풀었습니다. 미풀이 문항도 확인해 보세요.`
+                : `수고하셨습니다! 아래 성적과 오답노트를 확인하고 틀린 지문을 집중 복습하세요.`}
+              <br/>총 소요 시간: <strong>${formatSeconds(totalTime)}</strong>
+            </p>
+            <div class="stat-grid">
+              <div class="stat-item">
+                <div class="stat-value ok-val">${correctCount}/${list.length}</div>
+                <div class="stat-label">정답 수</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">${rate}%</div>
+                <div class="stat-label">정답률</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value wrong-val">${state.wrongIds.length}</div>
+                <div class="stat-label">오답노트</div>
+              </div>
+            </div>
+            <div class="btn-stack">
+              ${state.wrongIds.length > 0
+                ? `<button type="button" class="primary-btn" id="retryWrongFromSummary">틀린 문제만 다시 풀기 (${state.wrongIds.length}문항)</button>`
+                : ""}
+              <button type="button" class="secondary-btn" id="restartModeBtn">
+                ${state.mode === "all" ? "전체 문제 처음부터 다시 풀기" : "전체 풀기 탭으로 돌아가기"}
+              </button>
+              ${wrongNow === 0 && answeredCount === list.length && state.mode === "wrong"
+                ? `<div style="font-size: 13px; color: var(--correct); font-weight: 700; margin-top: 4px;">이번 재풀이에서 모든 문제를 맞혔습니다!</div>`
+                : ""}
+            </div>
+          </div>
+        `;
+
+        el.bottomNav.classList.add("hidden");
+
+        const retryBtn = document.getElementById("retryWrongFromSummary");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", () => switchMode("wrong"));
+        }
+        document.getElementById("restartModeBtn").addEventListener("click", () => {
+          if (state.mode === "all") {
+            state.allAnswers = {};
+            state.allTimes = {};
+            state.currentIndex = 0;
+            state.showSummary = false;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            switchMode("all");
+          }
+        });
+      }
+
+      function renderEmptyWrongState() {
+        stopTimer();
+        el.bottomNav.classList.add("hidden");
+        el.mainContent.innerHTML = `
+          <div class="state-card">
+            <div class="state-emoji">✨</div>
+            <h2 class="state-title">저장된 오답이 없습니다</h2>
+            <p class="state-desc">
+              [전체 풀기] 탭에서 O/X 문제를 풀고 틀리면 자동으로 이 오답노트에 저장됩니다.<br/>
+              맞힌 문제도 해설 화면의 <strong>☆ 오답노트 담기</strong> 버튼으로 직접 추가할 수 있습니다.
+            </p>
+            <button type="button" class="primary-btn" id="goAllBtn">전체 문제 풀러 가기</button>
+          </div>
+        `;
+        document.getElementById("goAllBtn").addEventListener("click", () => switchMode("all"));
+      }
+
+      function renderOxButton(val, label, q, selectedVal, isAnswered) {
+        let cls = `ox-btn ${val === "O" ? "ox-o" : "ox-x"}`;
+        let badge = "";
+        if (isAnswered) {
+          if (val === q.answer) {
+            cls += " is-correct";
+            badge = `<span class="ox-badge">✓ 정답</span>`;
+          } else if (val === selectedVal) {
+            cls += " is-wrong";
+            badge = `<span class="ox-badge">✕ 내 선택</span>`;
+          } else {
+            cls += " is-dimmed";
+          }
+        }
+        return `
+          <button type="button" class="${cls}" data-choice="${val}" ${isAnswered ? "disabled" : ""}>
+            ${badge}
+            <span class="ox-symbol">${val}</span>
+            <span class="ox-label">${label}</span>
+          </button>
+        `;
+      }
+
+      function render() {
+        updateHeaderCounts();
+
+        if (state.showSummary) {
+          renderSummary();
+          return;
+        }
+
+        const list = getActiveList();
+        if (state.mode === "wrong" && list.length === 0) {
+          renderEmptyWrongState();
+          return;
+        }
+
+        el.bottomNav.classList.remove("hidden");
+
+        if (state.currentIndex >= list.length) {
+          state.currentIndex = Math.max(0, list.length - 1);
+        }
+
+        const q = list[state.currentIndex];
+        const answers = getAnswerMap();
+        const times = getTimeMap();
+        const selectedVal = answers[q.question_id];
+        const isAnswered = selectedVal !== undefined;
+        const savedElapsed = times[q.question_id];
+
+        const wrongToolbarHtml = state.mode === "wrong"
+          ? `
+            <div class="wrong-toolbar">
+              <span>오답 재풀이 모드 · 현재 저장 ${state.wrongIds.length}문항</span>
+              <button type="button" class="text-action-btn" id="clearWrongAllBtn">오답 전체 비우기</button>
+            </div>
+          `
+          : "";
+
+        const timerText = isAnswered
+          ? `⏱ ${savedElapsed !== undefined ? savedElapsed : 0}초 / 목표 ${q.target_time_sec}초`
+          : `⏱ 0초 / 목표 ${q.target_time_sec}초`;
+        const timerOver = isAnswered && savedElapsed > q.target_time_sec;
+
+        el.mainContent.innerHTML = `
+          ${wrongToolbarHtml}
+          <article class="card">
+            <div class="meta-row">
+              <div class="chip-group">
+                <span class="chip type">${escapeHtml(q.section)}</span>
+                <span class="chip ${difficultyClass(q.difficulty)}">난이도 ${escapeHtml(q.difficulty)}</span>
+              </div>
+              <span class="timer-pill ${timerOver ? "over" : ""}" id="timerPill">${timerText}</span>
+            </div>
+            <div class="q-number-line">
+              <span class="q-index-label">Q${String(state.currentIndex + 1).padStart(2, "0")} · ${escapeHtml(q.question_id)}</span>
+              <span class="q-subtopic">${escapeHtml(q.sub_topic)}</span>
+            </div>
+            <p class="stem">${escapeHtml(q.stem)}</p>
+            <div class="ox-choices" role="group" aria-label="O/X 정답 선택">
+              ${renderOxButton("O", "맞다", q, selectedVal, isAnswered)}
+              ${renderOxButton("X", "틀리다", q, selectedVal, isAnswered)}
+            </div>
+          </article>
+          ${isAnswered ? renderExplanationHtml(q, selectedVal) : ""}
+        `;
+
+        el.prevBtn.disabled = state.currentIndex === 0;
+        el.jumpBtn.textContent = `${state.currentIndex + 1} / ${list.length}`;
+        el.nextBtn.textContent = state.currentIndex === list.length - 1 ? "결과 보기" : "다음 →";
+
+        el.mainContent.querySelectorAll(".ox-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-choice");
+            handleAnswer(q, val);
+          });
+        });
+
+        const toggleBtn = document.getElementById("toggleWrongBtn");
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            const exists = state.wrongIds.includes(q.question_id);
+            if (exists) {
+              state.wrongIds = state.wrongIds.filter(id => id !== q.question_id);
+            } else {
+              state.wrongIds = [...state.wrongIds, q.question_id];
+            }
+            saveWrongIds();
+            render();
+          });
+        }
+
+        const clearBtn = document.getElementById("clearWrongAllBtn");
+        if (clearBtn) {
+          clearBtn.addEventListener("click", () => {
+            if (!confirm("저장된 오답노트를 모두 비울까요?")) return;
+            state.wrongIds = [];
+            state.wrongSessionIds = [];
+            state.wrongAnswers = {};
+            state.wrongTimes = {};
+            state.removedOnThisRetry = {};
+            state.currentIndex = 0;
+            saveWrongIds();
+            render();
+          });
+        }
+
+        if (!isAnswered) {
+          startTimerForCurrent();
+        } else {
+          stopTimer();
+        }
+      }
+
+      function handleAnswer(q, selectedVal) {
+        const answers = getAnswerMap();
+        if (answers[q.question_id] !== undefined) return;
+
+        const times = getTimeMap();
+        const elapsed = Math.max(1, Math.round((Date.now() - state.questionStartAt) / 1000));
+        times[q.question_id] = elapsed;
+        answers[q.question_id] = selectedVal;
+        stopTimer();
+
+        const isCorrect = selectedVal === q.answer;
+        if (!isCorrect) {
+          if (!state.wrongIds.includes(q.question_id)) {
+            state.wrongIds = [...state.wrongIds, q.question_id];
+            saveWrongIds();
+          }
+          delete state.removedOnThisRetry[q.question_id];
+        } else if (state.mode === "wrong" && state.wrongIds.includes(q.question_id)) {
+          state.wrongIds = state.wrongIds.filter(id => id !== q.question_id);
+          state.removedOnThisRetry[q.question_id] = true;
+          saveWrongIds();
+        }
+
+        render();
+      }
+
+      function switchMode(newMode) {
+        stopTimer();
+        state.mode = newMode;
+        state.currentIndex = 0;
+        state.showSummary = false;
+
+        if (newMode === "wrong") {
+          state.wrongSessionIds = [...state.wrongIds];
+          state.wrongAnswers = {};
+          state.wrongTimes = {};
+          state.removedOnThisRetry = {};
+        }
+
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function openSheet() {
+        const list = getActiveList();
+        if (list.length === 0) return;
+        const answers = getAnswerMap();
+
+        el.qGrid.innerHTML = list.map((q, idx) => {
+          const sel = answers[q.question_id];
+          let cls = "q-cell";
+          if (idx === state.currentIndex && !state.showSummary) cls += " current";
+          if (sel !== undefined) {
+            cls += sel === q.answer ? " correct" : " wrong";
+          }
+          if (state.wrongIds.includes(q.question_id)) cls += " saved";
+          return `<button type="button" class="${cls}" data-jump="${idx}">${idx + 1}</button>`;
+        }).join("");
+
+        el.qGrid.querySelectorAll(".q-cell").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.currentIndex = Number(btn.getAttribute("data-jump"));
+            state.showSummary = false;
+            closeSheet();
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+
+        el.sheetBackdrop.classList.add("open");
+      }
+
+      function closeSheet() {
+        el.sheetBackdrop.classList.remove("open");
+      }
+
+      el.appTitle.textContent = QUIZ_META.title;
+      el.appSubtitle.textContent = QUIZ_META.subtitle;
+      document.title = `${QUIZ_META.title} · 전 범위 ${questions.length}제`;
+
+      el.themeToggle.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      el.tabAll.addEventListener("click", () => switchMode("all"));
+      el.tabWrong.addEventListener("click", () => switchMode("wrong"));
+
+      el.prevBtn.addEventListener("click", () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex -= 1;
+          state.showSummary = false;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      el.nextBtn.addEventListener("click", () => {
+        const list = getActiveList();
+        if (state.currentIndex < list.length - 1) {
+          state.currentIndex += 1;
+          state.showSummary = false;
+        } else {
+          state.showSummary = true;
+        }
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      el.jumpBtn.addEventListener("click", openSheet);
+      el.closeSheetBtn.addEventListener("click", closeSheet);
+      el.sheetBackdrop.addEventListener("click", (e) => {
+        if (e.target === el.sheetBackdrop) closeSheet();
+      });
+
+      initTheme();
+      render();
+    })();
+  </script>
+</body>
+</html>

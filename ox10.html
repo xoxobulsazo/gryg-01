@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="예금일반 O/X" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>예금일반 제3편 제10장 · 전 범위 O/X 퀴즈 60제</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-muted: #f0f3f8;
+      --surface-accent: #eef4ff;
+      --text: #161b26;
+      --text-secondary: #525d73;
+      --text-muted: #768299;
+      --border: #dfe5f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #e8f0fe;
+      --correct: #0f9d58;
+      --correct-bg: #e7f6ee;
+      --correct-border: #34a853;
+      --wrong: #dc2626;
+      --wrong-bg: #fdecec;
+      --wrong-border: #ef4444;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #f59e0b;
+      --ox-o: #2563eb;
+      --ox-x: #dc2626;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --header-bg: rgba(244, 246, 250, 0.92);
+      --footer-bg: rgba(255, 255, 255, 0.95);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0e1117;
+      --surface: #171c26;
+      --surface-muted: #1f2633;
+      --surface-accent: #1a263f;
+      --text: #eef2f9;
+      --text-secondary: #b4bfd3;
+      --text-muted: #8895ad;
+      --border: #2a3344;
+      --primary: #4f8cff;
+      --primary-hover: #6da0ff;
+      --primary-soft: #1b2c4e;
+      --correct: #34d399;
+      --correct-bg: #0f2c22;
+      --correct-border: #10b981;
+      --wrong: #f87171;
+      --wrong-bg: #321619;
+      --wrong-border: #ef4444;
+      --amber: #fbbf24;
+      --amber-bg: #31250e;
+      --amber-border: #d97706;
+      --ox-o: #60a5fa;
+      --ox-x: #f87171;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      --header-bg: rgba(14, 17, 23, 0.92);
+      --footer-bg: rgba(23, 28, 38, 0.96);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--bg);
+    }
+
+    /* Sticky Top Header & Tabs */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 16px 12px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-muted);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      min-height: 40px;
+      padding: 6px 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-count {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tab-btn.wrong-tab .tab-count {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+    }
+
+    .progress-track {
+      height: 5px;
+      background: var(--surface-muted);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Main Scroll Area */
+    .content {
+      flex: 1;
+      padding: 14px 16px calc(112px + env(safe-area-inset-bottom));
+    }
+
+    .wrong-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--wrong-bg);
+      border: 1px solid var(--wrong-border);
+      font-size: 13px;
+      color: var(--wrong);
+      font-weight: 600;
+    }
+
+    .text-action-btn {
+      border: 1px solid currentColor;
+      background: var(--surface);
+      color: var(--wrong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .chip.type {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+    }
+
+    .chip.diff-high {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border-color: transparent;
+    }
+
+    .chip.diff-mid {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: transparent;
+    }
+
+    .chip.diff-low {
+      background: var(--correct-bg);
+      color: var(--correct);
+      border-color: transparent;
+    }
+
+    .timer-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      background: var(--surface-muted);
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .timer-pill.over {
+      color: var(--wrong);
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .q-number-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-index-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .q-subtopic {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .stem {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -0.015em;
+      margin: 0;
+      word-break: keep-all;
+    }
+
+    /* Large Thumb-Friendly O / X Buttons */
+    .ox-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .ox-btn {
+      position: relative;
+      min-height: 116px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ox-btn:active:not(:disabled) {
+      transform: scale(0.965);
+    }
+
+    .ox-btn.ox-o:hover:not(:disabled),
+    .ox-btn.ox-o:active:not(:disabled) {
+      border-color: var(--ox-o);
+      background: var(--surface-accent);
+    }
+
+    .ox-btn.ox-x:hover:not(:disabled),
+    .ox-btn.ox-x:active:not(:disabled) {
+      border-color: var(--ox-x);
+      background: var(--wrong-bg);
+    }
+
+    .ox-symbol {
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .ox-btn.ox-o .ox-symbol {
+      color: var(--ox-o);
+    }
+
+    .ox-btn.ox-x .ox-symbol {
+      color: var(--ox-x);
+    }
+
+    .ox-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .ox-badge {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .ox-btn.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.16);
+    }
+
+    .ox-btn.is-correct .ox-symbol,
+    .ox-btn.is-correct .ox-label {
+      color: var(--correct);
+    }
+
+    .ox-btn.is-correct .ox-badge {
+      background: var(--correct);
+      color: #ffffff;
+    }
+
+    .ox-btn.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.16);
+    }
+
+    .ox-btn.is-wrong .ox-symbol,
+    .ox-btn.is-wrong .ox-label {
+      color: var(--wrong);
+    }
+
+    .ox-btn.is-wrong .ox-badge {
+      background: var(--wrong);
+      color: #ffffff;
+    }
+
+    .ox-btn.is-dimmed {
+      opacity: 0.52;
+    }
+
+    .ox-btn:disabled {
+      cursor: default;
+    }
+
+    /* Explanation Card */
+    .explanation-box {
+      margin-top: 16px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .result-banner.correct {
+      background: var(--correct-bg);
+      color: var(--correct);
+      border: 1px solid var(--correct-border);
+    }
+
+    .result-banner.wrong {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border: 1px solid var(--wrong-border);
+    }
+
+    .bookmark-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .bookmark-btn.saved {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border-color: var(--wrong-border);
+    }
+
+    /* Keyword Correction Box for X items */
+    .correction-box {
+      padding: 12px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .correction-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--amber);
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+
+    .correction-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .corr-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .corr-tag {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-top: 1px;
+    }
+
+    .corr-tag.bad {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+    }
+
+    .corr-tag.good {
+      background: var(--correct-bg);
+      color: var(--correct);
+    }
+
+    .corr-text-bad {
+      color: var(--wrong);
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+
+    .corr-text-good {
+      color: var(--correct);
+      font-weight: 800;
+    }
+
+    .exp-section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      margin: 0 0 8px;
+    }
+
+    .exp-body {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border-left: 3px solid var(--primary);
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .exp-body.is-ok {
+      border-left-color: var(--correct);
+    }
+
+    .exp-body.is-no {
+      border-left-color: var(--wrong);
+    }
+
+    .key-concept-box {
+      margin-top: 12px;
+      padding: 12px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      font-size: 14px;
+      line-height: 1.58;
+      word-break: keep-all;
+    }
+
+    .key-concept-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    /* Empty & Summary States */
+    .state-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .state-emoji {
+      font-size: 40px;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .state-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .state-desc {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin: 0 0 20px;
+      word-break: keep-all;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .stat-item {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 8px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .stat-value.wrong-val {
+      color: var(--wrong);
+    }
+
+    .stat-value.ok-val {
+      color: var(--correct);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .primary-btn, .secondary-btn {
+      width: 100%;
+      min-height: 52px;
+      border-radius: var(--radius-md);
+      font-size: 15.5px;
+      font-weight: 800;
+      border: none;
+      padding: 12px 16px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.985);
+      background: var(--primary-hover);
+    }
+
+    .secondary-btn {
+      background: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .secondary-btn:active {
+      transform: scale(0.985);
+    }
+
+    /* Sticky Bottom Navigation Bar (iOS Safari Safe Area) */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 520px;
+      z-index: 25;
+      background: var(--footer-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 12px;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .nav-btn.next {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .nav-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .jump-trigger {
+      min-height: 48px;
+      min-width: 92px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      padding: 0 12px;
+    }
+
+    /* Jump Drawer Modal */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 75dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .sheet-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .sheet-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .q-cell {
+      min-height: 46px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      position: relative;
+    }
+
+    .q-cell.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .q-cell.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+    }
+
+    .q-cell.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+    }
+
+    .q-cell.saved::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--wrong);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="header-row">
+        <div class="brand">
+          <div class="brand-title" id="appTitle">예금일반 제3편 제10장 · O/X</div>
+          <div class="brand-sub" id="appSubtitle">전자금융 전 범위 O/X 60제</div>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="화면 테마 전환">🌙</button>
+      </div>
+      <div class="segmented" role="tablist" aria-label="학습 모드 선택">
+        <button type="button" class="tab-btn active" id="tabAll" role="tab" aria-selected="true">
+          <span>전체 풀기</span>
+          <span class="tab-count" id="allCount">60</span>
+        </button>
+        <button type="button" class="tab-btn wrong-tab" id="tabWrong" role="tab" aria-selected="false">
+          <span>틀린 문제만 다시 풀기</span>
+          <span class="tab-count" id="wrongCount">0</span>
+        </button>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </header>
+
+    <main class="content" id="mainContent"></main>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="문항 이동">
+      <button type="button" class="nav-btn" id="prevBtn">← 이전</button>
+      <button type="button" class="jump-trigger" id="jumpBtn" aria-label="문항 목록 열기">1 / 60</button>
+      <button type="button" class="nav-btn next" id="nextBtn">다음 →</button>
+    </nav>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet">
+      <div class="sheet-header">
+        <div class="sheet-title" id="sheetTitle">문항 한눈에 보기</div>
+        <button type="button" class="icon-btn" id="closeSheetBtn" aria-label="닫기">✕</button>
+      </div>
+      <div class="sheet-legend">
+        <span><span class="legend-dot" style="background: var(--correct);"></span>정답</span>
+        <span><span class="legend-dot" style="background: var(--wrong);"></span>오답</span>
+        <span><span class="legend-dot" style="background: var(--surface-muted); border: 1px solid var(--border);"></span>미풀이</span>
+        <span><span class="legend-dot" style="background: var(--wrong); border-radius: 999px;"></span>오답노트 저장</span>
+      </div>
+      <div class="q-grid" id="qGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       [O/X 세트 메타 정보 & 문제 데이터 영역]
+       근거 자료: docs/notes/10_예금제3편제10장.md (외부 내용 미포함)
+       총 60문항 (O 30문항 / X 30문항, 전 소주제 누락 없이 출제)
+       ========================================================================= */
+    const QUIZ_META = {
+      setId: "ox_u1_010",
+      title: "예금일반 제3편 제10장 · O/X",
+      subtitle: "전자금융 전 범위 60제 (10_예금제3편제10장.md)",
+      storageKey: "dep_ox_wrong_u1_010"
+    };
+
+    const questions = [
+      {
+        "question_id": "DEP-OX-U10-001",
+        "section": "1. 의의 및 3대 요소",
+        "sub_topic": "1. 전자금융의 정의",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "전자금융이란 금융회사가 금융업무에 정보기술(IT)을 적용하여 자동화·전산화하고, 이를 기반으로 금융소비자에게 전자적 방식으로 금융상품과 서비스를 제공하는 것을 말한다.",
+        "answer": "O",
+        "trap_type": "정의 확인",
+        "correction": null,
+        "explanation": "전자금융은 금융회사가 금융업무에 정보기술(IT)을 적용해 자동화·전산화하고, 이를 기반으로 금융소비자에게 전자적 방식으로 금융상품과 서비스를 제공하는 것을 의미합니다.",
+        "key_concept": "전자금융 = 금융업무 IT 적용(자동화·전산화) + 금융소비자에게 전자적 방식으로 상품·서비스 제공."
+      },
+      {
+        "question_id": "DEP-OX-U10-002",
+        "section": "1. 의의 및 3대 요소",
+        "sub_topic": "1-1. 전자적 장치(전달 채널 해당 여부)",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "금융회사나 전자금융업자의 내부 업무에 활용되는 전자적 장치도 전자금융거래정보를 전자적 방법으로 처리하므로 전자금융거래의 전달 채널에 해당한다.",
+        "answer": "X",
+        "trap_type": "범위 확대 함정",
+        "correction": {
+          "wrong": "내부 업무에 활용되는 전자적 장치도 전달 채널에 해당",
+          "right": "단순히 금융회사·전자금융업자의 내부 업무에 활용되는 전자적 장치는 전달 채널에 해당하지 않음"
+        },
+        "explanation": "단순히 금융회사나 전자금융업자의 내부 업무에 활용되는 전자적 장치는 전달 채널에 해당하지 않으며, 이용자가 비대면으로 전자적 장치를 통해 금융상품 및 서비스에 직접 접근하여 자동화 방식으로 이용할 때만 전달 채널에 해당합니다.",
+        "key_concept": "내부 업무용 전자적 장치 = 전달 채널 X / 이용자의 비대면 직접 접근·자동화 이용 시에만 전달 채널 O!"
+      },
+      {
+        "question_id": "DEP-OX-U10-003",
+        "section": "1. 의의 및 3대 요소",
+        "sub_topic": "1-1. 전자적 장치의 개념 및 예시",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "전화, CD/ATM, PC, 태블릿 PC, 스마트폰, 지급용 단말기 등은 이용자가 비대면으로 금융상품 및 서비스에 직접 접근하여 자동화 방식으로 이용할 때 전자금융의 전달 채널(전자적 장치)에 해당한다.",
+        "answer": "O",
+        "trap_type": "개념 확인",
+        "correction": null,
+        "explanation": "전자적 장치는 전자금융거래정보를 전자적 방법으로 전송하거나 처리하는 데 이용되는 장치(전화, CD/ATM, PC, 태블릿 PC, 스마트폰, 지급용 단말기 등)를 말하며, 이용자가 비대면·자동화 방식으로 직접 접근해 이용할 때 전달 채널에 해당합니다.",
+        "key_concept": "전자적 장치(전달 채널) 예시 = 전화, CD/ATM, PC, 태블릿 PC, 스마트폰, 지급용 단말기 등."
+      },
+      {
+        "question_id": "DEP-OX-U10-004",
+        "section": "1. 의의 및 3대 요소",
+        "sub_topic": "1-2. 접근매체의 개념",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "접근매체는 전자금융거래에서 거래지시를 하거나 이용자 및 거래내용의 진실성과 정확성을 확보하기 위해 사용되는 수단 또는 정보로서, 창구거래의 통장·도장·신분증에 대응한다.",
+        "answer": "O",
+        "trap_type": "정의 확인",
+        "correction": null,
+        "explanation": "접근매체는 전자금융거래에서 거래의 진정성을 확보하기 위해 거래지시를 하거나 이용자 및 거래내용의 진실성·정확성을 확보하는 데 사용되는 수단 또는 정보로, 창구거래의 통장·도장·신분증에 대응합니다.",
+        "key_concept": "접근매체 = 거래지시 및 이용자·거래내용의 진실성·정확성 확보 수단·정보(창구의 통장·도장·신분증 대응)."
+      },
+      {
+        "question_id": "DEP-OX-U10-005",
+        "section": "1. 의의 및 3대 요소",
+        "sub_topic": "1-2. 법령상 접근매체 종류(①~③)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "「전자금융거래법」 제2조제10호상 접근매체에는 전자식 카드 및 이에 준하는 전자적 정보, 「전자서명법」에 따른 전자서명생성정보 및 인증서, 금융회사 또는 전자금융업자에 등록된 이용자 번호가 포함된다.",
+        "answer": "O",
+        "trap_type": "법령 요건 확인",
+        "correction": null,
+        "explanation": "「전자금융거래법」 제2조제10호상 접근매체 5가지에는 ① 전자식 카드 및 이에 준하는 전자적 정보, ② 「전자서명법」에 따른 전자서명생성정보 및 인증서, ③ 금융회사 또는 전자금융업자에 등록된 이용자 번호, ④ 이용자의 생체정보, ⑤ 위 수단·정보 사용에 필요한 비밀번호가 포함됩니다.",
+        "key_concept": "접근매체 5종 = 전자식 카드 등 / 전자서명생성정보·인증서 / 등록된 이용자 번호 / 생체정보 / 비밀번호."
+      },
+      {
+        "question_id": "DEP-OX-U10-006",
+        "section": "1. 의의 및 3대 요소",
+        "sub_topic": "1-2. 법령상 접근매체 종류(생체정보·비밀번호)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "「전자금융거래법」 제2조제10호상 접근매체에 이용자의 생체정보는 포함되지만, 전자식 카드나 인증서 등 접근매체를 사용하는 데 필요한 비밀번호는 접근매체에 해당하지 않는다.",
+        "answer": "X",
+        "trap_type": "항목 누락·제외 함정",
+        "correction": {
+          "wrong": "사용하는 데 필요한 비밀번호는 접근매체에 해당하지 않음",
+          "right": "이용자의 생체정보뿐만 아니라 접근매체 수단이나 정보를 사용하는 데 필요한 비밀번호도 접근매체에 포함됨"
+        },
+        "explanation": "「전자금융거래법」 제2조제10호는 이용자의 생체정보뿐만 아니라 전자식 카드·인증서·이용자 번호·생체정보 등 위 수단이나 정보를 사용하는 데 필요한 비밀번호도 접근매체로 명시하고 있습니다.",
+        "key_concept": "생체정보 + 위 수단·정보를 사용하는 데 필요한 비밀번호 모두 「전자금융거래법」상 접근매체!"
+      },
+      {
+        "question_id": "DEP-OX-U10-007",
+        "section": "1. 의의 및 3대 요소",
+        "sub_topic": "1-3. 자동화 방식(비대면 거래 판정)",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "금융회사 영업점을 방문하지 않고 전화(상담원 연결)나 영상통화를 통해 직원을 직접 마주 보지 않은 상태에서 직원이 직접 거래를 처리한 경우에도, 전자적 장치를 이용하였으므로 전자금융거래의 자동화 방식(비대면 거래)에 해당한다.",
+        "answer": "X",
+        "trap_type": "자동화 요건 위반(★초빈출 함정)",
+        "correction": {
+          "wrong": "전화(상담원 연결)·영상통화로 직원이 직접 처리한 경우도 비대면(전자금융) 거래에 해당",
+          "right": "종사자의 개입 없이 자동화 방식으로 처리되어야 하며, 전화(상담원)·영상통화 등으로 직원이 직접 거래를 처리했다면 비대면(전자금융) 거래에 해당하지 않음"
+        },
+        "explanation": "전자금융거래는 거래지시부터 거래처리까지 전체적으로 종사자의 개입 없이 자동화 방식(비대면·비의사소통)으로 처리되어야 합니다. 직원을 마주 보지 않더라도 전화(상담원 연결)나 영상통화 등으로 직원이 직접 거래를 처리했다면 전자금융거래에 해당하지 않습니다.",
+        "key_concept": "전화(상담원 연결)·영상통화 등 직원 직접 개입 처리 = 전자금융(비대면 자동화 방식) 해당 X!"
+      },
+      {
+        "question_id": "DEP-OX-U10-008",
+        "section": "2. 전자금융의 특징",
+        "sub_topic": "2. 이용자 입장(편의 증대)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "이용자 입장에서 전자금융은 시스템 점검시간을 제외하면 24시간 이용할 수 있어 시간·공간적 제약을 극복할 수 있으며, 종이전표나 증서가 없는 비대면·비장표 거래로 창구거래 대비 수수료가 낮거나 면제된다.",
+        "answer": "O",
+        "trap_type": "특징 확인",
+        "correction": null,
+        "explanation": "이용자 입장에서는 시간·공간적 제약 극복(시스템 점검시간 제외 24시간 이용), 종이전표·증서가 없는 비대면·비장표 거래, 창구거래 대비 낮은 수수료 또는 면제 등의 편의가 증대됩니다.",
+        "key_concept": "이용자 입장 = 24시간(점검시간 제외) + 비대면·비장표(종이전표·증서 X) + 낮은 수수료/면제."
+      },
+      {
+        "question_id": "DEP-OX-U10-009",
+        "section": "2. 전자금융의 특징",
+        "sub_topic": "2. 금융회사 입장(비용 절감·수익 확대)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "금융회사 입장에서 전자금융은 종이 사용량 감소로 관리·건당 처리비용을 절감하고, 전자금융 전용상품 개발로 고부가가치를 창출하며, 단순 반복 업무 감소로 창구를 전문 금융서비스·상품 판매 중심으로 전환할 수 있게 한다.",
+        "answer": "O",
+        "trap_type": "특징 확인",
+        "correction": null,
+        "explanation": "금융회사는 전자금융을 통해 종이 사용량 감소에 따른 관리·건당 처리비용 절감, 전용상품 개발을 통한 고부가가치 창출, 단순 반복 업무 감소에 따른 창구의 전문 금융서비스·상품 판매 중심 전환 효과를 얻습니다.",
+        "key_concept": "금융회사 입장 = 관리·건당 처리비용 절감 + 전용상품 고부가가치 창출 + 창구의 전문서비스·판매 중심 전환."
+      },
+      {
+        "question_id": "DEP-OX-U10-010",
+        "section": "2. 전자금융의 특징",
+        "sub_topic": "2. 전자금융의 이면(운영·평판리스크 및 BCP)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "전자금융은 자동화된 IT시스템에 기반하므로 창구거래에 비해 금융회사의 운영리스크와 평판리스크가 크게 감소하며, 업무지속계획(BCP) 수립의 필요성도 낮아진다.",
+        "answer": "X",
+        "trap_type": "인과·증감 방향 반전",
+        "correction": {
+          "wrong": "운영리스크·평판리스크 감소 및 업무지속계획(BCP) 필요성 저하",
+          "right": "IT시스템 장애·운영자 실수로 서비스 중단 시 위험이 커져 운영리스크·평판리스크가 증가하므로 업무지속계획(BCP) 수립·준수가 필요"
+        },
+        "explanation": "전자금융은 IT시스템 장애나 운영자 실수로 서비스가 중단될 경우 큰 피해가 발생할 수 있어 운영리스크와 평판리스크가 오히려 증가하며, 이에 대비한 업무지속계획(BCP) 수립·준수가 필요합니다.",
+        "key_concept": "전자금융 이면 ① = IT장애·실수로 운영·평판리스크 증가 → 업무지속계획(BCP) 수립·준수 필수."
+      },
+      {
+        "question_id": "DEP-OX-U10-011",
+        "section": "2. 전자금융의 특징",
+        "sub_topic": "2. 전자금융의 이면(보안·금융소외 과제)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "전자금융은 공개 네트워크 이용으로 해킹·정보유출·명의도용 등 이상거래 위험이 높아 내부 직원 정보보호·윤리 교육이 중요하며, 고령층 등 오프라인 고객의 금융소외를 해소하기 위한 디지털 접근성 강화(금융포용) 과제가 부상하고 있다.",
+        "answer": "O",
+        "trap_type": "리스크·과제 확인",
+        "correction": null,
+        "explanation": "공개 네트워크 이용에 따른 보안·부정거래 위험 증가로 내부 직원 정보보호·윤리 교육이 중요해졌으며, 고령층 등 오프라인 고객 소외 문제에 대응해 디지털 접근성 강화(금융포용)가 핵심 과제로 부상했습니다.",
+        "key_concept": "전자금융 이면 ②·③ = 공개망 보안·부정거래 위험(내부직원 교육 중요) + 금융소외(디지털 접근성·금융포용)."
+      },
+      {
+        "question_id": "DEP-OX-U10-012",
+        "section": "3. 발전 과정 (5단계)",
+        "sub_topic": "3. 제1단계(금융업무 전산화)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "전자금융 제1단계(1970~80년대 초, 금융업무 전산화)에서는 본·지점 간 온라인망이 구축되어 송금·자금정산 등 수작업이 전산화되었으며, CD/ATM과 지로가 도입되어 장표처리가 자동화되었다.",
+        "answer": "O",
+        "trap_type": "단계별 특징 확인",
+        "correction": null,
+        "explanation": "제1단계(1970~80년대 초, 금융업무 전산화)는 본·지점 간 온라인망 구축, 송금·자금정산 수작업 전산화, CD/ATM·지로 도입을 통한 장표처리 자동화가 핵심입니다.",
+        "key_concept": "제1단계(1970~80년대 초) = 본·지점 온라인망 + 수작업 전산화 + CD/ATM·지로 도입(장표처리 자동화)."
+      },
+      {
+        "question_id": "DEP-OX-U10-013",
+        "section": "3. 발전 과정 (5단계)",
+        "sub_topic": "3. 제1단계 vs 제2단계(금융공동망·1일 결제권)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "금융권역별 금융공동망이 형성되어 타행 CD/ATM 이용과 전국 1일 결제권화가 실현된 시기는 제1단계(1970~80년대 초) 금융업무 전산화 단계이다.",
+        "answer": "X",
+        "trap_type": "단계·시기 치환",
+        "correction": {
+          "wrong": "제1단계(1970~80년대 초) 금융업무 전산화 단계",
+          "right": "제2단계(1980년대 후반) 네트워크 기반 금융전산 공동망화 단계"
+        },
+        "explanation": "제1단계는 본·지점 간 온라인망 구축 단계이며, 금융권역별 금융공동망 형성, 타행 CD/ATM·전화기 이용, 전국 1일 결제권화는 '제2단계(1980년대 후반, 네트워크 기반 금융전산 공동망화)'의 특징입니다.",
+        "key_concept": "제2단계(1980년대 후반) = 금융공동망 형성 → 타행 CD/ATM·전화기 이용 + 전국 1일 결제권화!"
+      },
+      {
+        "question_id": "DEP-OX-U10-014",
+        "section": "3. 발전 과정 (5단계)",
+        "sub_topic": "3. 제2단계(전산데이터 방식 전환)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "제2단계(1980년대 후반, 네트워크 기반 금융전산 공동망화)에서는 전자자금이체가 확산되고 기존의 장표 방식에서 전산데이터 방식으로 전환되었다.",
+        "answer": "O",
+        "trap_type": "단계별 특징 확인",
+        "correction": null,
+        "explanation": "제2단계(1980년대 후반)에서는 금융공동망 형성과 함께 타행 CD/ATM·전화기 이용, 전국 1일 결제권화, 전자자금이체 확산, 장표에서 전산데이터 방식으로의 전환이 이루어졌습니다.",
+        "key_concept": "제2단계(1980년대 후반) = 금융공동망 + 전자자금이체 확산 + 장표 → 전산데이터 방식 전환."
+      },
+      {
+        "question_id": "DEP-OX-U10-015",
+        "section": "3. 발전 과정 (5단계)",
+        "sub_topic": "3. 제3단계(인터넷 다양화·전자금융거래법 시행)",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "제3단계(1990년대 중반~)에서는 PG(결제대행)·결제대금예치·EBPP(전자고지결제)가 등장하고 전자어음·전자외상매출채권이 개발되었으며, 보안사고 증가에 따라 1999년에 「전자금융거래법」이 시행되었다.",
+        "answer": "X",
+        "trap_type": "시행 연도 치환",
+        "correction": {
+          "wrong": "1999년에 「전자금융거래법」 시행",
+          "right": "2007년에 「전자금융거래법」 시행 (1999년 7월은 국내 인터넷뱅킹 도입 시기)"
+        },
+        "explanation": "제3단계(1990년대 중반~)에서는 PC·인터넷 확산과 함께 PG·결제대금예치·EBPP 등장 및 전자어음·전자외상매출채권 개발이 이루어졌으며, 보안사고 증가에 대응해 '2007년'에 「전자금융거래법」이 시행되었습니다.",
+        "key_concept": "제3단계(1990년대 중반~) = PG·결제대금예치·EBPP·전자어음 + 2007년 「전자금융거래법」 시행!"
+      },
+      {
+        "question_id": "DEP-OX-U10-016",
+        "section": "3. 발전 과정 (5단계)",
+        "sub_topic": "3. 제4단계(모바일 기반 디지털금융 혁신화)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "제4단계(2000년대 후반~, 모바일 기반 디지털금융 혁신화)에서는 스마트폰과 무선인터넷 확산으로 모바일뱅킹·모바일증권·모바일카드가 보급되고 해외 전자금융서비스 이용이 증가하였다.",
+        "answer": "O",
+        "trap_type": "단계별 특징 확인",
+        "correction": null,
+        "explanation": "제4단계(2000년대 후반~)는 스마트폰·무선인터넷 확산, 모바일뱅킹·모바일증권·모바일카드 보급, 해외 전자금융서비스 이용 증가가 주요 특징입니다.",
+        "key_concept": "제4단계(2000년대 후반~) = 스마트폰·무선인터넷 + 모바일뱅킹·증권·카드 보급 + 해외 전자금융 이용 증가."
+      },
+      {
+        "question_id": "DEP-OX-U10-017",
+        "section": "3. 발전 과정 (5단계)",
+        "sub_topic": "3. 제5단계(인터넷전문은행·금융혁신지원특별법 연도)",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "제5단계(신기술 기반 금융IT 융합과 금융개방)에서 출범한 인터넷전문은행 중 케이뱅크와 카카오뱅크는 2019년, 토스뱅크는 2021년에 출범하였으며, 혁신금융서비스의 근거인 「금융혁신지원특별법」은 2017년에 도입되었다.",
+        "answer": "X",
+        "trap_type": "연도 상호 치환",
+        "correction": {
+          "wrong": "케이뱅크·카카오뱅크 2019년 / 금융혁신지원특별법 2017년",
+          "right": "케이뱅크·카카오뱅크 2017년 출범(토스뱅크 2021년) / 「금융혁신지원특별법」(혁신금융서비스) 2019년"
+        },
+        "explanation": "인터넷전문은행은 2017년 케이뱅크·카카오뱅크, 2021년 토스뱅크가 출범하였으며, 혁신금융서비스의 근거인 「금융혁신지원특별법」은 2019년에 도입되었습니다.",
+        "key_concept": "2017년 케이뱅크·카카오뱅크 → 2019년 금융혁신지원특별법 → 2021년 토스뱅크!"
+      },
+      {
+        "question_id": "DEP-OX-U10-018",
+        "section": "3. 발전 과정 (5단계)",
+        "sub_topic": "3. 제5단계(규제 완화·금융개방·공공 디지털 개방)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "제5단계에서는 비금융기업(ICT·핀테크) 진출과 공동인증서 의무사용 폐지·ActiveX 완화 등 규제 완화가 진행되었으며, 모바일 신분증 민간개방과 함께 영업점 창구에서도 오픈뱅킹·마이데이터를 이용할 수 있게 되었다.",
+        "answer": "O",
+        "trap_type": "최신 동향 확인",
+        "correction": null,
+        "explanation": "제5단계(최근)에서는 비금융기업(ICT·핀테크) 진출, 공동인증서 의무사용 폐지·ActiveX 완화, 오픈뱅킹·마이데이터 도입 및 공공 디지털 서비스 개방(모바일 신분증 민간개방, 창구에서도 오픈뱅킹·마이데이터 이용 가능)이 이루어졌습니다.",
+        "key_concept": "제5단계 = ICT·핀테크 진출 + 공동인증서 의무 폐지·ActiveX 완화 + 모바일 신분증 민간개방 + 창구에서도 오픈뱅킹·마이데이터 가능."
+      },
+      {
+        "question_id": "DEP-OX-U10-019",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-1. 4대 채널 비교(텔레뱅킹 정보·통신료)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "4대 전자금융 채널 중 텔레뱅킹은 전화를 이용하므로 음성뿐만 아니라 문자와 화상 정보도 취급할 수 있으며, 통신료는 고객이 부담한다.",
+        "answer": "X",
+        "trap_type": "정보 형태·비용 주체 반전(★함정)",
+        "correction": {
+          "wrong": "음성·문자·화상 취급 가능 / 통신료 고객 부담",
+          "right": "텔레뱅킹은 '음성' 정보만 취급 가능 / 통신료는 금융기관(수신자 부담) 부담"
+        },
+        "explanation": "4대 전자금융 채널 비교표(<표 10-1>)상 인터넷·모바일·CD/ATM은 문자·화상·음성을 모두 취급하지만, 텔레뱅킹은 '음성'만 취급하며 통신료는 금융기관(수신자 부담)이 부담합니다.",
+        "key_concept": "텔레뱅킹 = 취급 정보 '음성'만 + 통신료 '금융기관(수신자 부담)'!"
+      },
+      {
+        "question_id": "DEP-OX-U10-020",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-1. 4대 채널 비교(통신료 부담 주체)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "4대 전자금융 채널의 통신료 부담 주체는 인터넷뱅킹과 모바일뱅킹의 경우 고객이며, 텔레뱅킹(수신자 부담)과 CD/ATM의 경우 금융기관이다.",
+        "answer": "O",
+        "trap_type": "주체 구분 확인",
+        "correction": null,
+        "explanation": "<표 10-1>에 따르면 인터넷뱅킹과 모바일뱅킹의 통신료는 고객이 부담하고, 텔레뱅킹(수신자 부담)과 CD/ATM의 통신료는 금융기관이 부담합니다.",
+        "key_concept": "통신료 부담: 고객(인터넷·모바일) vs 금융기관(텔레뱅킹·CD/ATM)."
+      },
+      {
+        "question_id": "DEP-OX-U10-021",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-1. 4대 채널 비교(이용 장소·시각성)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "4대 전자금융 채널 중 이용 가능 장소에 제약이 없는 채널은 모바일뱅킹뿐이며, CD/ATM은 화면이 작아 정보표시에 한계가 있다.",
+        "answer": "X",
+        "trap_type": "채널 특성 치환",
+        "correction": {
+          "wrong": "장소 제약 없는 채널은 모바일뱅킹뿐 / CD/ATM은 화면이 작아 한계",
+          "right": "이용 가능 장소 제약이 없는 채널은 모바일뱅킹과 텔레뱅킹 둘 다이며, 화면이 작아 정보표시에 한계가 있는 것은 모바일뱅킹(CD/ATM과 인터넷뱅킹은 화면이 커서 보기 쉬움)"
+        },
+        "explanation": "<표 10-1>상 이용 가능 장소는 인터넷(가정·직장 등), CD/ATM(영업점 및 번화가), 모바일·텔레뱅킹(제약 없음)입니다. 시각성은 인터넷과 CD/ATM이 화면이 커서 보기 쉽고, 모바일뱅킹은 화면이 작아 정보표시에 한계가 있습니다.",
+        "key_concept": "장소 제약 없음 = 모바일·텔레뱅킹 / 화면이 커서 보기 쉬움 = 인터넷·CD/ATM(모바일은 화면 작음)."
+      },
+      {
+        "question_id": "DEP-OX-U10-022",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-2. PC뱅킹(펌뱅킹 vs 홈뱅킹)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "인터넷 도입 이전 VAN(부가가치통신망) 사업자나 전용 소프트웨어를 이용해 PC를 은행 호스트컴퓨터에 연결하던 PC뱅킹에서, 기업이 이용하는 방식을 홈뱅킹(Home Banking), 개인이 이용하는 방식을 펌뱅킹(Firm Banking)이라 한다.",
+        "answer": "X",
+        "trap_type": "용어·주체 상호 반전",
+        "correction": {
+          "wrong": "기업 이용 = 홈뱅킹 / 개인 이용 = 펌뱅킹",
+          "right": "기업 이용 = 펌뱅킹(Firm Banking) / 개인 이용 = 홈뱅킹(Home Banking)"
+        },
+        "explanation": "PC뱅킹은 VAN 사업자나 전용 소프트웨어를 통해 PC를 은행 호스트컴퓨터에 연결하는 방식으로, 기업이 이용하면 펌뱅킹(Firm Banking), 개인이 이용하면 홈뱅킹(Home Banking)이라고 합니다.",
+        "key_concept": "PC뱅킹(VAN·전용SW) = 기업 이용은 펌뱅킹(Firm), 개인 이용은 홈뱅킹(Home)!"
+      },
+      {
+        "question_id": "DEP-OX-U10-023",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-2. 인터넷뱅킹 도입 시기 및 특징",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "국내에 1999년 7월 도입된 인터넷뱅킹은 저비용·실시간성·멀티미디어화·쌍방향성·글로벌화 특징을 바탕으로 금융시장을 금융기관 중심에서 고객 중심으로 재편시켰다.",
+        "answer": "O",
+        "trap_type": "시기·특징 확인",
+        "correction": null,
+        "explanation": "인터넷뱅킹은 국내에 1999년 7월 도입되었으며, 저비용·실시간성·멀티미디어화·쌍방향성·글로벌화 특징을 통해 시장을 금융기관 중심에서 고객 중심으로 재편했습니다.",
+        "key_concept": "인터넷뱅킹 = 국내 1999년 7월 도입, 저비용·실시간성·멀티미디어화·쌍방향성·글로벌화 → 고객 중심 시장 재편."
+      },
+      {
+        "question_id": "DEP-OX-U10-024",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-2. 인터넷뱅킹 이용 신청 및 조회서비스 예외",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "인터넷뱅킹은 조회서비스만 이용하려는 고객이라도 반드시 공동인증서를 발급받아야 하며, 기업고객 역시 개인고객과 마찬가지로 창구 방문 없이 비대면으로 신청한다.",
+        "answer": "X",
+        "trap_type": "예외 삭제·신청 절차 치환",
+        "correction": {
+          "wrong": "조회서비스만 이용해도 공동인증서 필수 / 기업고객도 비대면 신청",
+          "right": "조회서비스만 이용할 고객은 공동인증서 발급 없이도 이용 가능 / 기업고객은 사업자등록증·대표자 신분증을 지참해 창구 방문 신청(개인은 창구 또는 비대면 신청)"
+        },
+        "explanation": "인터넷뱅킹에서 조회서비스만 이용할 고객은 공동인증서 발급 없이도 이용 가능합니다. 또한 개인은 창구 또는 비대면 신청이 가능하지만, 기업은 사업자등록증과 대표자 신분증을 지참하여 창구를 방문해 신청해야 합니다.",
+        "key_concept": "조회서비스만 이용 시 공동인증서 불필요 / 개인=창구·비대면, 기업=사업자등록증·대표자 신분증 지참 창구 방문."
+      },
+      {
+        "question_id": "DEP-OX-U10-025",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-2. 보안매체 비교(보안카드)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "보안카드는 고정된 코드번호 중 무작위로 지정된 번호를 입력하는 반복 사용 방식으로서, 발급 금융회사에서만 이용할 수 있으며 코드번호 유출 위험이 있다.",
+        "answer": "O",
+        "trap_type": "비교표 확인",
+        "correction": null,
+        "explanation": "<표 10-2>에 따라 보안카드는 고정된 코드번호 중 무작위 지정 입력 방식(고정값 반복 사용)이며, 발급 금융회사에서만 이용 가능하고 주요 위험은 코드번호 유출입니다.",
+        "key_concept": "보안카드 = 고정값(반복 사용) + 발급 금융회사만 이용 + 주요 위험: 코드번호 유출."
+      },
+      {
+        "question_id": "DEP-OX-U10-026",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-2. 보안매체 비교(타행 사용 가능 여부)",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "실물형 OTP와 전자형(디지털) OTP는 모두 일회용 보안매체이므로, 타행 이용 등록 절차를 거치면 두 방식 모두 타 금융기관에서도 사용할 수 있다.",
+        "answer": "X",
+        "trap_type": "타행 사용 여부 치환(★함정)",
+        "correction": {
+          "wrong": "실물형 OTP와 전자형(디지털) OTP 모두 타행 사용 가능",
+          "right": "타행 이용 등록 시 타 금융기관에서 사용 가능한 것은 '실물형 OTP'뿐이며, 보안카드와 '전자형(디지털) OTP'는 발급 금융회사에서만 이용 가능"
+        },
+        "explanation": "실물형 OTP와 전자형(디지털) OTP 모두 일회용이지만, 타행 이용 등록 시 타 금융기관에서 사용할 수 있는 매체는 '실물형 OTP'뿐입니다. 전자형(디지털) OTP는 보안카드와 마찬가지로 발급 금융회사에서만 이용 가능합니다.",
+        "key_concept": "타행 사용 가능 = 실물형 OTP만(등록 시) / 발급 금융회사만 이용 = 보안카드 & 전자형(디지털) OTP!"
+      },
+      {
+        "question_id": "DEP-OX-U10-027",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-2. 보안매체 비교(실물형·전자형 OTP 방식과 위험)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "실물형 OTP는 일정 주기마다 자동 변경되는 숫자 6자리를 입력하는 일회용 매체로 분실·도난 위험이 있으며, 전자형(디지털) OTP는 모바일뱅킹 앱에서 비밀번호를 자동 생성해 인증하는 일회용 매체로 전자기기 악성코드·분실 위험이 있다.",
+        "answer": "O",
+        "trap_type": "비교표 확인",
+        "correction": null,
+        "explanation": "<표 10-2>상 실물형 OTP는 일정 주기마다 자동 변경되는 숫자 6자리 입력(분실·도난 위험), 전자형(디지털) OTP는 모바일뱅킹 앱에서 비밀번호 자동 생성 인증(전자기기 악성코드·분실 위험) 방식입니다.",
+        "key_concept": "실물형 OTP = 숫자 6자리·분실/도난 위험 / 전자형 OTP = 앱 자동생성·악성코드/분실 위험."
+      },
+      {
+        "question_id": "DEP-OX-U10-028",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-2. 인터넷 공과금 납부 대상(7종)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "인터넷 공과금 납부 대상에는 금융결제원 승인 지로요금, 서울시 포함 지방세, 재정 EBPP 기반 국고금(국세·관세·각종 기금), 생활요금(전화·아파트관리비·상하수도), 국민연금·고용/산재보험료 등이 포함된다.",
+        "answer": "O",
+        "trap_type": "대상 범위 확인",
+        "correction": null,
+        "explanation": "인터넷 공과금 납부 대상 7종은 ① 지로요금(금융결제원 승인), ② 지방세(서울시 포함), ③ 국고금(국세·관세·각종 기금, 재정 EBPP), ④ 생활요금(전화·아파트관리비·상하수도), ⑤ 국민연금·고용/산재보험료, ⑥ 교통범칙금·검찰청 벌과금, ⑦ 대학등록금입니다.",
+        "key_concept": "인터넷 공과금 7종 = 지로, 지방세, 국고금(재정 EBPP), 생활요금, 4대보험류(국민연금·고용/산재), 범칙금·벌과금, 대학등록금."
+      },
+      {
+        "question_id": "DEP-OX-U10-029",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-2. 인터넷 공과금 납부 대상(범칙금·대학등록금)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "인터넷 공과금 납부 대상에는 국세·지방세와 아파트관리비 등 생활요금은 포함되지만, 교통범칙금·검찰청 벌과금이나 대학등록금은 인터넷 공과금 납부 대상에서 제외된다.",
+        "answer": "X",
+        "trap_type": "항목 제외 함정",
+        "correction": {
+          "wrong": "교통범칙금·검찰청 벌과금, 대학등록금은 납부 대상에서 제외",
+          "right": "교통범칙금·검찰청 벌과금과 대학등록금 모두 인터넷 공과금 납부 대상(7종)에 포함됨"
+        },
+        "explanation": "교통범칙금·검찰청 벌과금과 대학등록금 역시 인터넷 공과금 납부 대상 7종에 모두 포함됩니다.",
+        "key_concept": "교통범칙금·검찰청 벌과금 + 대학등록금도 인터넷 공과금 납부 대상(7종)에 포함!"
+      },
+      {
+        "question_id": "DEP-OX-U10-030",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-3. 모바일뱅킹 특징 및 스마트폰뱅킹 통합",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "모바일뱅킹은 이동성·휴대성·개인화 특징을 바탕으로 U-Banking(Ubiquitous Banking) 시대를 열었으며, 현재는 앱 기반 스마트폰뱅킹으로 통합되어 부동산담보대출 등 고관여 업무까지 확대되었다.",
+        "answer": "O",
+        "trap_type": "개념·발전 확인",
+        "correction": null,
+        "explanation": "모바일뱅킹은 이동성·휴대성·개인화를 바탕으로 U-Banking(Ubiquitous Banking) 시대를 열었으며, 현재 스마트폰뱅킹(앱 기반)으로 통합되어 부동산담보대출 등 고관여 업무까지 취급 범위가 확대되었습니다.",
+        "key_concept": "모바일뱅킹 = 이동성·휴대성·개인화 → U-Banking 시대, 스마트폰뱅킹(앱)으로 통합(부동산담보대출 등 고관여 업무 확대)."
+      },
+      {
+        "question_id": "DEP-OX-U10-031",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-3. 구버전 모바일뱅킹 서비스 종료",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "구버전 모바일뱅킹 중 IC칩 방식과 VM 방식은 2016년 말 기준으로 서비스가 종료되었으나, 3G·WAP 뱅킹은 현재까지 스마트폰뱅킹과 병행하여 운영되고 있다.",
+        "answer": "X",
+        "trap_type": "종료 범위 축소 함정",
+        "correction": {
+          "wrong": "3G·WAP 뱅킹은 현재까지 병행 운영",
+          "right": "IC칩 방식·VM 방식·3G·WAP 뱅킹 모두 2016년 말 기준으로 모든 서비스가 종료됨"
+        },
+        "explanation": "IC칩 방식, VM 방식, 3G, WAP 뱅킹은 2016년 말 기준으로 모든 서비스가 종료되었고, 현재는 스마트폰뱅킹(앱 기반)으로 통합되었습니다.",
+        "key_concept": "IC칩·VM·3G·WAP 뱅킹 = 2016년 말 기준으로 '모든' 서비스 종료!"
+      },
+      {
+        "question_id": "DEP-OX-U10-032",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-3. 비대면 실명확인(중첩 적용 요건)",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "비대면 계좌개설 시 실명확인은 신분증 사본 제출, 영상통화, 접근매체 전달 시 신분증 확인, 기존계좌 활용, 사전 등록된 생체정보 비교 등 5가지 방식 중 1가지만 선택하여 확인하면 된다.",
+        "answer": "X",
+        "trap_type": "개수 치환 함정",
+        "correction": {
+          "wrong": "5가지 방식 중 1가지만 선택하여 확인",
+          "right": "5가지 방식 중 '2가지 이상 중첩' 적용 필수"
+        },
+        "explanation": "비대면 실명확인은 ① 신분증 사본 제출, ② 영상통화, ③ 접근매체 전달 시 신분증 확인, ④ 기존계좌 활용, ⑤ 사전 등록된 생체정보 비교 등 5가지 방식 중 반드시 '2가지 이상을 중첩'하여 확인해야 합니다.",
+        "key_concept": "비대면 실명확인 = 5가지 방식 중 '2가지 이상 중첩' 필수!"
+      },
+      {
+        "question_id": "DEP-OX-U10-033",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-3. 한도제한계좌 1일 제한 한도",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "비대면 계좌개설 후 증빙서류를 제출하지 않은 한도제한계좌의 1일 제한 한도는 창구 100만 원, ATM 300만 원, 전자금융 100만 원이다.",
+        "answer": "X",
+        "trap_type": "금액 수치 치환(★함정)",
+        "correction": {
+          "wrong": "창구 100만 원 / ATM 300만 원 / 전자금융 100만 원",
+          "right": "창구 300만 원 / ATM 100만 원 / 전자금융 100만 원"
+        },
+        "explanation": "증빙서류 미제출 시 적용되는 한도제한계좌의 1일 제한 한도는 창구 300만 원, ATM 100만 원, 전자금융 100만 원입니다.",
+        "key_concept": "한도제한계좌 1일 한도(증빙 미제출) = 창구 300만 원 / ATM 100만 원 / 전자금융 100만 원!"
+      },
+      {
+        "question_id": "DEP-OX-U10-034",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-4. 텔레뱅킹 이용 신청 구분",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "텔레뱅킹(ARS 또는 상담원)에서는 조회·분실신고 등은 별도 신청 없이 비밀번호만으로 이용할 수 있지만, 자금이체·FAX 통지 등은 이용신청서를 사전에 제출해야 한다.",
+        "answer": "O",
+        "trap_type": "절차 구분 확인",
+        "correction": null,
+        "explanation": "텔레뱅킹은 조회·분실신고 등 단순 업무는 별도 신청 없이 비밀번호만으로 가능하지만, 자금이체나 FAX 통지 등은 사전에 이용신청서를 제출해야 이용할 수 있습니다.",
+        "key_concept": "텔레뱅킹: 조회·분실신고(별도 신청 X, 비밀번호만) vs 자금이체·FAX 통지(이용신청서 사전 제출 필요)."
+      },
+      {
+        "question_id": "DEP-OX-U10-035",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-4. 텔레뱅킹 이용시간 및 주말·공휴일 제한",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "텔레뱅킹은 대부분 24시간 이용 가능하지만 일부 서비스는 통상 00:00~07:00에 제한되며, 상담원 상담·이체는 주말·공휴일에도 평일과 동일하게 제공되는 것이 일반적이다.",
+        "answer": "X",
+        "trap_type": "예외 삭제 함정",
+        "correction": {
+          "wrong": "상담원 상담·이체는 주말·공휴일에도 동일하게 제공",
+          "right": "상담원 상담·이체는 주말·공휴일 미제공이 일반적"
+        },
+        "explanation": "텔레뱅킹은 대부분 24시간 운영되나 일부 서비스는 통상 00:00~07:00에 제한되며, 상담원 상담·이체는 주말·공휴일에 미제공되는 것이 일반적입니다.",
+        "key_concept": "텔레뱅킹 시간 = 일부 00:00~07:00 제한 + 상담원 상담·이체는 주말·공휴일 미제공이 일반적."
+      },
+      {
+        "question_id": "DEP-OX-U10-036",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-4. 텔레뱅킹 녹취·수수료·공동망",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "텔레뱅킹은 금융결제원 전자금융공동망을 이용하며, 상담원 통화내용은 녹취가 필수이고, 자행이체는 무료, 타행이체는 건당 약 500원의 수수료가 적용된다.",
+        "answer": "O",
+        "trap_type": "수수료·요건 확인",
+        "correction": null,
+        "explanation": "텔레뱅킹은 금융결제원의 전자금융공동망을 이용하며, 상담원 통화내용 녹취가 필수입니다. 수수료는 자행이체 무료, 타행이체 건당 약 500원입니다.",
+        "key_concept": "텔레뱅킹 = 금융결제원 전자금융공동망 + 상담원 녹취 필수 + 자행 무료 / 타행 건당 약 500원."
+      },
+      {
+        "question_id": "DEP-OX-U10-037",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-4. 텔레뱅킹 보안조치 및 CTI 활용",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "텔레뱅킹은 CTI(Computer Telephony Integration) 기반 1:1 마케팅·콜센터로 활용되며, 도·감청 보안솔루션, 지정전화번호 등록제, 발신자 추적 불가 전화(공중·국제·선불폰) 제한, 계좌이체 시 이용자·보안카드·출금계좌 비밀번호 3중 입력 등의 보안조치를 적용한다.",
+        "answer": "O",
+        "trap_type": "보안·기능 확인",
+        "correction": null,
+        "explanation": "텔레뱅킹은 CTI 기반 1:1 마케팅·콜센터에 활용되며, 도·감청 보안솔루션, 지정전화번호 등록제, 발신자 추적 불가 전화(공중·국제·선불폰) 제한, 3중 비밀번호(이용자·보안카드·출금계좌) 입력 등 보안조치가 적용됩니다.",
+        "key_concept": "텔레뱅킹 보안 = 도·감청 솔루션 + 지정전화번호 + 공중·국제·선불폰 제한 + 3중 비밀번호 입력(이용자·보안카드·출금계좌)."
+      },
+      {
+        "question_id": "DEP-OX-U10-038",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-4. 텔레뱅킹 장기 미이용 이체 제한",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "텔레뱅킹을 최종 거래일로부터 6개월 이상 미이용하면 이체가 제한되며, 이체 제한 해제는 텔레뱅킹 상담원과의 통화만으로 간편하게 처리할 수 있다.",
+        "answer": "X",
+        "trap_type": "기간·해제 절차 치환",
+        "correction": {
+          "wrong": "6개월 이상 미이용 시 제한 / 상담원 통화만으로 해제 가능",
+          "right": "최종 거래일로부터 '12개월' 이상 미이용 시 이체 제한 / '본인 영업점 방문'을 통해 해제"
+        },
+        "explanation": "텔레뱅킹은 최종 거래일로부터 '12개월' 이상 미이용 시 이체가 제한되며, 제한을 해제하려면 본인이 영업점을 방문해야 합니다.",
+        "key_concept": "텔레뱅킹 장기 미이용 제한 = 최종 거래일로부터 '12개월 이상' 미이용 시 이체 제한 → '본인 영업점 방문' 해제!"
+      },
+      {
+        "question_id": "DEP-OX-U10-039",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-5. CD/ATM 생체인식(접촉식 vs 비접촉식)",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "CD/ATM 이용 매체 중 생체인식 방식에서 지문과 손바닥 정맥은 접촉식 방식에 해당하고, 홍채와 손가락 정맥은 비접촉식 방식에 해당한다.",
+        "answer": "X",
+        "trap_type": "항목 교차 치환",
+        "correction": {
+          "wrong": "접촉식 = 지문·손바닥 정맥 / 비접촉식 = 홍채·손가락 정맥",
+          "right": "접촉식 = 지문·손가락 정맥 / 비접촉식 = 홍채·손바닥 정맥"
+        },
+        "explanation": "CD/ATM 생체인식은 접촉식(지문·손가락 정맥)과 비접촉식(홍채·손바닥 정맥)으로 구분됩니다. 손가락 정맥은 접촉식, 손바닥 정맥은 비접촉식임에 주의해야 합니다.",
+        "key_concept": "CD/ATM 생체인식: 접촉식(지문·손가락 정맥) vs 비접촉식(홍채·손바닥 정맥)!"
+      },
+      {
+        "question_id": "DEP-OX-U10-040",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-5. CD/ATM 무매체거래(타행 이용 불가)",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "CD/ATM 무매체거래는 사전에 신청한 고유승인번호와 주민번호·계좌번호·비밀번호를 입력하여 이용하는 방식으로, 자행뿐만 아니라 타행 CD/ATM에서도 이용할 수 있다.",
+        "answer": "X",
+        "trap_type": "이용 제한 삭제(★함정)",
+        "correction": {
+          "wrong": "타행 CD/ATM에서도 이용 가능",
+          "right": "무매체거래는 타행 CD/ATM에서 이용 불가"
+        },
+        "explanation": "무매체거래는 사전에 신청한 고유승인번호, 주민번호, 계좌번호, 비밀번호를 입력해 이용하는 방식이지만, 타행 CD/ATM에서는 이용할 수 없습니다.",
+        "key_concept": "CD/ATM 무매체거래 = 사전 신청 고유승인번호+주민번호+계좌번호+비밀번호 / '타행 CD/ATM 이용 불가'!"
+      },
+      {
+        "question_id": "DEP-OX-U10-041",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-5. CD/ATM 금융IC칩 휴대폰·모바일 연계 출금",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "CD/ATM에서는 현금·신용·체크카드 외에도 RF 무선주파수 방식의 금융IC칩 내장 휴대폰을 이용할 수 있으며, 모바일뱅킹 연계 출금은 별도 신청 없이 일회용 인증번호 또는 QR코드 스캔으로 출금할 수 있다.",
+        "answer": "O",
+        "trap_type": "이용 매체 확인",
+        "correction": null,
+        "explanation": "CD/ATM은 카드 외에 금융IC칩 내장 휴대폰(RF 무선주파수 방식), 생체인식, 무매체거래, 그리고 별도 신청 없이 일회용 인증번호나 QR코드 스캔으로 이용하는 모바일뱅킹 연계 출금을 지원합니다.",
+        "key_concept": "CD/ATM 매체 = 금융IC칩 휴대폰(RF) + 모바일뱅킹 연계 출금(별도 신청 X, 일회용 인증번호/QR코드)."
+      },
+      {
+        "question_id": "DEP-OX-U10-042",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-5. CD/ATM 현금 입출금 한도(원칙)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "전자금융감독규정상 CD/ATM 현금 입출금 한도는 원칙적으로 1회 100만 원 이내, 1일 600만 원 이내이며, 10만 원권 자기앞수표의 입·출금도 가능하다.",
+        "answer": "O",
+        "trap_type": "한도 수치 확인",
+        "correction": null,
+        "explanation": "전자금융감독규정상 CD/ATM 현금 입출금 한도는 원칙적으로 1회 100만 원 이내, 1일 600만 원 이내이며, 10만 원권 자기앞수표 입·출금도 가능합니다.",
+        "key_concept": "CD/ATM 현금 입출금 원칙 한도 = 1회 100만 원 이내 / 1일 600만 원 이내 (10만 원권 자기앞수표 입·출금 가능)."
+      },
+      {
+        "question_id": "DEP-OX-U10-043",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-5. CD/ATM 보이스피싱 예방 특례",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "보이스피싱 예방 특례에 따라 최근 1년간 CD/ATM 계좌이체 실적이 없는 고객은 1회 출금·이체한도가 70만 원으로 축소되지만, 1일 출금·이체한도는 기존과 동일하게 600만 원이 유지된다.",
+        "answer": "X",
+        "trap_type": "특례 적용 범위 축소(★함정)",
+        "correction": {
+          "wrong": "1회 한도만 70만 원으로 축소되고 1일 한도는 600만 원 유지",
+          "right": "1일 및 1회 출금·이체한도를 '각각 70만 원'으로 축소"
+        },
+        "explanation": "보이스피싱 예방 특례에 따라 최근 1년간 CD/ATM 계좌이체 실적이 없는 고객은 1회 한도뿐만 아니라 '1일 및 1회 출금·이체한도를 각각 70만 원'으로 축소합니다.",
+        "key_concept": "보이스피싱 특례 = 최근 1년간 CD/ATM 계좌이체 실적 없는 고객 → 1일·1회 출금·이체한도 '각각 70만 원'!"
+      },
+      {
+        "question_id": "DEP-OX-U10-044",
+        "section": "4. 주요 전자금융 채널",
+        "sub_topic": "4-5. CD/ATM 제2금융권 연계 및 다기능화",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "CD/ATM은 카드 현금서비스, 증권사 CMA 관리, 보험사 대출상환·보험금 입출금 등 제2금융권 연계 업무와 기차·버스터미널 티켓 발권, 공공기관 민원서류 발급, 장애인·고령자 편의 기능(점자·화면확대·인터폰·휠체어용)으로 다기능화되고 있다.",
+        "answer": "O",
+        "trap_type": "기능 범위 확인",
+        "correction": null,
+        "explanation": "CD/ATM은 제2금융권 연계(카드 현금서비스, 증권사 CMA 관리, 보험사 대출상환·보험금 입출금)와 티켓 발권, 공공기관 민원서류 발급, 장애인·고령자 편의 기능(점자·화면확대·인터폰·휠체어용) 등 다양한 기능을 제공합니다.",
+        "key_concept": "CD/ATM 다기능화 = 제2금융권 연계(카드·증권CMA·보험) + 티켓·민원서류 + 장애인·고령자 편의(점자·확대·인터폰·휠체어)."
+      },
+      {
+        "question_id": "DEP-OX-U10-045",
+        "section": "5. 카드 4종 비교",
+        "sub_topic": "5. 여신전문금융업법상 카드 분류 및 체크카드 지위",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "「여신전문금융업법」상 대금 결제 방법에 따른 카드 분류는 신용카드·직불카드·선불카드이며, 체크카드는 직불형카드의 일종으로 신용카드 가맹점망을 활용한다.",
+        "answer": "O",
+        "trap_type": "법령 분류 확인",
+        "correction": null,
+        "explanation": "「여신전문금융업법」상 대금 결제 방법에 따라 카드는 신용카드·직불카드·선불카드로 분류되며, 체크카드는 직불형카드의 일종으로서 신용카드 가맹점망을 활용합니다.",
+        "key_concept": "「여신전문금융업법」 3분류 = 신용·직불·선불 / 체크카드 = 직불형카드의 일종 + 신용카드 가맹점망 활용."
+      },
+      {
+        "question_id": "DEP-OX-U10-046",
+        "section": "5. 카드 4종 비교",
+        "sub_topic": "5-1. 카드별 계좌 인출 시점 비교",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "계좌 인출 시점 기준으로 신용카드는 '선인출 후구매', 선불카드는 '선구매 후인출' 방식이며, 체크카드·직불카드·현금IC카드는 모두 '구매 즉시 인출' 방식이다.",
+        "answer": "X",
+        "trap_type": "결제 구조 반전",
+        "correction": {
+          "wrong": "신용카드 = 선인출 후구매 / 선불카드 = 선구매 후인출",
+          "right": "신용카드 = '선구매 후인출' / 선불카드 = '선인출 후구매' (체크·직불·현금IC = 구매 즉시 인출)"
+        },
+        "explanation": "신용카드는 먼저 구매하고 나중에 대금이 인출되는 '선구매 후인출' 방식이고, 선불카드는 미리 금액을 충전(인출)한 뒤 구매하는 '선인출 후구매' 방식입니다.",
+        "key_concept": "계좌 인출 시점: 신용(선구매 후인출) / 선불(선인출 후구매) / 체크·직불·현금IC(구매 즉시 인출)!"
+      },
+      {
+        "question_id": "DEP-OX-U10-047",
+        "section": "5. 카드 4종 비교",
+        "sub_topic": "5-1. 카드별 회원 자격 및 연회비 비교",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "신용카드는 일정 소득·신용평점이 필요하고 미성년자 발급이 원칙적으로 금지되며 연회비가 있지만, 선불·체크·직불·현금IC카드는 모두 연회비가 없고 직불카드와 현금IC카드는 요구불 예금을 보유하면 회원 자격에 제한이 없다.",
+        "answer": "O",
+        "trap_type": "비교표 확인",
+        "correction": null,
+        "explanation": "<표 10-3>에 따라 신용카드만 일정 소득·신용평점(미성년자 원칙 금지) 및 연회비가 있으며, 선불·체크·직불·현금IC카드는 연회비가 없고 직불·현금IC카드는 요구불 예금 보유 시 제한이 없습니다.",
+        "key_concept": "연회비 있음 = 신용카드만! (선불·체크·직불·현금IC 모두 연회비 없음 / 직불·현금IC = 요구불 예금 보유)."
+      },
+      {
+        "question_id": "DEP-OX-U10-048",
+        "section": "5. 카드 4종 비교",
+        "sub_topic": "5-1. 카드별 신용 공여 및 소액신용한도 기준",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "신용카드 외에 선불카드와 직불카드도 일정 한도 내에서 소액 신용 공여가 가능하며, 체크카드는 소액신용한도를 부여할 때에도 별도 심사 기준 없이 회원 자격에 제한이 없다.",
+        "answer": "X",
+        "trap_type": "신용 공여 가능 대상·예외 치환",
+        "correction": {
+          "wrong": "선불·직불카드 소액 신용 공여 가능 / 체크카드 소액신용한도 시 별도 기준 없음",
+          "right": "선불·직불·현금IC카드는 신용 공여 불가능 / 체크카드만 일정 한도 내(최대 30만 원) 신용 공여 가능하며, 소액신용한도 부여 시 자체기준 적용"
+        },
+        "explanation": "<표 10-3>상 신용 공여는 신용카드(가능)와 체크카드(일정 한도 내 최대 30만 원 가능, 소액신용한도 시 자체기준)만 가능하며, 선불카드·직불카드·현금IC카드는 신용 공여가 불가능합니다.",
+        "key_concept": "신용 공여 가능 = 신용카드 & 체크카드(최대 30만, 자체기준) / 선불·직불·현금IC = 신용 공여 불가!"
+      },
+      {
+        "question_id": "DEP-OX-U10-049",
+        "section": "5. 카드 4종 비교",
+        "sub_topic": "5-1. 직불카드 vs 체크카드 핵심 비교",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "직불카드와 체크카드는 모두 카드사(겸영은행)가 발급하며, 신용카드 가맹점에서 24시간 서명 승인을 통해 이용할 수 있다.",
+        "answer": "X",
+        "trap_type": "직불·체크카드 특성 혼동(★초빈출)",
+        "correction": {
+          "wrong": "직불카드도 카드사 발급·신용카드 가맹점·24시간·서명 승인",
+          "right": "직불카드는 국내 은행 발급, 직불카드 가맹점 전용, 이용시간 08:00~23:30 제한, 승인 절차 PIN(비밀번호) 입력 (위 특징은 체크카드에 해당)"
+        },
+        "explanation": "체크카드는 카드사(겸영은행) 발급·신용카드 가맹점·24시간(전산점검 제외)·서명 승인이지만, 직불카드는 국내 은행 발급·직불카드 가맹점·08:00~23:30 제한·PIN(비밀번호) 입력 방식입니다.",
+        "key_concept": "직불(국내은행·08:00~23:30·PIN·직불가맹점) vs 체크(카드사·24시간·서명·신용카드가맹점)!"
+      },
+      {
+        "question_id": "DEP-OX-U10-050",
+        "section": "5. 카드 4종 비교",
+        "sub_topic": "5-1. 직불카드와 현금IC카드의 공통점",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "직불카드와 현금IC카드는 모두 국내 은행이 발급하고 이용시간이 08:00~23:30으로 제한되며, 승인 절차로 PIN(비밀번호) 입력을 사용하고 가맹점 대금지급은 거래 익영업일에 이루어진다.",
+        "answer": "O",
+        "trap_type": "공통점 확인",
+        "correction": null,
+        "explanation": "<표 10-3>에서 직불카드와 현금IC카드는 국내 은행 발급, 예금잔액 내 이용, 08:00~23:30 이용시간, PIN(비밀번호) 입력 승인, 신용공여·부가혜택·연회비 없음, 거래 익영업일 가맹점 대금지급이라는 공통점을 가집니다.",
+        "key_concept": "직불카드 & 현금IC카드 공통점 = 국내 은행·08:00~23:30·PIN 입력·거래 익영업일 대금지급."
+      },
+      {
+        "question_id": "DEP-OX-U10-051",
+        "section": "5. 카드 4종 비교",
+        "sub_topic": "5-1. 직불카드·현금IC카드 네트워크 및 대금지급",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "직불카드와 현금IC카드는 모두 금융결제원의 CD공동망을 통해 결제되며, 가맹점 대금지급은 매출전표 접수 후 2영업일 이내에 이루어진다.",
+        "answer": "X",
+        "trap_type": "네트워크·지급기일 치환",
+        "correction": {
+          "wrong": "둘 다 CD공동망 / 매출전표 접수 후 2영업일 이내 지급",
+          "right": "직불카드는 '직불카드망(금융결제원)', 현금IC카드는 'CD공동망(금융결제원)'을 사용하며, 둘 다 가맹점 대금지급은 '거래 익영업일'"
+        },
+        "explanation": "직불카드는 금융결제원의 '직불카드망', 현금IC카드는 금융결제원의 'CD공동망'을 이용하며, 두 카드 모두 가맹점 대금지급은 '거래 익영업일'에 이루어집니다(매출전표 접수 후 2영업일 이내는 신용·선불·체크카드).",
+        "key_concept": "네트워크: 직불(직불카드망) vs 현금IC(CD공동망) / 대금지급: 직불·현금IC = '거래 익영업일'!"
+      },
+      {
+        "question_id": "DEP-OX-U10-052",
+        "section": "5. 카드 4종 비교",
+        "sub_topic": "5-1. 신용·선불·체크카드의 공통점",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "신용카드·선불카드·체크카드는 모두 카드사(겸영은행)가 발급하고 신용카드 가맹점 및 신용카드망을 사용하며, 서명 승인 방식과 매출전표 접수 후 2영업일 이내 가맹점 대금지급이 공통으로 적용된다.",
+        "answer": "O",
+        "trap_type": "공통점 확인",
+        "correction": null,
+        "explanation": "<표 10-3>상 신용·선불·체크카드는 발급기관(카드사·겸영은행), 이용시간(24시간, 체크는 전산점검 제외), 승인절차(서명), 사용 가맹점(신용카드 가맹점), 네트워크(신용카드망), 가맹점 대금지급(매출전표 접수 후 2영업일 이내)이 공통됩니다.",
+        "key_concept": "신용·선불·체크 공통 = 카드사(겸영은행)·24시간·서명·신용카드망·매출전표 접수 후 2영업일 이내 지급."
+      },
+      {
+        "question_id": "DEP-OX-U10-053",
+        "section": "5. 카드 4종 비교",
+        "sub_topic": "5-1. 카드별 부가혜택 유무 비교",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "카드 5종 중 신용카드·선불카드·체크카드는 모두 부가혜택이 있으며, 직불카드와 현금IC카드만 부가혜택이 없다.",
+        "answer": "X",
+        "trap_type": "선불카드 부가혜택 치환",
+        "correction": {
+          "wrong": "선불카드에도 부가혜택 있음",
+          "right": "부가혜택은 신용카드와 체크카드에만 있으며, 선불카드·직불카드·현금IC카드는 모두 부가혜택이 없음"
+        },
+        "explanation": "<표 10-3>에 따르면 부가혜택이 있는 카드는 신용카드와 체크카드뿐이며, 선불카드·직불카드·현금IC카드는 부가혜택이 없습니다.",
+        "key_concept": "부가혜택 있음 = 신용카드·체크카드 / 없음 = 선불카드·직불카드·현금IC카드!"
+      },
+      {
+        "question_id": "DEP-OX-U10-054",
+        "section": "5. 카드 4종 비교",
+        "sub_topic": "5-2. 직불카드 도입 및 활성화 한계",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "직불카드는 1996년 2월 은행 공동으로 도입되었으며 현금카드라고도 불리지만, 별도의 직불카드 가맹점 모집 필요와 이용시간 제한(08:00~23:30) 등으로 활성화에 한계가 있었다.",
+        "answer": "O",
+        "trap_type": "세부 특징 확인",
+        "correction": null,
+        "explanation": "직불카드는 1996년 2월 은행 공동으로 도입되었고 현금카드라고도 불리나, 별도 직불카드 가맹점 모집 필요 및 이용시간 제한(08:00~23:30) 때문에 활성화에 한계가 있었습니다.",
+        "key_concept": "직불카드(현금카드) = 1996년 2월 은행 공동 도입, 별도 가맹점 모집·08:00~23:30 제한으로 활성화 한계."
+      },
+      {
+        "question_id": "DEP-OX-U10-055",
+        "section": "5. 카드 4종 비교",
+        "sub_topic": "5-2. 체크카드 결제 범위(일시불 한정)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "체크카드는 직불카드의 장점과 신용카드의 장점(전국 신용카드 가맹점망·서명 승인·24시간 이용)을 결합한 카드로, 일시불 결제뿐만 아니라 할부 결제와 단기카드대출도 이용할 수 있다.",
+        "answer": "X",
+        "trap_type": "거래 범위 확대 함정",
+        "correction": {
+          "wrong": "할부 결제와 단기카드대출도 이용 가능",
+          "right": "체크카드는 '일시불만 가능'하며, 할부 및 단기카드대출은 불가"
+        },
+        "explanation": "체크카드는 직불카드(연체 리스크 없음)와 신용카드(전국 신용카드 가맹점망·서명 승인·24시간 이용)의 장점을 결합했으나, 일시불 결제만 가능하고 할부·단기카드대출은 불가합니다.",
+        "key_concept": "체크카드 = 연체 리스크 X + 신용카드가맹점·서명·24시간 / 단, '일시불만 가능'(할부·단기카드대출 불가)!"
+      },
+      {
+        "question_id": "DEP-OX-U10-056",
+        "section": "5. 카드 4종 비교",
+        "sub_topic": "5-2. 하이브리드 체크카드 vs 하이브리드 신용카드",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "하이브리드 체크카드는 예금 잔액이 부족할 때 부족한 차액 부분만 최대 30만 원 한도 내에서 신용결제하며, 하이브리드 신용카드는 회원이 지정한 일정 금액을 초과하는 거래를 체크결제로 처리한다.",
+        "answer": "X",
+        "trap_type": "전액/차액 및 이하/초과 반전(★함정)",
+        "correction": {
+          "wrong": "부족한 차액 부분만 신용결제 / 지정 금액 초과 거래를 체크결제",
+          "right": "하이브리드 체크카드는 잔액 부족 시 '승인 신청 금액 전액'을 신용결제(최대 30만 원) / 하이브리드 신용카드는 지정한 일정 금액 '이하'는 체크결제, '초과' 거래는 신용결제"
+        },
+        "explanation": "하이브리드 체크카드는 잔액 부족 시 차액이 아니라 '승인 신청 금액 전액'을 최대 30만 원 한도 내에서 신용결제합니다. 하이브리드 신용카드는 회원이 지정한 일정 금액 '이하'는 체크결제, '초과' 거래는 신용결제로 처리합니다.",
+        "key_concept": "하이브리드 체크 = 잔액 부족 시 '승인 신청 금액 전액' 신용결제(최대 30만) / 하이브리드 신용 = 지정 금액 이하 체크·초과 신용!"
+      },
+      {
+        "question_id": "DEP-OX-U10-057",
+        "section": "5. 카드 4종 비교",
+        "sub_topic": "5-2. 하이브리드 카드 2종 구조 확인",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "하이브리드 체크카드는 예금 잔액 내에서는 체크결제하되 잔액이 부족하면 승인 신청 금액 전액을 최대 30만 원 한도에서 신용결제하고, 하이브리드 신용카드는 회원이 지정한 일정 금액 이하는 체크결제, 초과 거래는 신용결제한다.",
+        "answer": "O",
+        "trap_type": "구조 비교 확인",
+        "correction": null,
+        "explanation": "하이브리드 체크카드는 잔액 내 체크결제·잔액 부족 시 승인 신청 금액 전액 신용결제(최대 30만 원), 하이브리드 신용카드는 지정 일정 금액 이하 체크결제·초과 거래 신용결제 방식입니다.",
+        "key_concept": "하이브리드 체크(잔액 부족 시 전액 최대 30만 신용) vs 하이브리드 신용(지정 금액 이하 체크·초과 신용)."
+      },
+      {
+        "question_id": "DEP-OX-U10-058",
+        "section": "5. 카드 4종 비교",
+        "sub_topic": "5-2. 선불카드 유효기간 및 신용카드 구매·충전 한도",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "기프트카드 등 선불카드의 유효기간은 대부분 발행일로부터 3년이며, 개인 신용카드로 선불카드를 구매·충전할 수 있는 한도는 상품권을 제외하고 1인당 월 최대 300만 원이다.",
+        "answer": "X",
+        "trap_type": "기간·한도·합산 기준 치환",
+        "correction": {
+          "wrong": "유효기간 3년 / 상품권 제외 월 최대 300만 원",
+          "right": "유효기간 대부분 발행일로부터 '5년' / 개인 신용카드 기준 1인당 '월 최대 100만 원(상품권 합산)'"
+        },
+        "explanation": "기프트카드 등 선불카드의 유효기간은 대부분 발행일로부터 '5년'이고 연회비는 없으며, 개인 신용카드로 구매·충전할 수 있는 한도는 '상품권을 합산하여 1인당 월 최대 100만 원'입니다.",
+        "key_concept": "선불카드 = 유효기간 대부분 '5년' + 개인 신용카드 구매·충전 한도 '월 최대 100만 원(상품권 합산)'!"
+      },
+      {
+        "question_id": "DEP-OX-U10-059",
+        "section": "5. 카드 4종 비교",
+        "sub_topic": "5-2. 선불카드 잔액 환불 조건",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "선불카드는 천재지변이나 물리적 결함이 있는 경우 외에도 권면금액(충전액)의 60/100 이상을 사용한 경우(단, 1만 원권 이하는 80/100 이상 사용 시) 잔액 환불을 받을 수 있다.",
+        "answer": "O",
+        "trap_type": "비율·예외 확인",
+        "correction": null,
+        "explanation": "선불카드 잔액 환불 조건은 ① 천재지변, ② 물리적 결함, ③ 권면금액(충전액)의 60/100 이상 사용 시(단, 1만 원권 이하는 80/100 이상 사용 시)입니다.",
+        "key_concept": "선불카드 잔액 환불 = 천재지변·물리적 결함·60/100 이상 사용(1만 원권 이하는 80/100 이상)!"
+      },
+      {
+        "question_id": "DEP-OX-U10-060",
+        "section": "5. 카드 4종 비교",
+        "sub_topic": "5-2. 기명식 vs 무기명식 선불카드(양도·충전한도)",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "선불카드 중 성명이 인쇄되거나 회원정보가 등록된 기명식은 양도가 가능하며 충전 한도가 최고 50만 원이고, 무기명식은 양도가 불가하며 충전 한도가 최고 500만 원(단, 재난지원금 목적 국가·지자체 발행 시 최고 300만 원)이다.",
+        "answer": "X",
+        "trap_type": "기명·무기명 양도/한도 상호 반전(★초빈출)",
+        "correction": {
+          "wrong": "기명식 양도 가능·50만 원 / 무기명식 양도 불가·500만 원",
+          "right": "기명식은 '양도 불가·최고 500만 원' / 무기명식은 '양도 가능·최고 50만 원'(뇌물 악용 방지, 단 재난지원금 목적 국가·지자체 발행 시 최고 300만 원)"
+        },
+        "explanation": "기명식 선불카드(성명 인쇄 또는 회원정보 등록)는 양도가 불가하며 충전 한도가 최고 500만 원입니다. 무기명식(성명·회원정보 없음)은 양도가 가능하되 뇌물 악용 방지를 위해 충전 한도가 최고 50만 원이며, 예외적으로 재난지원금 목적 국가·지자체 발행 시 최고 300만 원까지 허용됩니다.",
+        "key_concept": "기명식(양도 X, 최고 500만) vs 무기명식(양도 O, 최고 50만 / 재난지원금 국가·지자체 발행 시 300만)!"
+      }
+    ];
+    /* ===================== [데이터 영역 끝] ===================== */
+
+    (function () {
+      const THEME_KEY = "dep_quiz_theme_pref";
+
+      const state = {
+        mode: "all", // "all" | "wrong"
+        currentIndex: 0,
+        allAnswers: {}, // question_id -> "O" | "X"
+        wrongAnswers: {}, // question_id -> "O" | "X"
+        wrongIds: loadWrongIds(),
+        wrongSessionIds: [],
+        allTimes: {}, // question_id -> elapsed seconds
+        wrongTimes: {}, // question_id -> elapsed seconds
+        showSummary: false,
+        questionStartAt: Date.now(),
+        timerHandle: null,
+        removedOnThisRetry: {}
+      };
+
+      const el = {
+        appTitle: document.getElementById("appTitle"),
+        appSubtitle: document.getElementById("appSubtitle"),
+        themeToggle: document.getElementById("themeToggle"),
+        tabAll: document.getElementById("tabAll"),
+        tabWrong: document.getElementById("tabWrong"),
+        allCount: document.getElementById("allCount"),
+        wrongCount: document.getElementById("wrongCount"),
+        progressFill: document.getElementById("progressFill"),
+        mainContent: document.getElementById("mainContent"),
+        bottomNav: document.getElementById("bottomNav"),
+        prevBtn: document.getElementById("prevBtn"),
+        nextBtn: document.getElementById("nextBtn"),
+        jumpBtn: document.getElementById("jumpBtn"),
+        sheetBackdrop: document.getElementById("sheetBackdrop"),
+        closeSheetBtn: document.getElementById("closeSheetBtn"),
+        qGrid: document.getElementById("qGrid")
+      };
+
+      function loadWrongIds() {
+        try {
+          const raw = localStorage.getItem(QUIZ_META.storageKey);
+          const parsed = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(parsed)) return [];
+          const validIds = new Set(questions.map(q => q.question_id));
+          return parsed.filter((id, idx) => validIds.has(id) && parsed.indexOf(id) === idx);
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveWrongIds() {
+        try {
+          localStorage.setItem(QUIZ_META.storageKey, JSON.stringify(state.wrongIds));
+        } catch (e) {
+          // private mode 등 localStorage 제한 시 무시
+        }
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        el.themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch (e) {}
+      }
+
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(THEME_KEY);
+        } catch (e) {}
+        if (saved === "dark" || saved === "light") {
+          applyTheme(saved);
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          applyTheme(prefersDark ? "dark" : "light");
+        }
+      }
+
+      function getQuestionById(id) {
+        return questions.find(q => q.question_id === id);
+      }
+
+      function getActiveList() {
+        if (state.mode === "all") return questions;
+        return state.wrongSessionIds.map(getQuestionById).filter(Boolean);
+      }
+
+      function getAnswerMap() {
+        return state.mode === "all" ? state.allAnswers : state.wrongAnswers;
+      }
+
+      function getTimeMap() {
+        return state.mode === "all" ? state.allTimes : state.wrongTimes;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatSeconds(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        if (m === 0) return `${r}초`;
+        return `${m}분 ${String(r).padStart(2, "0")}초`;
+      }
+
+      function difficultyClass(diff) {
+        if (diff === "상") return "diff-high";
+        if (diff === "하") return "diff-low";
+        return "diff-mid";
+      }
+
+      function stopTimer() {
+        if (state.timerHandle) {
+          clearInterval(state.timerHandle);
+          state.timerHandle = null;
+        }
+      }
+
+      function startTimerForCurrent() {
+        stopTimer();
+        const list = getActiveList();
+        if (state.showSummary || list.length === 0) return;
+        const q = list[state.currentIndex];
+        if (!q) return;
+        const answers = getAnswerMap();
+        if (answers[q.question_id] !== undefined) return;
+
+        state.questionStartAt = Date.now();
+        state.timerHandle = setInterval(() => {
+          const pill = document.getElementById("timerPill");
+          if (!pill) return;
+          const elapsed = Math.floor((Date.now() - state.questionStartAt) / 1000);
+          pill.textContent = `⏱ ${elapsed}초 / 목표 ${q.target_time_sec}초`;
+          pill.classList.toggle("over", elapsed > q.target_time_sec);
+        }, 500);
+      }
+
+      function updateHeaderCounts() {
+        el.allCount.textContent = questions.length;
+        el.wrongCount.textContent = state.wrongIds.length;
+        el.tabAll.classList.toggle("active", state.mode === "all");
+        el.tabAll.setAttribute("aria-selected", String(state.mode === "all"));
+        el.tabWrong.classList.toggle("active", state.mode === "wrong");
+        el.tabWrong.setAttribute("aria-selected", String(state.mode === "wrong"));
+
+        const list = getActiveList();
+        const answers = getAnswerMap();
+        const answeredCount = list.filter(q => answers[q.question_id] !== undefined).length;
+        const pct = list.length === 0 ? 0 : Math.round((answeredCount / list.length) * 100);
+        el.progressFill.style.width = `${pct}%`;
+      }
+
+      function renderExplanationHtml(q, selectedVal) {
+        const isCorrect = selectedVal === q.answer;
+        const isSaved = state.wrongIds.includes(q.question_id);
+        const autoRemoved = state.mode === "wrong" && isCorrect && state.removedOnThisRetry[q.question_id];
+        const answerLabel = q.answer === "O" ? "O (맞다)" : "X (틀리다)";
+
+        let bannerText = isCorrect
+          ? `정답입니다! · 정답 ${answerLabel}`
+          : `오답입니다 · 정답은 ${answerLabel}`;
+        if (autoRemoved && !isSaved) {
+          bannerText = `정답! 오답노트에서 자동 제거됨 · 정답 ${answerLabel}`;
+        } else if (!isCorrect && state.mode === "all" && isSaved) {
+          bannerText = `오답 (오답노트 자동 저장됨) · 정답 ${answerLabel}`;
+        }
+
+        const bookmarkLabel = isSaved ? "오답노트 빼기" : "오답노트 담기";
+
+        const correctionHtml = (q.answer === "X" && q.correction)
+          ? `
+            <div class="correction-box">
+              <span class="correction-label">틀린 키워드 교정 · ${escapeHtml(q.trap_type)}</span>
+              <div class="correction-row">
+                <div class="corr-item">
+                  <span class="corr-tag bad">오답</span>
+                  <span class="corr-text-bad">${escapeHtml(q.correction.wrong)}</span>
+                </div>
+                <div class="corr-item">
+                  <span class="corr-tag good">교정</span>
+                  <span class="corr-text-good">${escapeHtml(q.correction.right)}</span>
+                </div>
+              </div>
+            </div>
+          `
+          : "";
+
+        return `
+          <section class="explanation-box" aria-live="polite">
+            <div class="result-banner ${isCorrect ? "correct" : "wrong"}">
+              <span>${escapeHtml(bannerText)}</span>
+              <button type="button" class="bookmark-btn ${isSaved ? "saved" : ""}" id="toggleWrongBtn">
+                ${isSaved ? "★ " : "☆ "}${bookmarkLabel}
+              </button>
+            </div>
+            ${correctionHtml}
+            <h3 class="exp-section-title">상세 해설</h3>
+            <div class="exp-body ${q.answer === "O" ? "is-ok" : "is-no"}">${escapeHtml(q.explanation)}</div>
+            <div class="key-concept-box">
+              <div class="key-concept-title">핵심 한 줄 요약</div>
+              ${escapeHtml(q.key_concept)}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderSummary() {
+        stopTimer();
+        const list = getActiveList();
+        const answers = getAnswerMap();
+        const times = getTimeMap();
+
+        let correctCount = 0;
+        let answeredCount = 0;
+        let totalTime = 0;
+
+        list.forEach(q => {
+          const sel = answers[q.question_id];
+          if (sel !== undefined) {
+            answeredCount += 1;
+            if (sel === q.answer) correctCount += 1;
+          }
+          if (times[q.question_id] !== undefined) {
+            totalTime += times[q.question_id];
+          }
+        });
+
+        const wrongNow = answeredCount - correctCount;
+        const rate = list.length > 0 ? Math.round((correctCount / list.length) * 100) : 0;
+        const modeTitle = state.mode === "all"
+          ? `전체 ${questions.length}문항 풀이 완료!`
+          : "오답노트 재풀이 완료!";
+
+        el.mainContent.innerHTML = `
+          <div class="state-card">
+            <div class="state-emoji">${rate >= 80 ? "🎉" : rate >= 50 ? "💪" : "📚"}</div>
+            <h2 class="state-title">${modeTitle}</h2>
+            <p class="state-desc">
+              ${answeredCount < list.length
+                ? `총 ${list.length}문항 중 ${answeredCount}문항을 풀었습니다. 미풀이 문항도 확인해 보세요.`
+                : `수고하셨습니다! 아래 성적과 오답노트를 확인하고 틀린 지문을 집중 복습하세요.`}
+              <br/>총 소요 시간: <strong>${formatSeconds(totalTime)}</strong>
+            </p>
+            <div class="stat-grid">
+              <div class="stat-item">
+                <div class="stat-value ok-val">${correctCount}/${list.length}</div>
+                <div class="stat-label">정답 수</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">${rate}%</div>
+                <div class="stat-label">정답률</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value wrong-val">${state.wrongIds.length}</div>
+                <div class="stat-label">오답노트</div>
+              </div>
+            </div>
+            <div class="btn-stack">
+              ${state.wrongIds.length > 0
+                ? `<button type="button" class="primary-btn" id="retryWrongFromSummary">틀린 문제만 다시 풀기 (${state.wrongIds.length}문항)</button>`
+                : ""}
+              <button type="button" class="secondary-btn" id="restartModeBtn">
+                ${state.mode === "all" ? "전체 문제 처음부터 다시 풀기" : "전체 풀기 탭으로 돌아가기"}
+              </button>
+              ${wrongNow === 0 && answeredCount === list.length && state.mode === "wrong"
+                ? `<div style="font-size: 13px; color: var(--correct); font-weight: 700; margin-top: 4px;">이번 재풀이에서 모든 문제를 맞혔습니다!</div>`
+                : ""}
+            </div>
+          </div>
+        `;
+
+        el.bottomNav.classList.add("hidden");
+
+        const retryBtn = document.getElementById("retryWrongFromSummary");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", () => switchMode("wrong"));
+        }
+        document.getElementById("restartModeBtn").addEventListener("click", () => {
+          if (state.mode === "all") {
+            state.allAnswers = {};
+            state.allTimes = {};
+            state.currentIndex = 0;
+            state.showSummary = false;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            switchMode("all");
+          }
+        });
+      }
+
+      function renderEmptyWrongState() {
+        stopTimer();
+        el.bottomNav.classList.add("hidden");
+        el.mainContent.innerHTML = `
+          <div class="state-card">
+            <div class="state-emoji">✨</div>
+            <h2 class="state-title">저장된 오답이 없습니다</h2>
+            <p class="state-desc">
+              [전체 풀기] 탭에서 O/X 문제를 풀고 틀리면 자동으로 이 오답노트에 저장됩니다.<br/>
+              맞힌 문제도 해설 화면의 <strong>☆ 오답노트 담기</strong> 버튼으로 직접 추가할 수 있습니다.
+            </p>
+            <button type="button" class="primary-btn" id="goAllBtn">전체 문제 풀러 가기</button>
+          </div>
+        `;
+        document.getElementById("goAllBtn").addEventListener("click", () => switchMode("all"));
+      }
+
+      function renderOxButton(val, label, q, selectedVal, isAnswered) {
+        let cls = `ox-btn ${val === "O" ? "ox-o" : "ox-x"}`;
+        let badge = "";
+        if (isAnswered) {
+          if (val === q.answer) {
+            cls += " is-correct";
+            badge = `<span class="ox-badge">✓ 정답</span>`;
+          } else if (val === selectedVal) {
+            cls += " is-wrong";
+            badge = `<span class="ox-badge">✕ 내 선택</span>`;
+          } else {
+            cls += " is-dimmed";
+          }
+        }
+        return `
+          <button type="button" class="${cls}" data-choice="${val}" ${isAnswered ? "disabled" : ""}>
+            ${badge}
+            <span class="ox-symbol">${val}</span>
+            <span class="ox-label">${label}</span>
+          </button>
+        `;
+      }
+
+      function render() {
+        updateHeaderCounts();
+
+        if (state.showSummary) {
+          renderSummary();
+          return;
+        }
+
+        const list = getActiveList();
+        if (state.mode === "wrong" && list.length === 0) {
+          renderEmptyWrongState();
+          return;
+        }
+
+        el.bottomNav.classList.remove("hidden");
+
+        if (state.currentIndex >= list.length) {
+          state.currentIndex = Math.max(0, list.length - 1);
+        }
+
+        const q = list[state.currentIndex];
+        const answers = getAnswerMap();
+        const times = getTimeMap();
+        const selectedVal = answers[q.question_id];
+        const isAnswered = selectedVal !== undefined;
+        const savedElapsed = times[q.question_id];
+
+        const wrongToolbarHtml = state.mode === "wrong"
+          ? `
+            <div class="wrong-toolbar">
+              <span>오답 재풀이 모드 · 현재 저장 ${state.wrongIds.length}문항</span>
+              <button type="button" class="text-action-btn" id="clearWrongAllBtn">오답 전체 비우기</button>
+            </div>
+          `
+          : "";
+
+        const timerText = isAnswered
+          ? `⏱ ${savedElapsed !== undefined ? savedElapsed : 0}초 / 목표 ${q.target_time_sec}초`
+          : `⏱ 0초 / 목표 ${q.target_time_sec}초`;
+        const timerOver = isAnswered && savedElapsed > q.target_time_sec;
+
+        el.mainContent.innerHTML = `
+          ${wrongToolbarHtml}
+          <article class="card">
+            <div class="meta-row">
+              <div class="chip-group">
+                <span class="chip type">${escapeHtml(q.section)}</span>
+                <span class="chip ${difficultyClass(q.difficulty)}">난이도 ${escapeHtml(q.difficulty)}</span>
+              </div>
+              <span class="timer-pill ${timerOver ? "over" : ""}" id="timerPill">${timerText}</span>
+            </div>
+            <div class="q-number-line">
+              <span class="q-index-label">Q${String(state.currentIndex + 1).padStart(2, "0")} · ${escapeHtml(q.question_id)}</span>
+              <span class="q-subtopic">${escapeHtml(q.sub_topic)}</span>
+            </div>
+            <p class="stem">${escapeHtml(q.stem)}</p>
+            <div class="ox-choices" role="group" aria-label="O/X 정답 선택">
+              ${renderOxButton("O", "맞다", q, selectedVal, isAnswered)}
+              ${renderOxButton("X", "틀리다", q, selectedVal, isAnswered)}
+            </div>
+          </article>
+          ${isAnswered ? renderExplanationHtml(q, selectedVal) : ""}
+        `;
+
+        el.prevBtn.disabled = state.currentIndex === 0;
+        el.jumpBtn.textContent = `${state.currentIndex + 1} / ${list.length}`;
+        el.nextBtn.textContent = state.currentIndex === list.length - 1 ? "결과 보기" : "다음 →";
+
+        el.mainContent.querySelectorAll(".ox-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-choice");
+            handleAnswer(q, val);
+          });
+        });
+
+        const toggleBtn = document.getElementById("toggleWrongBtn");
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            const exists = state.wrongIds.includes(q.question_id);
+            if (exists) {
+              state.wrongIds = state.wrongIds.filter(id => id !== q.question_id);
+            } else {
+              state.wrongIds = [...state.wrongIds, q.question_id];
+            }
+            saveWrongIds();
+            render();
+          });
+        }
+
+        const clearBtn = document.getElementById("clearWrongAllBtn");
+        if (clearBtn) {
+          clearBtn.addEventListener("click", () => {
+            if (!confirm("저장된 오답노트를 모두 비울까요?")) return;
+            state.wrongIds = [];
+            state.wrongSessionIds = [];
+            state.wrongAnswers = {};
+            state.wrongTimes = {};
+            state.removedOnThisRetry = {};
+            state.currentIndex = 0;
+            saveWrongIds();
+            render();
+          });
+        }
+
+        if (!isAnswered) {
+          startTimerForCurrent();
+        } else {
+          stopTimer();
+        }
+      }
+
+      function handleAnswer(q, selectedVal) {
+        const answers = getAnswerMap();
+        if (answers[q.question_id] !== undefined) return;
+
+        const times = getTimeMap();
+        const elapsed = Math.max(1, Math.round((Date.now() - state.questionStartAt) / 1000));
+        times[q.question_id] = elapsed;
+        answers[q.question_id] = selectedVal;
+        stopTimer();
+
+        const isCorrect = selectedVal === q.answer;
+        if (!isCorrect) {
+          if (!state.wrongIds.includes(q.question_id)) {
+            state.wrongIds = [...state.wrongIds, q.question_id];
+            saveWrongIds();
+          }
+          delete state.removedOnThisRetry[q.question_id];
+        } else if (state.mode === "wrong" && state.wrongIds.includes(q.question_id)) {
+          state.wrongIds = state.wrongIds.filter(id => id !== q.question_id);
+          state.removedOnThisRetry[q.question_id] = true;
+          saveWrongIds();
+        }
+
+        render();
+      }
+
+      function switchMode(newMode) {
+        stopTimer();
+        state.mode = newMode;
+        state.currentIndex = 0;
+        state.showSummary = false;
+
+        if (newMode === "wrong") {
+          state.wrongSessionIds = [...state.wrongIds];
+          state.wrongAnswers = {};
+          state.wrongTimes = {};
+          state.removedOnThisRetry = {};
+        }
+
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function openSheet() {
+        const list = getActiveList();
+        if (list.length === 0) return;
+        const answers = getAnswerMap();
+
+        el.qGrid.innerHTML = list.map((q, idx) => {
+          const sel = answers[q.question_id];
+          let cls = "q-cell";
+          if (idx === state.currentIndex && !state.showSummary) cls += " current";
+          if (sel !== undefined) {
+            cls += sel === q.answer ? " correct" : " wrong";
+          }
+          if (state.wrongIds.includes(q.question_id)) cls += " saved";
+          return `<button type="button" class="${cls}" data-jump="${idx}">${idx + 1}</button>`;
+        }).join("");
+
+        el.qGrid.querySelectorAll(".q-cell").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.currentIndex = Number(btn.getAttribute("data-jump"));
+            state.showSummary = false;
+            closeSheet();
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+
+        el.sheetBackdrop.classList.add("open");
+      }
+
+      function closeSheet() {
+        el.sheetBackdrop.classList.remove("open");
+      }
+
+      el.appTitle.textContent = QUIZ_META.title;
+      el.appSubtitle.textContent = QUIZ_META.subtitle;
+      document.title = `${QUIZ_META.title} · 전 범위 ${questions.length}제`;
+
+      el.themeToggle.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      el.tabAll.addEventListener("click", () => switchMode("all"));
+      el.tabWrong.addEventListener("click", () => switchMode("wrong"));
+
+      el.prevBtn.addEventListener("click", () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex -= 1;
+          state.showSummary = false;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      el.nextBtn.addEventListener("click", () => {
+        const list = getActiveList();
+        if (state.currentIndex < list.length - 1) {
+          state.currentIndex += 1;
+          state.showSummary = false;
+        } else {
+          state.showSummary = true;
+        }
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      el.jumpBtn.addEventListener("click", openSheet);
+      el.closeSheetBtn.addEventListener("click", closeSheet);
+      el.sheetBackdrop.addEventListener("click", (e) => {
+        if (e.target === el.sheetBackdrop) closeSheet();
+      });
+
+      initTheme();
+      render();
+    })();
+  </script>
+</body>
+</html>

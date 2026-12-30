@@ -1,0 +1,2486 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="예금일반 O/X" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>예금일반 제2편 제5장 · 전 범위 O/X 퀴즈 64제</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-muted: #f0f3f8;
+      --surface-accent: #eef4ff;
+      --text: #161b26;
+      --text-secondary: #525d73;
+      --text-muted: #768299;
+      --border: #dfe5f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #e8f0fe;
+      --correct: #0f9d58;
+      --correct-bg: #e7f6ee;
+      --correct-border: #34a853;
+      --wrong: #dc2626;
+      --wrong-bg: #fdecec;
+      --wrong-border: #ef4444;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #f59e0b;
+      --ox-o: #2563eb;
+      --ox-x: #dc2626;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --header-bg: rgba(244, 246, 250, 0.92);
+      --footer-bg: rgba(255, 255, 255, 0.95);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0e1117;
+      --surface: #171c26;
+      --surface-muted: #1f2633;
+      --surface-accent: #1a263f;
+      --text: #eef2f9;
+      --text-secondary: #b4bfd3;
+      --text-muted: #8895ad;
+      --border: #2a3344;
+      --primary: #4f8cff;
+      --primary-hover: #6da0ff;
+      --primary-soft: #1b2c4e;
+      --correct: #34d399;
+      --correct-bg: #0f2c22;
+      --correct-border: #10b981;
+      --wrong: #f87171;
+      --wrong-bg: #321619;
+      --wrong-border: #ef4444;
+      --amber: #fbbf24;
+      --amber-bg: #31250e;
+      --amber-border: #d97706;
+      --ox-o: #60a5fa;
+      --ox-x: #f87171;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      --header-bg: rgba(14, 17, 23, 0.92);
+      --footer-bg: rgba(23, 28, 38, 0.96);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--bg);
+    }
+
+    /* Sticky Top Header & Tabs */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 16px 12px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-muted);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      min-height: 40px;
+      padding: 6px 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-count {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tab-btn.wrong-tab .tab-count {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+    }
+
+    .progress-track {
+      height: 5px;
+      background: var(--surface-muted);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Main Scroll Area */
+    .content {
+      flex: 1;
+      padding: 14px 16px calc(112px + env(safe-area-inset-bottom));
+    }
+
+    .wrong-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--wrong-bg);
+      border: 1px solid var(--wrong-border);
+      font-size: 13px;
+      color: var(--wrong);
+      font-weight: 600;
+    }
+
+    .text-action-btn {
+      border: 1px solid currentColor;
+      background: var(--surface);
+      color: var(--wrong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .chip.type {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+    }
+
+    .chip.diff-high {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border-color: transparent;
+    }
+
+    .chip.diff-mid {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: transparent;
+    }
+
+    .chip.diff-low {
+      background: var(--correct-bg);
+      color: var(--correct);
+      border-color: transparent;
+    }
+
+    .timer-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      background: var(--surface-muted);
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .timer-pill.over {
+      color: var(--wrong);
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .q-number-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-index-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .q-subtopic {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .stem {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -0.015em;
+      margin: 0;
+      word-break: keep-all;
+    }
+
+    /* Large Thumb-Friendly O / X Buttons */
+    .ox-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .ox-btn {
+      position: relative;
+      min-height: 116px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ox-btn:active:not(:disabled) {
+      transform: scale(0.965);
+    }
+
+    .ox-btn.ox-o:hover:not(:disabled),
+    .ox-btn.ox-o:active:not(:disabled) {
+      border-color: var(--ox-o);
+      background: var(--surface-accent);
+    }
+
+    .ox-btn.ox-x:hover:not(:disabled),
+    .ox-btn.ox-x:active:not(:disabled) {
+      border-color: var(--ox-x);
+      background: var(--wrong-bg);
+    }
+
+    .ox-symbol {
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .ox-btn.ox-o .ox-symbol {
+      color: var(--ox-o);
+    }
+
+    .ox-btn.ox-x .ox-symbol {
+      color: var(--ox-x);
+    }
+
+    .ox-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .ox-badge {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .ox-btn.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.16);
+    }
+
+    .ox-btn.is-correct .ox-symbol,
+    .ox-btn.is-correct .ox-label {
+      color: var(--correct);
+    }
+
+    .ox-btn.is-correct .ox-badge {
+      background: var(--correct);
+      color: #ffffff;
+    }
+
+    .ox-btn.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.16);
+    }
+
+    .ox-btn.is-wrong .ox-symbol,
+    .ox-btn.is-wrong .ox-label {
+      color: var(--wrong);
+    }
+
+    .ox-btn.is-wrong .ox-badge {
+      background: var(--wrong);
+      color: #ffffff;
+    }
+
+    .ox-btn.is-dimmed {
+      opacity: 0.52;
+    }
+
+    .ox-btn:disabled {
+      cursor: default;
+    }
+
+    /* Explanation Card */
+    .explanation-box {
+      margin-top: 16px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .result-banner.correct {
+      background: var(--correct-bg);
+      color: var(--correct);
+      border: 1px solid var(--correct-border);
+    }
+
+    .result-banner.wrong {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border: 1px solid var(--wrong-border);
+    }
+
+    .bookmark-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .bookmark-btn.saved {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border-color: var(--wrong-border);
+    }
+
+    /* Keyword Correction Box for X items */
+    .correction-box {
+      padding: 12px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .correction-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--amber);
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+
+    .correction-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .corr-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .corr-tag {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-top: 1px;
+    }
+
+    .corr-tag.bad {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+    }
+
+    .corr-tag.good {
+      background: var(--correct-bg);
+      color: var(--correct);
+    }
+
+    .corr-text-bad {
+      color: var(--wrong);
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+
+    .corr-text-good {
+      color: var(--correct);
+      font-weight: 800;
+    }
+
+    .exp-section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      margin: 0 0 8px;
+    }
+
+    .exp-body {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border-left: 3px solid var(--primary);
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .exp-body.is-ok {
+      border-left-color: var(--correct);
+    }
+
+    .exp-body.is-no {
+      border-left-color: var(--wrong);
+    }
+
+    .key-concept-box {
+      margin-top: 12px;
+      padding: 12px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      font-size: 14px;
+      line-height: 1.58;
+      word-break: keep-all;
+    }
+
+    .key-concept-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    /* Empty & Summary States */
+    .state-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .state-emoji {
+      font-size: 40px;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .state-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .state-desc {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin: 0 0 20px;
+      word-break: keep-all;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .stat-item {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 8px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .stat-value.wrong-val {
+      color: var(--wrong);
+    }
+
+    .stat-value.ok-val {
+      color: var(--correct);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .primary-btn, .secondary-btn {
+      width: 100%;
+      min-height: 52px;
+      border-radius: var(--radius-md);
+      font-size: 15.5px;
+      font-weight: 800;
+      border: none;
+      padding: 12px 16px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.985);
+      background: var(--primary-hover);
+    }
+
+    .secondary-btn {
+      background: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .secondary-btn:active {
+      transform: scale(0.985);
+    }
+
+    /* Sticky Bottom Navigation Bar (iOS Safari Safe Area) */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 520px;
+      z-index: 25;
+      background: var(--footer-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 12px;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .nav-btn.next {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .nav-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .jump-trigger {
+      min-height: 48px;
+      min-width: 92px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      padding: 0 12px;
+    }
+
+    /* Jump Drawer Modal */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 75dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .sheet-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .sheet-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .q-cell {
+      min-height: 46px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      position: relative;
+    }
+
+    .q-cell.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .q-cell.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+    }
+
+    .q-cell.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+    }
+
+    .q-cell.saved::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--wrong);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="header-row">
+        <div class="brand">
+          <div class="brand-title" id="appTitle">예금일반 제2편 제5장 · O/X</div>
+          <div class="brand-sub" id="appSubtitle">예금업무 개론 전 범위 O/X 64제</div>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="화면 테마 전환">🌙</button>
+      </div>
+      <div class="segmented" role="tablist" aria-label="학습 모드 선택">
+        <button type="button" class="tab-btn active" id="tabAll" role="tab" aria-selected="true">
+          <span>전체 풀기</span>
+          <span class="tab-count" id="allCount">64</span>
+        </button>
+        <button type="button" class="tab-btn wrong-tab" id="tabWrong" role="tab" aria-selected="false">
+          <span>틀린 문제만 다시 풀기</span>
+          <span class="tab-count" id="wrongCount">0</span>
+        </button>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </header>
+
+    <main class="content" id="mainContent"></main>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="문항 이동">
+      <button type="button" class="nav-btn" id="prevBtn">← 이전</button>
+      <button type="button" class="jump-trigger" id="jumpBtn" aria-label="문항 목록 열기">1 / 64</button>
+      <button type="button" class="nav-btn next" id="nextBtn">다음 →</button>
+    </nav>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet">
+      <div class="sheet-header">
+        <div class="sheet-title" id="sheetTitle">문항 한눈에 보기</div>
+        <button type="button" class="icon-btn" id="closeSheetBtn" aria-label="닫기">✕</button>
+      </div>
+      <div class="sheet-legend">
+        <span><span class="legend-dot" style="background: var(--correct);"></span>정답</span>
+        <span><span class="legend-dot" style="background: var(--wrong);"></span>오답</span>
+        <span><span class="legend-dot" style="background: var(--surface-muted); border: 1px solid var(--border);"></span>미풀이</span>
+        <span><span class="legend-dot" style="background: var(--wrong); border-radius: 999px;"></span>오답노트 저장</span>
+      </div>
+      <div class="q-grid" id="qGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       [O/X 세트 메타 정보 & 문제 데이터 영역]
+       근거 자료: docs/notes/05_예금제2편제5장.md (외부 내용 미포함)
+       총 64문항 (O 32문항 / X 32문항, 전 소주제 누락 없이 출제)
+       ========================================================================= */
+    const QUIZ_META = {
+      setId: "ox_u1_05",
+      title: "예금일반 제2편 제5장 · O/X",
+      subtitle: "예금업무 개론 전 범위 64제 (05_예금제2편제5장.md)",
+      storageKey: "dep_ox_wrong_u1_05"
+    };
+
+    const questions = [
+      {
+        "question_id": "DEP-OX-U05-001",
+        "section": "1. 예금계약의 법적 성질과 성립",
+        "sub_topic": "1-1. 소비임치계약",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "예금계약은 수취인(금융회사)이 금전의 소유권을 취득하여 자유롭게 운용·소비한 후 같은 종류·품질·수량(동액)으로 반환하는 소비임치계약으로서 민법 제702조의 소비대차 규정이 준용된다.",
+        "answer": "O",
+        "trap_type": "개념 확인",
+        "correction": null,
+        "explanation": "예금계약은 금융회사가 금전의 소유권을 취득해 자유롭게 운용·소비한 뒤 동액으로 반환하는 소비임치계약이며, 민법 제702조 소비대차 규정이 준용됩니다.",
+        "key_concept": "예금계약 = 소비임치계약(소유권 취득·운용·동액 반환, 민법 제702조 소비대차 규정 준용)."
+      },
+      {
+        "question_id": "DEP-OX-U05-002",
+        "section": "1. 예금계약의 법적 성질과 성립",
+        "sub_topic": "1-1. 상사계약·소멸시효·주의의무",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "예금계약은 상사임치계약에 해당하므로 일반 예금채권의 소멸시효는 10년이며, 우체국예금 역시 별도의 특별법 적용 없이 일반 예금채권과 동일한 소멸시효가 적용된다.",
+        "answer": "X",
+        "trap_type": "기간 치환·예외 삭제",
+        "correction": {
+          "wrong": "일반 예금채권 소멸시효 10년 / 우체국예금도 별도 특별법 없이 동일 적용",
+          "right": "일반 예금채권 소멸시효 5년 / 단, 우체국예금은 특별법 우선 적용"
+        },
+        "explanation": "금융회사는 상인이므로 예금계약은 상사임치계약에 해당하여 선량한 관리자의 주의의무(선관주의의무)를 부담하며, 일반 예금채권의 소멸시효는 5년입니다. 다만 우체국예금은 특별법 우선 원칙이 적용됩니다.",
+        "key_concept": "상사임치계약 = 선관주의의무 부담, 일반 예금채권 소멸시효 5년(단, 우체국예금은 특별법 우선)."
+      },
+      {
+        "question_id": "DEP-OX-U05-003",
+        "section": "1. 예금계약의 법적 성질과 성립",
+        "sub_topic": "1-1. 부합계약과 약관 의무",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "예금계약은 금융회사가 미리 정형화해 둔 일반거래약관에 따라 체결되는 부합계약이므로, 금융회사가 약관의 명시·설명의무를 별도로 이행할 필요는 없다.",
+        "answer": "X",
+        "trap_type": "의무 부정",
+        "correction": {
+          "wrong": "약관의 명시·설명의무를 별도로 이행할 필요 없음",
+          "right": "약관 내용의 공정성과 함께 약관의 명시·설명의무 이행 필요"
+        },
+        "explanation": "예금계약은 금융회사가 미리 정형화해 둔 일반거래약관에 따라 체결되는 부합계약이지만, 약관 내용의 공정성이 확보되어야 하며 약관의 명시·설명의무 이행이 필요합니다.",
+        "key_concept": "부합계약 = 정형화된 일반거래약관 체결 → 약관 내용의 공정성 및 명시·설명의무 이행 필요."
+      },
+      {
+        "question_id": "DEP-OX-U05-004",
+        "section": "1. 예금계약의 법적 성질과 성립",
+        "sub_topic": "1-1. 요물계약설 vs 낙성계약설",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "예금계약은 전통적으로 금전 인도를 요하는 요물계약설이 유력했으나, 오늘날 0원 통장개설 증가로 낙성계약설이 대두되면서 낙성계약설에서는 금전 인도 시점을 '예금반환청구권의 성립시기' 문제로 다룬다.",
+        "answer": "O",
+        "trap_type": "학설 확인",
+        "correction": null,
+        "explanation": "전통적으로는 요물계약설이 유력했으나 0원 통장개설이 증가하면서 낙성계약설이 대두되었고, 낙성계약설은 금전 인도 시점을 '예금반환청구권의 성립시기' 문제로 다룹니다.",
+        "key_concept": "0원 통장개설 증가 → 낙성계약설 대두(금전 인도 시점 = 예금반환청구권의 성립시기 문제)."
+      },
+      {
+        "question_id": "DEP-OX-U05-005",
+        "section": "1. 예금계약의 법적 성질과 성립",
+        "sub_topic": "1-2. 보통예금·저축예금의 질권과 양도",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "보통예금과 저축예금은 반환기간의 정함이 없어 언제든지 입·출금이 가능하므로 질권 설정은 자유롭지만, 금융회사의 승낙이 있더라도 양도는 불가능하다.",
+        "answer": "X",
+        "trap_type": "가능·금지 반전",
+        "correction": {
+          "wrong": "질권 설정은 자유롭고 금융회사 승낙이 있어도 양도 불가",
+          "right": "질권 설정은 금지되며, 단 금융회사 승낙 시 양도는 가능"
+        },
+        "explanation": "보통예금·저축예금은 입출금이 자유로운 예금으로서 질권 설정이 금지됩니다. 다만 금융회사의 승낙이 있는 경우 양도는 가능합니다.",
+        "key_concept": "보통·저축예금 = 질권 설정 금지 / 단, 금융회사 승낙 시 양도 가능."
+      },
+      {
+        "question_id": "DEP-OX-U05-006",
+        "section": "1. 예금계약의 법적 성질과 성립",
+        "sub_topic": "1-2. 보통예금·저축예금의 소멸시효 기산",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "보통예금·저축예금은 최종 입금 또는 출금이 있으면 그 잔액에 대하여 하나의 새로운 예금채권이 성립하므로, 소멸시효는 최종 입출금 시점부터 새로이 진행된다.",
+        "answer": "O",
+        "trap_type": "법리 확인",
+        "correction": null,
+        "explanation": "보통예금·저축예금은 최종 입금 또는 출금이 있을 때마다 그 잔액에 대해 하나의 새로운 예금채권이 성립하므로, 소멸시효도 최종 입출금 시점부터 새로이 진행됩니다.",
+        "key_concept": "보통·저축예금 = 최종 입출금 시 잔액에 새 예금채권 성립 → 소멸시효 최종 입출금 시점부터 새로 진행."
+      },
+      {
+        "question_id": "DEP-OX-U05-007",
+        "section": "1. 예금계약의 법적 성질과 성립",
+        "sub_topic": "1-2. 당좌예금의 법적 구조",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "당좌예금은 순수한 금전소비임치계약에 해당하므로 제한능력자도 단독으로 거래할 수 있으며, 당사자 일방이 사망하더라도 당좌거래계약은 해지되지 않는다.",
+        "answer": "X",
+        "trap_type": "성질·제한·효력 반전",
+        "correction": {
+          "wrong": "순수한 금전소비임치계약 / 제한능력자 단독거래 가능 / 사망 시 해지되지 않음",
+          "right": "위임계약+금전소비임치계약의 혼합계약 / 제한능력자 단독거래 불가 / 일방 사망 시 위임 종료로 해지"
+        },
+        "explanation": "당좌예금은 어음·수표 지급사무 처리 위탁(위임계약)과 금전소비임치계약의 혼합계약입니다. 제한능력자의 단독거래는 불가하며, 당사자 일방이 사망하면 위임 종료로 당좌거래계약이 해지됩니다.",
+        "key_concept": "당좌예금 = 위임+금전소비임치 혼합계약 / 제한능력자 단독거래 불가 / 일방 사망 시 위임 종료로 해지."
+      },
+      {
+        "question_id": "DEP-OX-U05-008",
+        "section": "1. 예금계약의 법적 성질과 성립",
+        "sub_topic": "1-3. 창구 현금입금 성립 시기",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "창구 현금입금의 경우에는 당사자의 의사 합치와 금전 인도를 바탕으로 금융회사가 금전을 받아 확인한 때 예금계약이 성립한다.",
+        "answer": "O",
+        "trap_type": "성립 시기 확인",
+        "correction": null,
+        "explanation": "창구 현금입금은 의사 합치와 금전 인도·확인이 필요하며, 금융회사가 금전을 받아 확인한 때 예금계약이 성립합니다.",
+        "key_concept": "창구 현금입금 = 금융회사가 금전을 받아 확인한 때 성립(의사 합치 + 금전 인도·확인)."
+      },
+      {
+        "question_id": "DEP-OX-U05-009",
+        "section": "1. 예금계약의 법적 성질과 성립",
+        "sub_topic": "1-3. 점외수금(일반 수금직원)",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "대리권이 없는 일반 수금직원이 점외수금(방문 수금)으로 고객의 현금을 수령한 경우, 현장에서 금전을 받아 확인한 때 즉시 예금계약이 성립한다.",
+        "answer": "X",
+        "trap_type": "주체·시점 치환",
+        "correction": {
+          "wrong": "현장에서 금전을 받아 확인한 때 즉시 성립",
+          "right": "영업점으로 돌아와 수납직원에게 넘기고 수납직원이 확인한 때 성립"
+        },
+        "explanation": "일반 직원의 예금수령 권한은 영업장 내로 한정되므로, 일반 수금직원의 점외수금은 영업점으로 돌아와 수납직원에게 넘기고 수납직원이 확인한 때 예금계약이 성립합니다.",
+        "key_concept": "일반 수금직원 점외수금 = 권한이 영업장 내 한정 → 영업점 복귀 후 수납직원 확인 시 성립."
+      },
+      {
+        "question_id": "DEP-OX-U05-010",
+        "section": "1. 예금계약의 법적 성질과 성립",
+        "sub_topic": "1-3. 점외수금(우체국장·대리권 수여자)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "지점장(우체국장)이나 대리권을 수여받은 자가 점외수금으로 현장에서 현금을 수령하고 확인한 때에는 즉시 예금계약이 성립한다.",
+        "answer": "O",
+        "trap_type": "기출 판례 확인",
+        "correction": null,
+        "explanation": "일반 수금직원과 달리 지점장(우체국장)이나 대리권 수여자가 점외수금으로 현장에서 현금을 수령하고 확인한 때에는 즉시 예금계약이 성립합니다.",
+        "key_concept": "지점장(우체국장)·대리권 수여자 점외수금 = 현장에서 현금 수령·확인한 때 즉시 성립."
+      },
+      {
+        "question_id": "DEP-OX-U05-011",
+        "section": "1. 예금계약의 법적 성질과 성립",
+        "sub_topic": "1-3. ATM 현금입금 성립 시기",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "ATM 현금입금의 경우 고객이 거래를 시작하기 위해 화면의 '예입' 버튼을 누른 시점에 이미 예금계약이 성립한다.",
+        "answer": "X",
+        "trap_type": "시점 치환 (기출 함정)",
+        "correction": {
+          "wrong": "화면의 '예입' 버튼을 누른 시점에 성립",
+          "right": "현금 투입 후 금액 확인 뒤 최종 '확인' 버튼을 누른 때 성립('예입' 버튼은 거래 개시 조작에 불과해 불성립)"
+        },
+        "explanation": "ATM 현금입금은 고객이 현금을 투입한 후 금액을 확인하고 최종 '확인' 버튼을 누른 때 성립하는 것이 통설입니다. 단순히 '예입' 버튼을 누른 단계는 거래 개시 조작에 불과하여 불성립합니다.",
+        "key_concept": "ATM 현금입금 = 현금 투입·금액 확인 후 최종 '확인' 버튼 누른 때 성립('예입' 버튼만은 불성립)."
+      },
+      {
+        "question_id": "DEP-OX-U05-012",
+        "section": "1. 예금계약의 법적 성질과 성립",
+        "sub_topic": "1-3. 일반 타점권 입금",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "일반 타점권 입금에 대하여 예금거래약관은 양도설을 취하고 있으므로 타점권을 입금한 즉시 예금계약이 성립하며, 부도 시 소급하여 해제된다.",
+        "answer": "X",
+        "trap_type": "학설 치환 (기출 함정)",
+        "correction": {
+          "wrong": "양도설을 취해 입금 즉시 성립·부도 시 소급 해제",
+          "right": "추심위임설을 취해 교환에 돌려 부도반환시한이 지나고 결제를 확인한 때 성립"
+        },
+        "explanation": "일반 타점권 입금에 대해 예금거래약관은 양도설이 아닌 '추심위임설'을 취하므로, 타점권을 교환에 돌려 부도반환시한이 지나고 결제를 확인한 때 예금계약이 성립합니다.",
+        "key_concept": "일반 타점권 = 약관은 추심위임설(양도설 X) → 교환 후 부도반환시한 경과·결제 확인 시 성립."
+      },
+      {
+        "question_id": "DEP-OX-U05-013",
+        "section": "1. 예금계약의 법적 성질과 성립",
+        "sub_topic": "1-3. 타점발행 자기앞수표 입금",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "타점발행 자기앞수표는 발행 금융회사의 사고신고 없음 및 결제 확실 여부를 확인한 후 예금원장에 입금 기장을 마친 때에도 예금계약이 성립한다.",
+        "answer": "O",
+        "trap_type": "기출 판례 확인",
+        "correction": null,
+        "explanation": "타점발행 자기앞수표는 일반 타점권과 달리 발행 금융회사의 사고신고 없음 및 결제 확실을 확인한 뒤 예금원장에 입금 기장을 마친 때에도 성립합니다.",
+        "key_concept": "타점발행 자기앞수표 = 사고신고 없음·결제 확실 확인 후 예금원장 입금 기장 완료 시 성립."
+      },
+      {
+        "question_id": "DEP-OX-U05-014",
+        "section": "1. 예금계약의 법적 성질과 성립",
+        "sub_topic": "1-3. 자점권 입금 성립 시기",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "일반 자점권은 발행인의 당좌예금 잔액에서 실제 액면금액을 인출한 후 예입자 계좌에 입금 처리한 때(당일 내 결제 확인) 성립하여 잔액 미확인 선기장 후 실제 인출이 안 되면 불성립하지만, 자점발행 자기앞수표는 입금 즉시 성립한다.",
+        "answer": "O",
+        "trap_type": "비교 확인",
+        "correction": null,
+        "explanation": "일반 자점권은 발행인 당좌예금 잔액에서 실제 액면금액을 인출해 예입자 계좌에 입금 처리한 때 성립(잔액 미확인 선기장 후 실제 인출 불가 시 불성립)하며, 자점발행 자기앞수표는 입금 즉시 성립합니다.",
+        "key_concept": "일반 자점권 = 실제 인출 후 입금 처리 시(미인출 시 불성립) / 자점발행 자기앞수표 = 입금 즉시 성립."
+      },
+      {
+        "question_id": "DEP-OX-U05-015",
+        "section": "1. 예금계약의 법적 성질과 성립",
+        "sub_topic": "1-3. 계좌송금과 착오송금 성립 시기",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "현금 계좌송금은 착오송금의 경우에도 수취인 계좌의 예금원장에 입금 기장을 마친 때 예금계약이 성립하며, 증권류 계좌송금은 해당 증권류 입금과 동일한 시기에 성립한다.",
+        "answer": "O",
+        "trap_type": "기출 판례 확인",
+        "correction": null,
+        "explanation": "현금 계좌송금은 착오송금이라도 수취인 계좌 예금원장에 입금 기장을 마친 때 예금계약이 성립합니다. 증권류 계좌송금은 해당 증권류 입금과 동일한 성립 시기를 따릅니다.",
+        "key_concept": "현금 계좌송금(착오송금 포함) = 수취인 계좌 원장 입금 기장 완료 시 성립 / 증권류 송금 = 해당 증권류 입금 시기."
+      },
+      {
+        "question_id": "DEP-OX-U05-016",
+        "section": "1. 예금계약의 법적 성질과 성립",
+        "sub_topic": "1-4. 약관 해석 원칙과 3단계 적용 순서",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "stem": "약관의 뜻이 명백하지 않을 때에는 작성자인 금융회사에 유리하게 해석하며, 예금거래기본약관은 개별약정과 개별 예금상품 약관(특약)보다 우선하여 적용된다.",
+        "answer": "X",
+        "trap_type": "해석 방향·적용 순서 반전",
+        "correction": {
+          "wrong": "금융회사에 유리하게 해석 / 예금거래기본약관이 개별약정·개별상품 약관보다 우선",
+          "right": "작성자 불이익의 원칙(고객에게 유리) / 개별약정 최우선 / 약관 순서: ① 개별상품 약관(특약) → ② 예금별 약관 → ③ 예금거래기본약관"
+        },
+        "explanation": "작성자 불이익의 원칙에 따라 약관 뜻이 불명확하면 고객에게 유리하고 금융회사에게 불리하게 해석합니다. 또한 명시적·묵시적 개별약정이 약관에 우선하며, 약관 간에는 ① 개별 예금상품 약관(특약) → ② 예금별 약관(입출금이 자유로운 예금약관 / 거치식·적립식 예금약관) → ③ 예금거래기본약관 순으로 적용됩니다.",
+        "key_concept": "작성자 불이익(고객 유리) + 개별약정 최우선 + ① 개별상품(특약) → ② 예금별 약관 → ③ 예금거래기본약관."
+      },
+      {
+        "question_id": "DEP-OX-U05-017",
+        "section": "2. 예금거래의 상대방",
+        "sub_topic": "2-1. 성년 및 미성년자와의 거래",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "민법 제4조상 성년은 만 19세이며, 만 19세 미만 미성년자가 법정대리인의 동의 없이 한 행위는 원칙적으로 취소할 수 있으나 권리만 얻거나 의무만 면하는 행위와 용돈·학비 등 처분을 허락받은 재산에 관한 행위는 취소할 수 없다.",
+        "answer": "O",
+        "trap_type": "원칙·예외 확인",
+        "correction": null,
+        "explanation": "민법 제4조상 성년은 만 19세입니다. 미성년자는 원칙적으로 행위능력이 없어 법정대리인 동의 없는 단독 행위를 취소할 수 있지만, 권리만 얻거나 의무만 면하는 행위 및 처분 허락 재산(용돈·학비 등)은 취소 불가 예외에 해당합니다.",
+        "key_concept": "성년 만 19세 / 미성년자 원칙 취소 가능(예외: 권리만 취득·의무만 면제, 처분 허락 재산)."
+      },
+      {
+        "question_id": "DEP-OX-U05-018",
+        "section": "2. 예금거래의 상대방",
+        "sub_topic": "2-1. 피성년후견인과의 거래",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "피성년후견인은 원칙적으로 행위능력이 없으므로 일용품 구입 등 일상생활에 필요하고 대가가 과도하지 않은 행위라 하더라도 예외 없이 성년후견인이 취소할 수 있다.",
+        "answer": "X",
+        "trap_type": "예외 삭제",
+        "correction": {
+          "wrong": "일용품 구입 등 일상생활 필요·대가 과도하지 않은 행위도 예외 없이 취소 가능",
+          "right": "가정법원이 정한 취소 불가 범위와 일용품 구입 등 일상생활 필요·대가 과도하지 않은 행위는 취소 불가"
+        },
+        "explanation": "피성년후견인은 원칙적으로 행위능력이 없어 성년후견인이 취소할 수 있으나, 가정법원이 정한 취소 불가 범위와 일용품 구입 등 일상생활에 필요하고 대가가 과도하지 않은 행위는 예외적으로 취소할 수 없습니다.",
+        "key_concept": "피성년후견인 = 원칙 행위능력 없음(예외: 가정법원 취소 불가 범위, 일상생활 필요·대가 과도하지 않은 행위)."
+      },
+      {
+        "question_id": "DEP-OX-U05-019",
+        "section": "2. 예금거래의 상대방",
+        "sub_topic": "2-1. 피한정후견인과의 거래",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "피한정후견인은 원칙적으로 행위능력이 있으므로 가정법원이 동의 유보(지정)한 행위를 동의 없이 한 경우에만 취소할 수 있으며, 동의 유보 범위 외의 행위나 일상생활에 필요하고 대가가 과도하지 않은 행위는 취소할 수 없다.",
+        "answer": "O",
+        "trap_type": "원칙·예외 확인",
+        "correction": null,
+        "explanation": "피성년후견인과 달리 피한정후견인은 원칙적으로 행위능력이 있으며, 가정법원이 동의 유보(지정)한 행위만 동의 없이 한 경우 취소할 수 있습니다. 동의 유보 범위 외의 행위와 일상생활 필요·대가 과도하지 않은 행위는 취소 불가입니다.",
+        "key_concept": "피한정후견인 = 원칙 행위능력 있음(가정법원 동의 유보 지정 행위만 동의 없이 하면 취소 가능)."
+      },
+      {
+        "question_id": "DEP-OX-U05-020",
+        "section": "2. 예금거래의 상대방",
+        "sub_topic": "2-2. 대리인 거래 — 입금 vs 지급",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "대리인과의 예금거래에서 입금은 대리권 확인 없이 받아도 손해 위험이 적으나, 지급은 이중지급 위험이 있으므로 반드시 정당한 대리권을 확인해야 한다.",
+        "answer": "O",
+        "trap_type": "개념 확인",
+        "correction": null,
+        "explanation": "예금의 수입(입금)은 대리권 확인 없이 받아도 손해 위험이 적지만, 예금의 지급은 이중지급 위험이 크므로 반드시 정당한 대리권을 확인해야 합니다.",
+        "key_concept": "대리인 거래: 입금(손해 위험 적음) vs 지급(이중지급 위험 → 정당한 대리권 확인 필수)."
+      },
+      {
+        "question_id": "DEP-OX-U05-021",
+        "section": "2. 예금거래의 상대방",
+        "sub_topic": "2-2. 임의대리 확인 서류",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "임의대리 거래 시 통장상 인감 날인 또는 인감증명서·본인서명사실확인서가 첨부된 본인의 위임장과 대리인의 실명확인증표(주민등록증 등)를 확인하며, 계좌 신규 개설 시에는 본인 실명확인증표 사본도 가능하다.",
+        "answer": "O",
+        "trap_type": "서류 확인",
+        "correction": null,
+        "explanation": "임의대리인은 통장상 인감 날인 또는 인감증명서/본인서명사실확인서가 첨부된 본인의 위임장과 대리인 실명확인증표를 확인하며, 계좌 신규 개설 시에는 본인 실명확인증표 사본 제출이 가능합니다.",
+        "key_concept": "임의대리 서류 = 인감 날인 또는 인감증명서·본인서명사실확인서 첨부 위임장 + 대리인 실명확인증표(신규 시 본인 증표 사본 가능)."
+      },
+      {
+        "question_id": "DEP-OX-U05-022",
+        "section": "2. 예금거래의 상대방",
+        "sub_topic": "2-2. 법정대리 확인 서류",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "법정대리권 확인 서류로서 피성년·피한정후견인의 후견인은 가족관계등록부와 기본증명서만으로 확인하고, 부재자 재산관리인은 사망자의 유언으로 확인한다.",
+        "answer": "X",
+        "trap_type": "서류 매칭 치환",
+        "correction": {
+          "wrong": "피성년·피한정후견인 후견인 = 가족관계등록부·기본증명서 / 부재자 재산관리인 = 사망자의 유언",
+          "right": "미성년자(친권자·후견인) = 가족관계등록부·기본증명서 / 피성년·피한정후견인(후견인) = 후견등기부 / 부재자 재산관리인 = 법원의 선임심판서 / 사망(유언집행자·상속재산관리인) = 사망자의 유언, 법원의 선임심판서"
+        },
+        "explanation": "가족관계등록부·기본증명서는 미성년자(친권자·후견인), 후견등기부는 피성년·피한정후견인의 후견인, 법원의 선임심판서는 부재자 재산관리인, 사망자의 유언·법원의 선임심판서는 유언집행자·상속재산관리인의 확인 서류입니다.",
+        "key_concept": "미성년자=가족관계등록부·기본증명서 / 성년·한정후견인=후견등기부 / 부재자=선임심판서 / 사망=유언·선임심판서."
+      },
+      {
+        "question_id": "DEP-OX-U05-023",
+        "section": "2. 예금거래의 상대방",
+        "sub_topic": "2-2. 대리인의 중도해지·예금담보대출 특칙",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "대리인이 예금의 중도해지나 예금담보대출을 요청하는 경우에도 통장·인감·비밀번호가 모두 일치하고 위임장이 제출되면 약관상 면책규정에 따라 면책되므로 예금주 본인의 진정한 의사까지 별도로 확인할 필요는 없다.",
+        "answer": "X",
+        "trap_type": "의무 부정 (기출 함정)",
+        "correction": {
+          "wrong": "약관상 면책규정으로 면책되며 예금주 본인의 진정한 의사 확인 불필요",
+          "right": "주의의무 가중으로 약관상 면책규정만으로 면책 불가 → 위임장 외 반드시 예금주 본인의 진정한 의사 확인 필수"
+        },
+        "explanation": "예금의 중도해지와 예금담보대출은 주의의무가 가중되므로 통장·인감·비밀번호가 모두 일치하더라도 약관상 면책규정만으로 면책되지 않으며, 위임장 외에 반드시 예금주 본인의 진정한 의사를 확인해야 합니다.",
+        "key_concept": "대리인 중도해지·예금담보대출 = 주의의무 가중 → 위임장 외 반드시 '예금주 본인의 진정한 의사' 확인!"
+      },
+      {
+        "question_id": "DEP-OX-U05-024",
+        "section": "2. 예금거래의 상대방",
+        "sub_topic": "2-3. 외국인과의 예금거래",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "외국인과의 예금거래에서 준거법에 관한 합의가 없으면 외국인의 본국법을 적용하며, 외국환거래법상 비거주자도 모든 원화예금을 자유롭게 거래할 수 있다.",
+        "answer": "X",
+        "trap_type": "준거법·주체 치환",
+        "correction": {
+          "wrong": "본국법 적용 / 비거주자도 원화예금 자유",
+          "right": "행위지법(대한민국법) 적용 / 거주자는 원화예금 자유, 비거주자는 외국환은행 일부 거래만 가능"
+        },
+        "explanation": "외국인과의 예금거래는 준거법 합의가 없으면 본국법이 아닌 행위지법(대한민국법)을 적용합니다. 또한 외국환거래법상 원화예금이 자유로운 것은 거주자이며, 비거주자는 외국환은행 일부 거래만 가능합니다.",
+        "key_concept": "외국인 예금거래 = 합의 없을 시 행위지법(대한민국법) / 거주자 원화예금 자유, 비거주자 외국환은행 일부만 가능."
+      },
+      {
+        "question_id": "DEP-OX-U05-025",
+        "section": "2. 예금거래의 상대방",
+        "sub_topic": "2-3. 일반 법인 및 학교법인과의 거래",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "일반 법인은 민법 제33조에 따라 설립등기로 성립하여 대표자 또는 대리인과 거래하며, 학교법인의 기본재산인 정기예금은 담보제공이 원칙적으로 금지된다.",
+        "answer": "O",
+        "trap_type": "법령·원칙 확인",
+        "correction": null,
+        "explanation": "일반 법인은 민법 제33조에 따라 설립등기를 함으로써 성립하며 대표자나 대리인과 거래합니다. 특히 학교법인의 기본재산인 정기예금은 담보제공이 원칙적으로 금지됩니다.",
+        "key_concept": "일반 법인 = 설립등기로 성립(민법 제33조) / 학교법인 기본재산 정기예금 = 담보제공 원칙 금지."
+      },
+      {
+        "question_id": "DEP-OX-U05-026",
+        "section": "2. 예금거래의 상대방",
+        "sub_topic": "2-3. 공동대표이사 회사와의 거래",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "공동대표이사 제도를 둔 회사는 대표이사 각자가 단독으로 대표권을 행사할 수 있으므로 예금거래도 대표이사 중 1인이 각자 거래하는 것이 원칙이다.",
+        "answer": "X",
+        "trap_type": "공동·각자 반전 (기출 함정)",
+        "correction": {
+          "wrong": "대표이사 각자가 단독 대표권 행사·각자 거래가 원칙",
+          "right": "대표권을 공동으로만 행사하므로 예금거래도 대표자 전원이 공동으로 하는 것이 원칙(각자 거래 불가)"
+        },
+        "explanation": "공동대표이사 회사는 대표권을 공동으로만 행사하므로 예금거래 역시 대표자 전원이 공동으로 하는 것이 원칙이며 각자 거래는 허용되지 않습니다.",
+        "key_concept": "공동대표이사 회사 = 대표권 공동 행사 → 예금거래도 대표자 전원 공동 원칙(각자 거래 불가)."
+      },
+      {
+        "question_id": "DEP-OX-U05-027",
+        "section": "2. 예금거래의 상대방",
+        "sub_topic": "2-3. 외국회사와의 거래",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "외국회사가 국내에서 영업하려면 대한민국 대표자·영업소 설치 및 등기가 필수이므로 법인등기사항전부증명서를 징구한 후 거래하며, 상법 제616조에 따라 미등기 외국회사는 당좌계좌 개설 등 계속적 거래가 금지된다.",
+        "answer": "O",
+        "trap_type": "기출 조문 확인",
+        "correction": null,
+        "explanation": "외국회사는 국내 영업 시 대한민국 대표자·영업소 설치 및 등기가 필수이며 법인등기사항전부증명서를 징구해 거래합니다. 상법 제616조에 따라 미등기 외국회사와는 계속적 거래(당좌계좌 개설 등)가 금지됩니다.",
+        "key_concept": "외국회사 = 대표자·영업소 설치·등기 필수(법인등기사항전부증명서 징구), 미등기 시 계속적 거래 금지(상법 제616조)."
+      },
+      {
+        "question_id": "DEP-OX-U05-028",
+        "section": "2. 예금거래의 상대방",
+        "sub_topic": "2-3. 국가·지방자치단체와의 거래",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "국가·지방자치단체와의 예금거래의 법적 성질은 사법관계(통설)이며, 국고금은 원칙적으로 한국은행에 예탁(국고대리점 수납 가능)하고, 지방자치단체는 예금주 명의가 공공단체, 입출금 거래 상대방이 출납원이다.",
+        "answer": "O",
+        "trap_type": "주체·성질 확인",
+        "correction": null,
+        "explanation": "국가·지자체와의 예금거래는 통설상 사법관계입니다. 국고금은 원칙적 한국은행 예탁(국고대리점 수납 가능)이며, 지방자치단체는 예금주 명의가 공공단체, 입출금 거래 상대방이 출납원입니다.",
+        "key_concept": "국가·지자체 예금 = 사법관계 / 국고금=한국은행 예탁(국고대리점 가능) / 지자체=명의 공공단체·상대방 출납원."
+      },
+      {
+        "question_id": "DEP-OX-U05-029",
+        "section": "2. 예금거래의 상대방",
+        "sub_topic": "2-3. 법인격 없는 사단과의 거래",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "종중·교회·동문회·부녀회 등 법인격 없는 사단의 재산 귀속 형태는 총유이지만, 부가가치세법상 고유번호를 부여받더라도 비법인사단 명의로는 거래할 수 없고 개인예금으로만 처리된다.",
+        "answer": "X",
+        "trap_type": "가능 여부 반전 (기출 함정)",
+        "correction": {
+          "wrong": "고유번호를 부여받더라도 비법인사단 명의 거래 불가·개인예금으로만 처리",
+          "right": "부가가치세법상 고유번호 부여 시 대표자 개인이 아닌 비법인사단 명의로 거래 가능(사단 총유 귀속) / 미부여 시 개인예금 처리(사전 고지·설명)"
+        },
+        "explanation": "법인격 없는 사단의 재산 귀속은 총유(민법 제275조)이며, 부가가치세법상 고유번호를 부여받은 경우에는 대표자 개인이 아닌 비법인사단 명의로 거래할 수 있습니다. 고유번호 미부여 시에만 개인예금으로 처리되므로 사전 고지·설명이 필요합니다.",
+        "key_concept": "비법인사단 = 총유(민법 제275조) / 고유번호 부여 시 비법인사단 명의 거래 가능 / 미부여 시 개인예금 처리(사전 고지)."
+      },
+      {
+        "question_id": "DEP-OX-U05-030",
+        "section": "2. 예금거래의 상대방",
+        "sub_topic": "2-3. 법인격 없는 재단과의 거래",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "법인격 없는 재단은 구성원에게 예금채권이 준총유 또는 준합유로 귀속되므로, 반드시 재단 자체 명의로 거래해야 하고 대표자 개인 명의로는 거래하지 않는다.",
+        "answer": "X",
+        "trap_type": "구조·명의 반전",
+        "correction": {
+          "wrong": "구성원에게 준총유·준합유 귀속 / 반드시 재단 자체 명의 거래",
+          "right": "구성원이 없어 준총유·준합유 불가 / 실체 파악 및 실명법상 확인 한계로 대표자 개인 명의로 거래"
+        },
+        "explanation": "법인격 없는 재단은 구성원이 없어 준총유·준합유가 불가하며, 실체 파악 및 실명법상 확인 한계 때문에 대표자 개인 명의로 거래합니다.",
+        "key_concept": "비법인재단 = 구성원 없음(준총유·준합유 불가) → 대표자 개인 명의로 거래."
+      },
+      {
+        "question_id": "DEP-OX-U05-031",
+        "section": "2. 예금거래의 상대방",
+        "sub_topic": "2-3. 조합과의 거래",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "조합은 민법 제703조상 2인 이상이 상호출자하는 계약관계로서 조합재산은 합유(예금채권은 준합유)에 해당하며, 조합원 전원 명의가 원칙이나 위임받은 조합대표자와 거래할 수 있다.",
+        "answer": "O",
+        "trap_type": "개념 확인",
+        "correction": null,
+        "explanation": "조합(민법 제703조)은 조합재산이 합유, 예금채권이 준합유에 해당합니다. 조합원 전원 명의가 원칙이지만 위임받은 조합대표자와 거래할 수 있습니다.",
+        "key_concept": "조합(민법 제703조) = 합유(예금채권 준합유) / 전원 명의 원칙, 위임받은 조합대표자 거래 가능."
+      },
+      {
+        "question_id": "DEP-OX-U05-032",
+        "section": "3. 예금의 입금과 지급",
+        "sub_topic": "3-1. 현금입금액 불일치와 입증책임",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "입금의뢰인이 미입회한 상태에서 확인액이 의뢰액보다 적으면 입금자가 의뢰액을 입증해야 하지만, 확인 유보 의사 없이 통장을 발행한 후 부족액이 발생한 경우에는 금융회사가 입증책임을 부담한다.",
+        "answer": "O",
+        "trap_type": "입증책임 확인",
+        "correction": null,
+        "explanation": "입금의뢰인 미입회 시 확인액이 적으면 입금자가 의뢰액을 입증해야 하나, 금융회사가 확인 유보 의사 없이 통장을 발행한 뒤 부족액이 발생했다면 금융회사가 입증책임을 집니다.",
+        "key_concept": "입금액 불일치: 미입회 시 입금자 입증 / 확인 유보 없이 통장 발행 후 부족액 = 금융회사 입증책임."
+      },
+      {
+        "question_id": "DEP-OX-U05-033",
+        "section": "3. 예금의 입금과 지급",
+        "sub_topic": "3-1. 과다입금의 효력과 손해배상 범위",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "과다입금이 발생한 경우 실제 받은 금액을 초과한 부분에 대해서도 통장 기재액대로 예금계약이 성립하며, 선의의 제3자가 압류·전부명령을 받으면 금융회사는 초과 기재된 예금액 전액을 배상해야 한다.",
+        "answer": "X",
+        "trap_type": "성립 범위·배상 범위 치환",
+        "correction": {
+          "wrong": "초과분도 통장 기재액대로 성립 / 배상 범위는 초과 기재된 예금액 전액",
+          "right": "실제 받은 금액 한도에서만 성립·초과분 불성립 / 제3자 손해배상 범위는 예금액이 아닌 '절차 진행에 발생한 비용'에 상응"
+        },
+        "explanation": "과다입금은 실제 받은 금액 한도에서만 예금계약이 성립하고 초과분은 불성립(인출·취소 가능)합니다. 다만 선의의 제3자가 질권 취득이나 압류·전부명령을 받은 경우 금융회사는 예금액이 아니라 '절차 진행에 발생한 비용'에 상응하는 손해배상 책임을 집니다.",
+        "key_concept": "과다입금 = 실제 수령액 한도만 성립(초과분 불성립) / 선의 제3자 배상 범위 = 예금액 X, 절차 진행 비용 상응."
+      },
+      {
+        "question_id": "DEP-OX-U05-034",
+        "section": "3. 예금의 입금과 지급",
+        "sub_topic": "3-1. 계좌상위 입금(직원 조작 실수)",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "금융회사 직원의 조작 실수로 다른 계좌에 입금된 계좌상위 입금의 경우에도, 착오계좌에 입금 기장이 완료되었다면 금융회사는 착오계좌 예금주의 동의 없이는 입금을 취소할 수 없다.",
+        "answer": "X",
+        "trap_type": "착오송금과 혼동 유도",
+        "correction": {
+          "wrong": "착오계좌 예금주의 동의 없이 입금 취소 불가",
+          "right": "직원 조작 실수인 계좌상위 입금은 착오계좌 예금주의 동의 없이 입금 취소 후 정당계좌 입금 가능"
+        },
+        "explanation": "직원의 조작 실수에 의한 계좌상위 입금은 금융회사 과실로 채무불이행 배상책임(민법 제390조)이 발생하지만, 송금인 실수인 착오송금과 달리 착오계좌 예금주의 동의 없이 입금을 취소한 후 정당계좌에 입금할 수 있습니다.",
+        "key_concept": "계좌상위 입금(직원 실수) = 민법 제390조 배상책임 + 착오계좌 예금주 동의 없이 입금 취소 가능."
+      },
+      {
+        "question_id": "DEP-OX-U05-035",
+        "section": "3. 예금의 입금과 지급",
+        "sub_topic": "3-1. 계좌송금의 철회·취소",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "계좌송금은 위임계약이므로 위임사무 종료(현금은 입금기장 완료, 타점권은 부도반환시한 경과·결제 확인) 전에는 철회할 수 있으나, 종료 후에는 수취인의 동의 없이 취소할 수 없다.",
+        "answer": "O",
+        "trap_type": "시점·효력 확인",
+        "correction": null,
+        "explanation": "계좌송금은 위임계약이므로 현금 입금기장 완료 또는 타점권 부도반환시한 경과·결제 확인 전에는 철회 가능하지만, 위임사무 종료 후에는 수취인 동의 없이 취소할 수 없습니다.",
+        "key_concept": "계좌송금(위임계약) = 위임사무 종료 전 철회 가능 / 종료 후 수취인 동의 없이 취소 불가."
+      },
+      {
+        "question_id": "DEP-OX-U05-036",
+        "section": "3. 예금의 입금과 지급",
+        "sub_topic": "3-1. 착오송금의 민·형사 법률관계",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "송금인의 실수로 착오송금이 발생하여 수취인 계좌에 입금 기장이 완료된 경우, 송금인은 금융회사를 상대로 부당이득반환청구권을 행사해야 하며 수취인이 착오입금액을 임의로 인출·소비하더라도 형사책임은 지지 않는다.",
+        "answer": "X",
+        "trap_type": "청구 상대방 반전·형사책임 부정",
+        "correction": {
+          "wrong": "금융회사에 부당이득반환청구 / 수취인 임의 소비 시 형사책임 없음",
+          "right": "수취인(금융회사 X)을 상대로 부당이득반환청구 / 수취인이 임의 인출·소비 시 형사상 횡령죄 성립 가능"
+        },
+        "explanation": "착오송금도 수취인 계좌 기장 완료 시 수취인이 예금채권을 취득하므로 금융회사는 수취인 동의 없이 임의 반환할 수 없습니다. 송금인은 금융회사가 아닌 '수취인'에게 부당이득반환청구권을 행사해야 하며, 수취인이 임의 인출·소비하면 형사상 횡령죄가 성립할 수 있습니다.",
+        "key_concept": "착오송금 = 수취인 예금채권 취득 → 송금인은 수취인에게 부당이득반환청구(금융회사 X), 임의 소비 시 횡령죄 가능."
+      },
+      {
+        "question_id": "DEP-OX-U05-037",
+        "section": "3. 예금의 입금과 지급",
+        "sub_topic": "3-1. 착오송금 반환지원제도(금액·요건)",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "예금보험공사 착오송금 반환지원제도는 2025년 이후 발생한 5만 원 이상 1억 원 이하의 착오송금으로서, 먼저 금융회사를 통해 수취인에게 반환 요청했으나 미반환('반환거절' 또는 '일부반환' 종결)된 경우에 이용할 수 있다.",
+        "answer": "O",
+        "trap_type": "금액·요건 확인",
+        "correction": null,
+        "explanation": "착오송금 반환지원제도 대상 금액은 2025년 이후 발생 5만 원 이상 1억 원 이하(21.7~ 1천만 원, 23.12.31~ 5천만 원)이며, 먼저 금융회사를 통해 반환 요청 후 미반환('반환거절' 또는 '일부반환' 종결)된 경우 신청할 수 있습니다.",
+        "key_concept": "착오송금 반환지원 = 2025년 이후 5만 원~1억 원 이하 + 금융회사 반환 요청 후 미반환(반환거절·일부반환) 종결."
+      },
+      {
+        "question_id": "DEP-OX-U05-038",
+        "section": "3. 예금의 입금과 지급",
+        "sub_topic": "3-1. 착오송금 반환지원제도(신청 기한)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "예금보험공사 착오송금 반환지원제도의 신청 기한은 착오송금일로부터 3개월 이내이며, 접수 후 약 6개월 내외로 반환된다.",
+        "answer": "X",
+        "trap_type": "기간 치환",
+        "correction": {
+          "wrong": "착오송금일로부터 3개월 이내 신청 / 약 6개월 내외 반환",
+          "right": "착오송금일로부터 1년 이내 신청 / 접수 후 약 2개월 내외 반환"
+        },
+        "explanation": "예금보험공사 착오송금 반환지원제도는 착오송금일로부터 '1년 이내'에 신청할 수 있으며, 접수 후 약 '2개월 내외'에 반환됩니다.",
+        "key_concept": "착오송금 반환지원 신청 기한 = 착오송금일로부터 1년 이내 (접수 후 약 2개월 내외 반환)."
+      },
+      {
+        "question_id": "DEP-OX-U05-039",
+        "section": "3. 예금의 입금과 지급",
+        "sub_topic": "3-2. 통장·증서의 법적 성격",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "예금통장과 예금증서는 유가증권이므로 미소지자는 실질 권리자임을 입증하더라도 예금을 청구할 수 없으며, 양도성예금증서(CD)와 표지어음은 단순한 증거증권에 불과하다.",
+        "answer": "X",
+        "trap_type": "증권 성격 반전",
+        "correction": {
+          "wrong": "예금통장·증서 = 유가증권(미소지자 청구 불가) / CD·표지어음 = 증거증권",
+          "right": "예금통장·증서 = 증거증권·면책증권(미소지자도 실질 권리자 입증 시 청구 가능) / CD·표지어음 = 유가증권(원칙적 소지자 지급)"
+        },
+        "explanation": "예금통장과 예금증서는 단순한 증거증권(면책증권)이어서 소지 자체만으로 반환청구권이 인정되지 않으며 미소지자도 실질 권리자임을 입증하면 청구할 수 있습니다. 반면 양도성예금증서(CD)와 표지어음은 유가증권이므로 원칙적으로 증서 소지자에게만 지급 가능합니다.",
+        "key_concept": "통장·예금증서 = 증거증권(면책증권) / 양도성예금증서(CD)·표지어음 = 유가증권(소지자 지급 원칙)."
+      },
+      {
+        "question_id": "DEP-OX-U05-040",
+        "section": "3. 예금의 입금과 지급",
+        "sub_topic": "3-3. 추심채무와 불가항력 항변",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "지명채권은 지참채무가 원칙이나 예금채권은 예금주가 영업점에 나와 수령하는 추심채무(계좌 개설 영업점 지급 원칙)이며, 금전채권이므로 원칙적으로 불가항력 항변을 할 수 없다.",
+        "answer": "O",
+        "trap_type": "개념 확인",
+        "correction": null,
+        "explanation": "일반 지명채권은 지참채무가 원칙이지만 예금채권은 계좌 개설 영업점에 나와 수령하는 추심채무이며, 금전채권이므로 원칙적으로 불가항력 항변이 허용되지 않습니다.",
+        "key_concept": "예금채권 = 추심채무(계좌 개설 영업점 지급 원칙) + 금전채권(원칙적 불가항력 항변 불가)."
+      },
+      {
+        "question_id": "DEP-OX-U05-041",
+        "section": "3. 예금의 입금과 지급",
+        "sub_topic": "3-3. 채권의 준점유자에 대한 변제 4대 요건",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "민법 제470조 및 약관 제16조에 따른 변제 면책은 ① 채권의 준점유자(외관 구비자, 표현상속인, 전부·추심채권자 등)일 것, ② 인감 또는 서명 일치, ③ 비밀번호 일치, ④ 금융회사의 선의·무과실 요건을 갖추어야 하며, 분쟁·경영권 분쟁 사실을 알면서 지급한 경우에는 면책될 수 없다.",
+        "answer": "O",
+        "trap_type": "요건 확인",
+        "correction": null,
+        "explanation": "채권의 준점유자에 대한 변제의 4대 면책요건(준점유자·인감 또는 서명 일치·비밀번호 일치·금융회사 선의 무과실)이 모두 정확하며, 분쟁·경영권 분쟁 사실을 인지하고 지급했다면 선의·무과실이 결여되어 면책 불가합니다.",
+        "key_concept": "준점유자 변제 4대 요건 = 준점유자 + 인감/서명 일치 + 비밀번호 일치 + 선의·무과실(분쟁 인지 시 면책 불가)."
+      },
+      {
+        "question_id": "DEP-OX-U05-042",
+        "section": "3. 예금의 입금과 지급",
+        "sub_topic": "3-3. 인감 대조 vs 서명 대조 주의의무",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "서명 대조는 인감 대조보다 더 높은 수준의 전문적 감정이 요구되며, 인감 대조는 필적감정가와 동일한 수준의 주의의무가 요구된다.",
+        "answer": "X",
+        "trap_type": "주의의무 수준 반전",
+        "correction": {
+          "wrong": "서명 대조 > 인감 대조 / 인감 대조 = 필적감정가와 동일 수준",
+          "right": "인감 대조 = 필적감정가보다 낮고 일반인보다 높은 수준 / 서명 대조 = 비숙련 직원의 육안 평면대조(인감보다 낮은 주의의무)"
+        },
+        "explanation": "인감 대조는 필적감정가보다는 낮고 일반인보다는 높은 수준의 주의의무가 요구되며, 서명 대조는 비숙련 직원이 육안으로 외형상 전체적 유사 여부를 확인하는 평면대조로서 인감 대조보다 낮은 주의의무가 요구됩니다.",
+        "key_concept": "주의의무 수준: 필적감정가 > 인감 대조 > 일반인 / 서명 대조 = 육안 평면대조(인감보다 낮음)."
+      },
+      {
+        "question_id": "DEP-OX-U05-043",
+        "section": "3. 예금의 입금과 지급",
+        "sub_topic": "3-3. 폰뱅킹 자금이체 판례",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "폰뱅킹 자금이체와 관련한 금융회사의 주의의무는 이체 당시뿐만 아니라 폰뱅킹 등록 당시 주민등록증 진정 여부, 사진·실물 대조, 본인 직접 비밀번호 등록 여부까지 고려하여 판단한다.",
+        "answer": "O",
+        "trap_type": "판례 기준 확인",
+        "correction": null,
+        "explanation": "폰뱅킹 자금이체 판례는 이체 시점만 보지 않고 폰뱅킹 등록 당시의 주민등록증 진정 여부, 사진·실물 대조, 본인 직접 비밀번호 등록 여부까지 포함해 금융회사의 주의의무를 판단합니다.",
+        "key_concept": "폰뱅킹 주의의무 = 이체 당시 + 등록 당시(주민등록증 진정 여부·사진 실물 대조·본인 직접 비밀번호 등록)까지 고려."
+      },
+      {
+        "question_id": "DEP-OX-U05-044",
+        "section": "3. 예금의 입금과 지급",
+        "sub_topic": "3-3. 편의지급과 과다지급",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "무통장·무인감 편의지급은 예금주의 종업원에게 지급한 경우에도 면책되며, 과다지급 시 금융회사는 부당이득반환청구는 가능하나 수령자가 반환을 거부하더라도 형사범죄는 성립하지 않는다.",
+        "answer": "X",
+        "trap_type": "면책 확대·형사책임 부정",
+        "correction": {
+          "wrong": "종업원 지급 시에도 면책 / 과다지급 반환 거부 시 형사범죄 미성립",
+          "right": "편의지급은 예금주 본인 지급만 유효(종업원 등 제3자 지급 면책 불가) / 과다지급 반환 거부 시 점유이탈물횡령죄 해당 가능"
+        },
+        "explanation": "편의지급(무통장·무인감 지급)은 예금주 본인에게 지급한 경우만 유효하며 종업원 등 제3자에게 지급한 경우에는 면책될 수 없습니다. 또한 과다지급 시 수령자가 반환을 거부하면 점유이탈물횡령죄에 해당할 수 있습니다.",
+        "key_concept": "편의지급 = 예금주 본인 지급만 유효(제3자 면책 불가) / 과다지급 반환 거부 = 점유이탈물횡령죄 해당 가능."
+      },
+      {
+        "question_id": "DEP-OX-U05-045",
+        "section": "4. 예금의 관리",
+        "sub_topic": "4-1. 상속 개시 시점과 포괄승계",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "상속은 피상속인의 사망 사실이 가족관계등록부에 기재된 시점에 개시되며, 피상속인의 일신전속권을 포함한 모든 권리·의무가 포괄적으로 승계된다.",
+        "answer": "X",
+        "trap_type": "시점 치환·예외 삭제",
+        "correction": {
+          "wrong": "가족관계등록부 기재 시점 개시 / 일신전속권 포함 승계",
+          "right": "사망한 시점에 개시 / 일신전속권을 제외한 재산상 포괄적 권리·의무 승계"
+        },
+        "explanation": "상속은 가족관계등록부 기재 시점이 아니라 피상속인이 '사망한 시점'에 개시되며, 일신전속권을 제외한 피상속인의 재산상 포괄적 권리·의무가 승계됩니다.",
+        "key_concept": "상속 개시 = 사망 시점(등록부 기재 시점 X) / 승계 대상 = 재산상 포괄적 권리·의무(일신전속권 제외)."
+      },
+      {
+        "question_id": "DEP-OX-U05-046",
+        "section": "4. 예금의 관리",
+        "sub_topic": "4-1. 법정상속 순위와 배우자 단독상속",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "피상속인에게 직계비속과 직계존속이 모두 없고 배우자와 형제자매가 생존해 있는 경우 배우자와 형제자매가 공동상속인이 되며, 4순위 상속인은 6촌 이내의 방계혈족이다.",
+        "answer": "X",
+        "trap_type": "상속 순위·촌수 치환",
+        "correction": {
+          "wrong": "배우자와 형제자매 공동상속 / 4순위는 6촌 이내 방계혈족",
+          "right": "1·2순위가 모두 없으면 배우자 단독상속(형제자매는 1·2순위·배우자 모두 없을 때) / 4순위는 4촌 이내 방계혈족"
+        },
+        "explanation": "배우자는 1순위(직계비속) 또는 2순위(직계존속)와 공동상속하며, 1·2순위가 모두 없으면 배우자가 단독상속합니다. 3순위 형제자매는 직계비속·직계존속·배우자가 모두 없을 때 상속하고, 4순위는 4촌 이내 방계혈족입니다(선순위 1인이라도 있으면 후순위 배제).",
+        "key_concept": "1순위 직계비속(+배우자) → 2순위 직계존속(+배우자) → 배우자 단독 → 3순위 형제자매 → 4순위 4촌 이내 방계혈족."
+      },
+      {
+        "question_id": "DEP-OX-U05-047",
+        "section": "4. 예금의 관리",
+        "sub_topic": "4-1. 상속인의 특수 신분관계",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "양자와 친양자는 양부모의 재산을 상속하되 친양자는 친생부모의 재산을 상속할 수 없으며, 태아는 출생한 것으로 간주되고 서자-적모, 적자-계모, 부-가봉자(의붓아들)는 상속인이 아니다.",
+        "answer": "O",
+        "trap_type": "신분관계 확인",
+        "correction": null,
+        "explanation": "양자·친양자는 양부모를 상속하나 친양자는 친생부모와의 친족관계가 종료되어 친생부모 재산을 상속할 수 없습니다. 태아는 상속 순위상 출생한 것으로 보며, 서자-적모, 적자-계모, 부-가봉자(의붓아들)는 상속인이 아닙니다.",
+        "key_concept": "친양자=양부모만 상속(친생부모 X) / 태아=출생 간주 / 서자-적모·적자-계모·부-가봉자=상속인 아님."
+      },
+      {
+        "question_id": "DEP-OX-U05-048",
+        "section": "4. 예금의 관리",
+        "sub_topic": "4-1. 공동상속분과 배우자 5할 가산",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "같은 상속 순위 내에서는 최근친이 선순위(아들이 손자보다 선순위)이며, 배우자는 직계비속 또는 직계존속의 상속분에 5할을 가산(배우자 1.5 : 자녀 1)하여 상속받는다.",
+        "answer": "O",
+        "trap_type": "비율 확인",
+        "correction": null,
+        "explanation": "동순위 내에서는 최근친이 선순위이며, 배우자가 직계비속 또는 직계존속과 공동상속하는 경우 그 상속분의 5할을 가산(1.5 : 1)받습니다.",
+        "key_concept": "동순위 내 최근친 선순위(아들 > 손자) / 배우자 = 직계비속·직계존속 상속분의 5할 가산(1.5 : 1)."
+      },
+      {
+        "question_id": "DEP-OX-U05-049",
+        "section": "4. 예금의 관리",
+        "sub_topic": "4-1. 대습상속과 배우자 재혼",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "상속인이 될 직계비속 또는 형제자매가 상속개시 전에 사망·상속결격·상속권상실선고된 경우 그 배우자가 재혼하여 인척관계가 소멸하였더라도 대습상속권은 그대로 인정된다.",
+        "answer": "X",
+        "trap_type": "예외 삭제",
+        "correction": {
+          "wrong": "배우자가 재혼해 인척관계가 소멸해도 대습상속권 인정",
+          "right": "배우자가 재혼하면 인척관계 소멸로 대습상속 불가"
+        },
+        "explanation": "상속인이 될 직계비속 또는 형제자매가 상속개시 전 사망·상속결격·상속권상실선고된 때 그 직계비속 및 배우자가 갈음하여 대습상속을 받으나, 배우자가 재혼하면 인척관계가 소멸하므로 대습상속이 불가합니다.",
+        "key_concept": "대습상속 = 직계비속·형제자매 사망·결격·상실선고 시 직계비속·배우자 갈음 상속(배우자 재혼 시 불가)."
+      },
+      {
+        "question_id": "DEP-OX-U05-050",
+        "section": "4. 예금의 관리",
+        "sub_topic": "4-1. 공동상속재산 귀속과 우체국 지급 실무",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "예금채권은 가분채권으로 사망과 동시에 법정상속분에 따라 분할 승계된다는 공유설이 통설·법원 실무이므로, 공동상속인 중 1인이 자기 지분만 단독 청구하더라도 우체국은 지급을 거절할 수 없다.",
+        "answer": "X",
+        "trap_type": "실무 예외 삭제 (기출 함정)",
+        "correction": {
+          "wrong": "일부 상속인이 자기 지분만 단독 청구해도 지급 거절 불가",
+          "right": "우체국은 상속재산 분할협의서 또는 공동상속인 전원의 동의 및 인감증명서 제출 전까지 단독 지급 청구 거절 가능(적금 1인 승계도 전원 동의 필요)"
+        },
+        "explanation": "공유설이 통설·법원 실무이지만, 우체국은 상속재산 분할협의서 또는 공동상속인 전원의 동의 및 인감증명서가 제출되기 전까지 일부 상속인의 단독 지급 청구를 거절할 수 있습니다. 또한 적금 적립기간 중 사망 시 공동상속인 1인이 적금계약을 승계하려면 상속인 전원 동의가 필요합니다.",
+        "key_concept": "우체국 상속 지급 실무 = 분할협의서 또는 공동상속인 전원 동의·인감증명서 제출 전까지 단독 청구 거절 가능(적금 1인 승계도 전원 동의)."
+      },
+      {
+        "question_id": "DEP-OX-U05-051",
+        "section": "4. 예금의 관리",
+        "sub_topic": "4-1. 유언상속(포괄·특정유증) 및 검인심판서",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "포괄유증은 적극재산과 소극재산(채무)을 모두 승계하지만 특정유증은 채권적 청구권만 가지며, 공정증서와 법원 검인 구수증서를 제외한 자필·녹음·비밀증서에 의한 유언은 가정법원의 유언검인심판서를 징구한다.",
+        "answer": "O",
+        "trap_type": "유증·서류 확인",
+        "correction": null,
+        "explanation": "포괄유증은 적극·소극재산 모두 승계하고 특정유증은 채권적 청구권만 가집니다(유언집행자·상속인 지급 원칙, 실무상 명의변경 후 수증자 지급). 또한 공정증서·법원 검인 구수증서 외 자필·녹음·비밀증서는 가정법원 유언검인심판서를 징구합니다.",
+        "key_concept": "포괄유증(적극+소극 승계) vs 특정유증(채권적 청구권) / 자필·녹음·비밀증서 = 가정법원 유언검인심판서 징구."
+      },
+      {
+        "question_id": "DEP-OX-U05-052",
+        "section": "4. 예금의 관리",
+        "sub_topic": "4-1. 유류분 비율",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "민법상 유류분은 피상속인의 직계비속과 배우자는 법정상속분의 1/3이며, 피상속인의 직계존속은 법정상속분의 1/2이다.",
+        "answer": "X",
+        "trap_type": "비율 반전",
+        "correction": {
+          "wrong": "직계비속·배우자 1/3 / 직계존속 1/2",
+          "right": "직계비속·배우자 법정상속분의 1/2 / 직계존속 법정상속분의 1/3"
+        },
+        "explanation": "민법상 유류분은 직계비속과 배우자가 법정상속분의 1/2, 직계존속이 법정상속분의 1/3입니다.",
+        "key_concept": "유류분 = 직계비속·배우자 1/2, 직계존속 1/3."
+      },
+      {
+        "question_id": "DEP-OX-U05-053",
+        "section": "4. 예금의 관리",
+        "sub_topic": "4-1. 상속 승인·포기와 법정단순승인",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "상속인은 상속개시 있음을 안 날로부터 3개월 이내에 단순승인·한정승인·상속포기를 할 수 있으며, 상속재산에 대한 처분행위, 기간 도과, 은닉 또는 부정소비 시에는 법정단순승인이 된다.",
+        "answer": "O",
+        "trap_type": "기간·사유 확인",
+        "correction": null,
+        "explanation": "상속개시 있음을 안 날로부터 3개월 이내에 단순승인·한정승인·상속포기가 가능하며, 처분행위·기간 도과·은닉/부정소비 시 법정단순승인으로 간주됩니다.",
+        "key_concept": "상속 승인·포기 = 상속개시 안 날부터 3개월 이내 / 처분·기간 도과·은닉/부정소비 = 법정단순승인."
+      },
+      {
+        "question_id": "DEP-OX-U05-054",
+        "section": "4. 예금의 관리",
+        "sub_topic": "4-1. 상속인 부존재 및 사망 미인지 지급",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "상속인이 부존재하는 경우 상속재산관리인 청산 → 2년간 수색 공고 → 특별연고자 분여 → 국고 귀속 순으로 진행되며, 금융회사가 예금주의 사망 사실을 모르고 선의·무과실로 지급한 경우에는 채권의 준점유자에 대한 변제로 면책된다.",
+        "answer": "O",
+        "trap_type": "절차·기간·면책 확인",
+        "correction": null,
+        "explanation": "상속인 부존재 시 상속재산관리인 청산 후 2년간 수색 공고, 특별연고자 분여를 거쳐 국고에 귀속됩니다. 또한 예금주 사망 사실을 모르고 선의·무과실로 지급한 경우 채권의 준점유자에 대한 변제로 면책됩니다.",
+        "key_concept": "상속인 부존재 = 청산→2년 수색 공고→특별연고자 분여→국고 귀속 / 사망 미인지 선의·무과실 지급 = 준점유자 변제 면책."
+      },
+      {
+        "question_id": "DEP-OX-U05-055",
+        "section": "4. 예금의 관리",
+        "sub_topic": "4-1. 외국인 피상속인의 상속예금 처리",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "외국인 피상속인의 상속은 본국법이 원칙이며, 만기가 도래한 예금은 채권자 불확지 변제공탁으로 처리하고 만기가 미도래한 예금은 공관 확인 및 내국인 보증 후 지급한다.",
+        "answer": "O",
+        "trap_type": "준거법·처리방식 확인",
+        "correction": null,
+        "explanation": "외국인 피상속인의 상속은 본국법이 원칙입니다. 실무상 만기 도래 예금은 채권자 불확지 변제공탁으로, 만기 미도래 예금은 공관 확인 및 내국인 보증 후 지급 처리합니다.",
+        "key_concept": "외국인 피상속인 = 본국법 원칙 / 만기 도래=채권자 불확지 변제공탁, 만기 미도래=공관 확인·내국인 보증 후 지급."
+      },
+      {
+        "question_id": "DEP-OX-U05-056",
+        "section": "4. 예금의 관리",
+        "sub_topic": "4-2. 양도금지특약과 전부명령 예외",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "예금거래기본약관상 양도금지특약이 있는 예금은 특약을 위반한 임의 양도뿐만 아니라 법원의 전부명령에 의한 예금채권 이전도 효력이 없다.",
+        "answer": "X",
+        "trap_type": "예외 삭제",
+        "correction": {
+          "wrong": "법원의 전부명령에 의한 예금채권 이전도 효력이 없음",
+          "right": "특약 위반 임의 양도는 무효이나, 전부명령은 양도금지특약 유무와 무관하게 유효"
+        },
+        "explanation": "예금거래기본약관상 양도는 사전 통지 및 우체국 동의가 필요해 특약 위반 양도는 무효(선의를 주장하기 어려움)이지만, 법원의 전부명령은 양도금지특약 유무와 무관하게 유효합니다.",
+        "key_concept": "양도금지특약 위반 임의 양도 = 무효 / 단, 법원의 전부명령 = 양도금지특약 유무와 무관하게 유효!"
+      },
+      {
+        "question_id": "DEP-OX-U05-057",
+        "section": "4. 예금의 관리",
+        "sub_topic": "4-2. 질권설정 가능 범위 및 승낙",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "입출금이 자유로운 예금은 질권설정이 불가하며, 제3자 질권설정은 우체국의 승낙이 필요하지만 자행 질권설정은 승낙이 불필요하다.",
+        "answer": "O",
+        "trap_type": "규정 확인",
+        "correction": null,
+        "explanation": "입출금이 자유로운 예금은 질권설정이 불가합니다. 제3자 질권설정은 우체국 승낙이 필요하고, 자행 질권설정은 승낙이 불필요합니다.",
+        "key_concept": "입출금 자유 예금 = 질권설정 불가 / 제3자 질권 = 우체국 승낙 필요 / 자행 질권 = 승낙 불요."
+      },
+      {
+        "question_id": "DEP-OX-U05-058",
+        "section": "4. 예금의 관리",
+        "sub_topic": "4-2. 질권자의 직접청구·공탁청구·중도해지권",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "질권이 설정된 예금에서 예금채권만 만기가 도래하고 피담보채권은 미도래한 경우에도 질권자가 예금을 바로 직접 청구할 수 있으며, 반대로 피담보채권만 만기가 도래한 경우에는 질권자가 단독으로 예금을 중도해지할 수 있다.",
+        "answer": "X",
+        "trap_type": "요건 삭제·권한 확대 (기출 함정)",
+        "correction": {
+          "wrong": "예금만 만기 시 바로 직접 청구 가능 / 피담보채권만 만기 시 질권자 단독 중도해지 가능",
+          "right": "둘 다 변제기 도래 시 직접 청구 가능 / 예금만 만기 시 변제금액 공탁 청구 가능(질권은 공탁금 위 존속) / 피담보채권만 만기 시 중도해지권 없음(예금주 동의·위임장 필요)"
+        },
+        "explanation": "질권자의 직접청구는 피담보채권과 질권설정 예금채권 모두 변제기가 도래해야 가능합니다. 예금만 만기 도래 시에는 변제금액 공탁 청구만 가능(질권은 공탁금 위에 존속)하며, 피담보채권만 만기 도래 시 질권자는 예금계약 당사자가 아니므로 중도해지권이 없어 예금주 동의(위임장)가 있어야 중도해지 지급이 가능합니다.",
+        "key_concept": "질권 직접청구 = 둘 다 만기 도래 / 예금만 만기 = 공탁청구만 / 피담보만 만기 = 중도해지권 X(예금주 위임장 필요)."
+      },
+      {
+        "question_id": "DEP-OX-U05-059",
+        "section": "4. 예금의 관리",
+        "sub_topic": "4-3. 압류 효력발생시기와 진술최고서",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "압류결정문이 본점에 송달된 경우 실제 계좌가 개설된 지점에 이첩된 시점에 압류의 효력이 발생하며, 진술최고서가 첨부된 때에는 송달일로부터 2주일 이내에 법원에 진술서를 제출해야 한다.",
+        "answer": "X",
+        "trap_type": "시점·기간 치환",
+        "correction": {
+          "wrong": "지점 이첩 시점 효력 발생 / 진술최고서 송달일로부터 2주일 이내 제출",
+          "right": "제3채무자(우체국) 송달 시(본점 송달 시 본점 접수 시점 기준) 효력 발생 / 진술최고서는 송달일로부터 1주일 이내 제출"
+        },
+        "explanation": "압류의 효력은 결정문이 제3채무자(우체국)에 송달된 때 발생하며 본점 송달 시에는 지점 이첩 시가 아닌 '본점 접수 시점'이 기준입니다. 또한 진술최고서가 첨부된 경우 송달일로부터 '1주일 이내'에 법원에 진술서를 제출해야 합니다.",
+        "key_concept": "압류 효력 = 제3채무자 송달 시(본점 접수 기준, 지점 이첩 X) / 진술최고서 = 송달일로부터 1주일 이내 제출."
+      },
+      {
+        "question_id": "DEP-OX-U05-060",
+        "section": "4. 예금의 관리",
+        "sub_topic": "4-3. 압류 시 예금계좌의 특정",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "압류 대상이 단일 계좌이거나 여러 계좌라도 집행채권 총액 ≥ 예금총액이면 유효하며, 집행채권 총액 < 예금총액이면 특정 불가로 원칙적 무효이나 '계약일 오래된 순' 등 특정 기준이 기재되어 있으면 유효하다.",
+        "answer": "O",
+        "trap_type": "부등호·예외 확인",
+        "correction": null,
+        "explanation": "단일 계좌이거나 여러 계좌라도 집행채권 총액이 예금총액 이상이면 유효합니다. 집행채권 총액이 예금총액보다 작으면 특정 불가로 원칙적 무효이나 '계약일 오래된 순' 등 특정 기준이 기재된 경우 유효합니다.",
+        "key_concept": "계좌 특정: 집행채권 ≥ 예금총액(유효) / 집행채권 < 예금총액(원칙 무효, 단 '계약일 오래된 순' 등 기준 기재 시 유효)."
+      },
+      {
+        "question_id": "DEP-OX-U05-061",
+        "section": "4. 예금의 관리",
+        "sub_topic": "4-3. 추심명령 vs 전부명령 비교",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "추심명령과 전부명령은 모두 예금채권을 압류채권자에게 이전시키는 효력이 있으므로, 추심명령에 따라 지급할 때에도 전부명령과 마찬가지로 법원이 발급한 확정증명원을 반드시 확인해야 한다.",
+        "answer": "X",
+        "trap_type": "효력·절차 혼동 (기출 함정)",
+        "correction": {
+          "wrong": "추심명령도 채권 이전 효력 / 추심명령 지급 시에도 확정증명원 반드시 확인",
+          "right": "추심명령 = 추심권만 부여(채권 이전 X)·송달 즉시 효력·확정 여부 확인 불요 / 전부명령 = 채권 이전(채무 변제효)·확정 시 효력(송달 시점 소급)·확정증명원 반드시 확인"
+        },
+        "explanation": "추심명령은 압류채권자에게 직접 추심권만 부여(채권 이전 X)하며 제3채무자 송달 시 즉시 효력이 발생해 확정 여부 확인이 불필요합니다. 반면 전부명령은 예금채권을 이전(채무 변제효)시키며 즉시항고가 허용되어 확정되어야 효력이 발생(확정 시 송달 시점에 소급)하므로 법원 발급 확정증명원을 반드시 확인해야 합니다.",
+        "key_concept": "추심명령(채권 이전 X·송달 즉시·확정증명원 불요) vs 전부명령(채권 이전·확정 시 효력·확정증명원 필수)."
+      },
+      {
+        "question_id": "DEP-OX-U05-062",
+        "section": "4. 예금의 관리",
+        "sub_topic": "4-3. 체납처분압류(국세징수법)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "국세징수법에 따른 체납처분압류는 압류통지서가 송달된 때 효력이 발생하며, 지급금지·처분금지 효력뿐만 아니라 추심권 효력까지 포함하는(압류와 추심을 합한) 성격을 가진다.",
+        "answer": "O",
+        "trap_type": "효력 확인",
+        "correction": null,
+        "explanation": "국세징수법상 체납처분압류는 압류통지서 송달 시 효력이 발생하며, 지급금지·처분금지에 더해 추심권 효력까지 포함하는(압류+추심을 합한) 성격을 가집니다.",
+        "key_concept": "체납처분압류(국세징수법) = 압류통지서 송달 시 효력 + 지급·처분금지 및 추심권 효력 포함(압류+추심)."
+      },
+      {
+        "question_id": "DEP-OX-U05-063",
+        "section": "4. 예금의 관리",
+        "sub_topic": "4-4. 우체국예금 휴면예금(최고 대상) 경과 기간",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "우체국예금도 일반 금융기관의 상사채권과 동일하게 5년이 경과하면 휴면예금(최고 대상)이 되며, 지급증서 발행 예금은 1년이 경과하면 최고 대상이 된다.",
+        "answer": "X",
+        "trap_type": "기간 치환",
+        "correction": {
+          "wrong": "우체국예금 5년 경과 / 지급증서 발행 예금 1년 경과",
+          "right": "특별법(우체국예금·보험법 제24조) 우선 적용 → 입출금 자유 예금(최종거래일로부터 10년), 거치식·적립식 예금(만기일 또는 최종거래일로부터 10년), 지급증서 발행 예금 3년"
+        },
+        "explanation": "일반 금융기관 예금 소멸시효는 5년이나, 우체국예금은 우체국예금·보험에 관한 법률 제24조의 특별법 우선 원칙에 따라 입출금 자유 예금(최종거래일로부터 10년), 거치식·적립식 예금(만기일 또는 최종거래일로부터 10년), 지급증서 발행 예금(3년) 경과 시 휴면예금(최고 대상)이 됩니다.",
+        "key_concept": "우체국예금 휴면예금(특별법 우선): 입출금 자유·거치식·적립식 = 10년 / 지급증서 발행 예금 = 3년 (일반 금융기관 5년)."
+      },
+      {
+        "question_id": "DEP-OX-U05-064",
+        "section": "4. 예금의 관리",
+        "sub_topic": "4-4. 휴면예금 최고·국고귀속 및 국고귀속예금 지원",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "우체국예금 10년 경과 시(상반기 경과→당해 10월 말, 하반기 경과→다음해 4월 말까지) 잔액 1만 원 이상은 등기우편으로 최고하고 최고 후 2개월 내 청구가 없으면 지급청구권이 소멸하여 국고에 귀속되나, 법 제24조의2에 따라 의식불명·사망으로 인한 상속인 미인지 등 정당한 사유가 있는 경우 청구 시 국고 귀속된 금액 한도에서 지급할 수 있다.",
+        "answer": "O",
+        "trap_type": "기간·기준·예외 확인",
+        "correction": null,
+        "explanation": "10년 경과 시 상반기 경과는 당해 10월 말까지, 하반기 경과는 다음해 4월 말까지 잔액 1만 원 이상 등기우편으로 최고하며, 최고 후 2개월 내 청구 없으면 지급청구권 소멸 및 국고 귀속됩니다. 다만 법 제24조의2에 따라 의식불명, 사망으로 인한 상속인 미인지 등 정당한 사유가 있으면 국고 귀속 금액 한도에서 지급 가능합니다.",
+        "key_concept": "상반기→10월 말 / 하반기→다음해 4월 말, 1만 원↑ 등기우편 최고 → 2개월 내 미청구 시 국고귀속(법 제24조의2 정당한 사유 시 한도 내 지급)."
+      }
+    ];
+    /* ===================== [데이터 영역 끝] ===================== */
+
+    (function () {
+      const THEME_KEY = "dep_quiz_theme_pref";
+
+      const state = {
+        mode: "all", // "all" | "wrong"
+        currentIndex: 0,
+        allAnswers: {}, // question_id -> "O" | "X"
+        wrongAnswers: {}, // question_id -> "O" | "X"
+        wrongIds: loadWrongIds(),
+        wrongSessionIds: [],
+        allTimes: {}, // question_id -> elapsed seconds
+        wrongTimes: {}, // question_id -> elapsed seconds
+        showSummary: false,
+        questionStartAt: Date.now(),
+        timerHandle: null,
+        removedOnThisRetry: {}
+      };
+
+      const el = {
+        appTitle: document.getElementById("appTitle"),
+        appSubtitle: document.getElementById("appSubtitle"),
+        themeToggle: document.getElementById("themeToggle"),
+        tabAll: document.getElementById("tabAll"),
+        tabWrong: document.getElementById("tabWrong"),
+        allCount: document.getElementById("allCount"),
+        wrongCount: document.getElementById("wrongCount"),
+        progressFill: document.getElementById("progressFill"),
+        mainContent: document.getElementById("mainContent"),
+        bottomNav: document.getElementById("bottomNav"),
+        prevBtn: document.getElementById("prevBtn"),
+        nextBtn: document.getElementById("nextBtn"),
+        jumpBtn: document.getElementById("jumpBtn"),
+        sheetBackdrop: document.getElementById("sheetBackdrop"),
+        closeSheetBtn: document.getElementById("closeSheetBtn"),
+        qGrid: document.getElementById("qGrid")
+      };
+
+      function loadWrongIds() {
+        try {
+          const raw = localStorage.getItem(QUIZ_META.storageKey);
+          const parsed = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(parsed)) return [];
+          const validIds = new Set(questions.map(q => q.question_id));
+          return parsed.filter((id, idx) => validIds.has(id) && parsed.indexOf(id) === idx);
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveWrongIds() {
+        try {
+          localStorage.setItem(QUIZ_META.storageKey, JSON.stringify(state.wrongIds));
+        } catch (e) {
+          // private mode 등 localStorage 제한 시 무시
+        }
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        el.themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch (e) {}
+      }
+
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(THEME_KEY);
+        } catch (e) {}
+        if (saved === "dark" || saved === "light") {
+          applyTheme(saved);
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          applyTheme(prefersDark ? "dark" : "light");
+        }
+      }
+
+      function getQuestionById(id) {
+        return questions.find(q => q.question_id === id);
+      }
+
+      function getActiveList() {
+        if (state.mode === "all") return questions;
+        return state.wrongSessionIds.map(getQuestionById).filter(Boolean);
+      }
+
+      function getAnswerMap() {
+        return state.mode === "all" ? state.allAnswers : state.wrongAnswers;
+      }
+
+      function getTimeMap() {
+        return state.mode === "all" ? state.allTimes : state.wrongTimes;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatSeconds(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        if (m === 0) return `${r}초`;
+        return `${m}분 ${String(r).padStart(2, "0")}초`;
+      }
+
+      function difficultyClass(diff) {
+        if (diff === "상") return "diff-high";
+        if (diff === "하") return "diff-low";
+        return "diff-mid";
+      }
+
+      function stopTimer() {
+        if (state.timerHandle) {
+          clearInterval(state.timerHandle);
+          state.timerHandle = null;
+        }
+      }
+
+      function startTimerForCurrent() {
+        stopTimer();
+        const list = getActiveList();
+        if (state.showSummary || list.length === 0) return;
+        const q = list[state.currentIndex];
+        if (!q) return;
+        const answers = getAnswerMap();
+        if (answers[q.question_id] !== undefined) return;
+
+        state.questionStartAt = Date.now();
+        state.timerHandle = setInterval(() => {
+          const pill = document.getElementById("timerPill");
+          if (!pill) return;
+          const elapsed = Math.floor((Date.now() - state.questionStartAt) / 1000);
+          pill.textContent = `⏱ ${elapsed}초 / 목표 ${q.target_time_sec}초`;
+          pill.classList.toggle("over", elapsed > q.target_time_sec);
+        }, 500);
+      }
+
+      function updateHeaderCounts() {
+        el.allCount.textContent = questions.length;
+        el.wrongCount.textContent = state.wrongIds.length;
+        el.tabAll.classList.toggle("active", state.mode === "all");
+        el.tabAll.setAttribute("aria-selected", String(state.mode === "all"));
+        el.tabWrong.classList.toggle("active", state.mode === "wrong");
+        el.tabWrong.setAttribute("aria-selected", String(state.mode === "wrong"));
+
+        const list = getActiveList();
+        const answers = getAnswerMap();
+        const answeredCount = list.filter(q => answers[q.question_id] !== undefined).length;
+        const pct = list.length === 0 ? 0 : Math.round((answeredCount / list.length) * 100);
+        el.progressFill.style.width = `${pct}%`;
+      }
+
+      function renderExplanationHtml(q, selectedVal) {
+        const isCorrect = selectedVal === q.answer;
+        const isSaved = state.wrongIds.includes(q.question_id);
+        const autoRemoved = state.mode === "wrong" && isCorrect && state.removedOnThisRetry[q.question_id];
+        const answerLabel = q.answer === "O" ? "O (맞다)" : "X (틀리다)";
+
+        let bannerText = isCorrect
+          ? `정답입니다! · 정답 ${answerLabel}`
+          : `오답입니다 · 정답은 ${answerLabel}`;
+        if (autoRemoved && !isSaved) {
+          bannerText = `정답! 오답노트에서 자동 제거됨 · 정답 ${answerLabel}`;
+        } else if (!isCorrect && state.mode === "all" && isSaved) {
+          bannerText = `오답 (오답노트 자동 저장됨) · 정답 ${answerLabel}`;
+        }
+
+        const bookmarkLabel = isSaved ? "오답노트 빼기" : "오답노트 담기";
+
+        const correctionHtml = (q.answer === "X" && q.correction)
+          ? `
+            <div class="correction-box">
+              <span class="correction-label">틀린 키워드 교정 · ${escapeHtml(q.trap_type)}</span>
+              <div class="correction-row">
+                <div class="corr-item">
+                  <span class="corr-tag bad">오답</span>
+                  <span class="corr-text-bad">${escapeHtml(q.correction.wrong)}</span>
+                </div>
+                <div class="corr-item">
+                  <span class="corr-tag good">교정</span>
+                  <span class="corr-text-good">${escapeHtml(q.correction.right)}</span>
+                </div>
+              </div>
+            </div>
+          `
+          : "";
+
+        return `
+          <section class="explanation-box" aria-live="polite">
+            <div class="result-banner ${isCorrect ? "correct" : "wrong"}">
+              <span>${escapeHtml(bannerText)}</span>
+              <button type="button" class="bookmark-btn ${isSaved ? "saved" : ""}" id="toggleWrongBtn">
+                ${isSaved ? "★ " : "☆ "}${bookmarkLabel}
+              </button>
+            </div>
+            ${correctionHtml}
+            <h3 class="exp-section-title">상세 해설</h3>
+            <div class="exp-body ${q.answer === "O" ? "is-ok" : "is-no"}">${escapeHtml(q.explanation)}</div>
+            <div class="key-concept-box">
+              <div class="key-concept-title">핵심 한 줄 요약</div>
+              ${escapeHtml(q.key_concept)}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderSummary() {
+        stopTimer();
+        const list = getActiveList();
+        const answers = getAnswerMap();
+        const times = getTimeMap();
+
+        let correctCount = 0;
+        let answeredCount = 0;
+        let totalTime = 0;
+
+        list.forEach(q => {
+          const sel = answers[q.question_id];
+          if (sel !== undefined) {
+            answeredCount += 1;
+            if (sel === q.answer) correctCount += 1;
+          }
+          if (times[q.question_id] !== undefined) {
+            totalTime += times[q.question_id];
+          }
+        });
+
+        const wrongNow = answeredCount - correctCount;
+        const rate = list.length > 0 ? Math.round((correctCount / list.length) * 100) : 0;
+        const modeTitle = state.mode === "all"
+          ? `전체 ${questions.length}문항 풀이 완료!`
+          : "오답노트 재풀이 완료!";
+
+        el.mainContent.innerHTML = `
+          <div class="state-card">
+            <div class="state-emoji">${rate >= 80 ? "🎉" : rate >= 50 ? "💪" : "📚"}</div>
+            <h2 class="state-title">${modeTitle}</h2>
+            <p class="state-desc">
+              ${answeredCount < list.length
+                ? `총 ${list.length}문항 중 ${answeredCount}문항을 풀었습니다. 미풀이 문항도 확인해 보세요.`
+                : `수고하셨습니다! 아래 성적과 오답노트를 확인하고 틀린 지문을 집중 복습하세요.`}
+              <br/>총 소요 시간: <strong>${formatSeconds(totalTime)}</strong>
+            </p>
+            <div class="stat-grid">
+              <div class="stat-item">
+                <div class="stat-value ok-val">${correctCount}/${list.length}</div>
+                <div class="stat-label">정답 수</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">${rate}%</div>
+                <div class="stat-label">정답률</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value wrong-val">${state.wrongIds.length}</div>
+                <div class="stat-label">오답노트</div>
+              </div>
+            </div>
+            <div class="btn-stack">
+              ${state.wrongIds.length > 0
+                ? `<button type="button" class="primary-btn" id="retryWrongFromSummary">틀린 문제만 다시 풀기 (${state.wrongIds.length}문항)</button>`
+                : ""}
+              <button type="button" class="secondary-btn" id="restartModeBtn">
+                ${state.mode === "all" ? "전체 문제 처음부터 다시 풀기" : "전체 풀기 탭으로 돌아가기"}
+              </button>
+              ${wrongNow === 0 && answeredCount === list.length && state.mode === "wrong"
+                ? `<div style="font-size: 13px; color: var(--correct); font-weight: 700; margin-top: 4px;">이번 재풀이에서 모든 문제를 맞혔습니다!</div>`
+                : ""}
+            </div>
+          </div>
+        `;
+
+        el.bottomNav.classList.add("hidden");
+
+        const retryBtn = document.getElementById("retryWrongFromSummary");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", () => switchMode("wrong"));
+        }
+        document.getElementById("restartModeBtn").addEventListener("click", () => {
+          if (state.mode === "all") {
+            state.allAnswers = {};
+            state.allTimes = {};
+            state.currentIndex = 0;
+            state.showSummary = false;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            switchMode("all");
+          }
+        });
+      }
+
+      function renderEmptyWrongState() {
+        stopTimer();
+        el.bottomNav.classList.add("hidden");
+        el.mainContent.innerHTML = `
+          <div class="state-card">
+            <div class="state-emoji">✨</div>
+            <h2 class="state-title">저장된 오답이 없습니다</h2>
+            <p class="state-desc">
+              [전체 풀기] 탭에서 O/X 문제를 풀고 틀리면 자동으로 이 오답노트에 저장됩니다.<br/>
+              맞힌 문제도 해설 화면의 <strong>☆ 오답노트 담기</strong> 버튼으로 직접 추가할 수 있습니다.
+            </p>
+            <button type="button" class="primary-btn" id="goAllBtn">전체 문제 풀러 가기</button>
+          </div>
+        `;
+        document.getElementById("goAllBtn").addEventListener("click", () => switchMode("all"));
+      }
+
+      function renderOxButton(val, label, q, selectedVal, isAnswered) {
+        let cls = `ox-btn ${val === "O" ? "ox-o" : "ox-x"}`;
+        let badge = "";
+        if (isAnswered) {
+          if (val === q.answer) {
+            cls += " is-correct";
+            badge = `<span class="ox-badge">✓ 정답</span>`;
+          } else if (val === selectedVal) {
+            cls += " is-wrong";
+            badge = `<span class="ox-badge">✕ 내 선택</span>`;
+          } else {
+            cls += " is-dimmed";
+          }
+        }
+        return `
+          <button type="button" class="${cls}" data-choice="${val}" ${isAnswered ? "disabled" : ""}>
+            ${badge}
+            <span class="ox-symbol">${val}</span>
+            <span class="ox-label">${label}</span>
+          </button>
+        `;
+      }
+
+      function render() {
+        updateHeaderCounts();
+
+        if (state.showSummary) {
+          renderSummary();
+          return;
+        }
+
+        const list = getActiveList();
+        if (state.mode === "wrong" && list.length === 0) {
+          renderEmptyWrongState();
+          return;
+        }
+
+        el.bottomNav.classList.remove("hidden");
+
+        if (state.currentIndex >= list.length) {
+          state.currentIndex = Math.max(0, list.length - 1);
+        }
+
+        const q = list[state.currentIndex];
+        const answers = getAnswerMap();
+        const times = getTimeMap();
+        const selectedVal = answers[q.question_id];
+        const isAnswered = selectedVal !== undefined;
+        const savedElapsed = times[q.question_id];
+
+        const wrongToolbarHtml = state.mode === "wrong"
+          ? `
+            <div class="wrong-toolbar">
+              <span>오답 재풀이 모드 · 현재 저장 ${state.wrongIds.length}문항</span>
+              <button type="button" class="text-action-btn" id="clearWrongAllBtn">오답 전체 비우기</button>
+            </div>
+          `
+          : "";
+
+        const timerText = isAnswered
+          ? `⏱ ${savedElapsed !== undefined ? savedElapsed : 0}초 / 목표 ${q.target_time_sec}초`
+          : `⏱ 0초 / 목표 ${q.target_time_sec}초`;
+        const timerOver = isAnswered && savedElapsed > q.target_time_sec;
+
+        el.mainContent.innerHTML = `
+          ${wrongToolbarHtml}
+          <article class="card">
+            <div class="meta-row">
+              <div class="chip-group">
+                <span class="chip type">${escapeHtml(q.section)}</span>
+                <span class="chip ${difficultyClass(q.difficulty)}">난이도 ${escapeHtml(q.difficulty)}</span>
+              </div>
+              <span class="timer-pill ${timerOver ? "over" : ""}" id="timerPill">${timerText}</span>
+            </div>
+            <div class="q-number-line">
+              <span class="q-index-label">Q${String(state.currentIndex + 1).padStart(2, "0")} · ${escapeHtml(q.question_id)}</span>
+              <span class="q-subtopic">${escapeHtml(q.sub_topic)}</span>
+            </div>
+            <p class="stem">${escapeHtml(q.stem)}</p>
+            <div class="ox-choices" role="group" aria-label="O/X 정답 선택">
+              ${renderOxButton("O", "맞다", q, selectedVal, isAnswered)}
+              ${renderOxButton("X", "틀리다", q, selectedVal, isAnswered)}
+            </div>
+          </article>
+          ${isAnswered ? renderExplanationHtml(q, selectedVal) : ""}
+        `;
+
+        el.prevBtn.disabled = state.currentIndex === 0;
+        el.jumpBtn.textContent = `${state.currentIndex + 1} / ${list.length}`;
+        el.nextBtn.textContent = state.currentIndex === list.length - 1 ? "결과 보기" : "다음 →";
+
+        el.mainContent.querySelectorAll(".ox-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-choice");
+            handleAnswer(q, val);
+          });
+        });
+
+        const toggleBtn = document.getElementById("toggleWrongBtn");
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            const exists = state.wrongIds.includes(q.question_id);
+            if (exists) {
+              state.wrongIds = state.wrongIds.filter(id => id !== q.question_id);
+            } else {
+              state.wrongIds = [...state.wrongIds, q.question_id];
+            }
+            saveWrongIds();
+            render();
+          });
+        }
+
+        const clearBtn = document.getElementById("clearWrongAllBtn");
+        if (clearBtn) {
+          clearBtn.addEventListener("click", () => {
+            if (!confirm("저장된 오답노트를 모두 비울까요?")) return;
+            state.wrongIds = [];
+            state.wrongSessionIds = [];
+            state.wrongAnswers = {};
+            state.wrongTimes = {};
+            state.removedOnThisRetry = {};
+            state.currentIndex = 0;
+            saveWrongIds();
+            render();
+          });
+        }
+
+        if (!isAnswered) {
+          startTimerForCurrent();
+        } else {
+          stopTimer();
+        }
+      }
+
+      function handleAnswer(q, selectedVal) {
+        const answers = getAnswerMap();
+        if (answers[q.question_id] !== undefined) return;
+
+        const times = getTimeMap();
+        const elapsed = Math.max(1, Math.round((Date.now() - state.questionStartAt) / 1000));
+        times[q.question_id] = elapsed;
+        answers[q.question_id] = selectedVal;
+        stopTimer();
+
+        const isCorrect = selectedVal === q.answer;
+        if (!isCorrect) {
+          if (!state.wrongIds.includes(q.question_id)) {
+            state.wrongIds = [...state.wrongIds, q.question_id];
+            saveWrongIds();
+          }
+          delete state.removedOnThisRetry[q.question_id];
+        } else if (state.mode === "wrong" && state.wrongIds.includes(q.question_id)) {
+          state.wrongIds = state.wrongIds.filter(id => id !== q.question_id);
+          state.removedOnThisRetry[q.question_id] = true;
+          saveWrongIds();
+        }
+
+        render();
+      }
+
+      function switchMode(newMode) {
+        stopTimer();
+        state.mode = newMode;
+        state.currentIndex = 0;
+        state.showSummary = false;
+
+        if (newMode === "wrong") {
+          state.wrongSessionIds = [...state.wrongIds];
+          state.wrongAnswers = {};
+          state.wrongTimes = {};
+          state.removedOnThisRetry = {};
+        }
+
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function openSheet() {
+        const list = getActiveList();
+        if (list.length === 0) return;
+        const answers = getAnswerMap();
+
+        el.qGrid.innerHTML = list.map((q, idx) => {
+          const sel = answers[q.question_id];
+          let cls = "q-cell";
+          if (idx === state.currentIndex && !state.showSummary) cls += " current";
+          if (sel !== undefined) {
+            cls += sel === q.answer ? " correct" : " wrong";
+          }
+          if (state.wrongIds.includes(q.question_id)) cls += " saved";
+          return `<button type="button" class="${cls}" data-jump="${idx}">${idx + 1}</button>`;
+        }).join("");
+
+        el.qGrid.querySelectorAll(".q-cell").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.currentIndex = Number(btn.getAttribute("data-jump"));
+            state.showSummary = false;
+            closeSheet();
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+
+        el.sheetBackdrop.classList.add("open");
+      }
+
+      function closeSheet() {
+        el.sheetBackdrop.classList.remove("open");
+      }
+
+      el.appTitle.textContent = QUIZ_META.title;
+      el.appSubtitle.textContent = QUIZ_META.subtitle;
+      document.title = `${QUIZ_META.title} · 전 범위 ${questions.length}제`;
+
+      el.themeToggle.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      el.tabAll.addEventListener("click", () => switchMode("all"));
+      el.tabWrong.addEventListener("click", () => switchMode("wrong"));
+
+      el.prevBtn.addEventListener("click", () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex -= 1;
+          state.showSummary = false;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      el.nextBtn.addEventListener("click", () => {
+        const list = getActiveList();
+        if (state.currentIndex < list.length - 1) {
+          state.currentIndex += 1;
+          state.showSummary = false;
+        } else {
+          state.showSummary = true;
+        }
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      el.jumpBtn.addEventListener("click", openSheet);
+      el.closeSheetBtn.addEventListener("click", closeSheet);
+      el.sheetBackdrop.addEventListener("click", (e) => {
+        if (e.target === el.sheetBackdrop) closeSheet();
+      });
+
+      initTheme();
+      render();
+    })();
+  </script>
+</body>
+</html>

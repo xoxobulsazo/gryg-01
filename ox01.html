@@ -1,0 +1,2431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="예금일반 O/X" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>예금일반 제1편 제1장 · 전범위 O/X 62제</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-muted: #f0f3f8;
+      --surface-accent: #eef4ff;
+      --text: #161b26;
+      --text-secondary: #525d73;
+      --text-muted: #768299;
+      --border: #dfe5f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #e8f0fe;
+      --correct: #0f9d58;
+      --correct-bg: #e7f6ee;
+      --correct-border: #34a853;
+      --wrong: #dc2626;
+      --wrong-bg: #fdecec;
+      --wrong-border: #ef4444;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #f59e0b;
+      --ox-o: #2563eb;
+      --ox-o-soft: #eef4ff;
+      --ox-x: #e11d48;
+      --ox-x-soft: #fff1f2;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --header-bg: rgba(244, 246, 250, 0.92);
+      --footer-bg: rgba(255, 255, 255, 0.95);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0e1117;
+      --surface: #171c26;
+      --surface-muted: #1f2633;
+      --surface-accent: #1a263f;
+      --text: #eef2f9;
+      --text-secondary: #b4bfd3;
+      --text-muted: #8895ad;
+      --border: #2a3344;
+      --primary: #4f8cff;
+      --primary-hover: #6da0ff;
+      --primary-soft: #1b2c4e;
+      --correct: #34d399;
+      --correct-bg: #0f2c22;
+      --correct-border: #10b981;
+      --wrong: #f87171;
+      --wrong-bg: #321619;
+      --wrong-border: #ef4444;
+      --amber: #fbbf24;
+      --amber-bg: #31250e;
+      --amber-border: #d97706;
+      --ox-o: #60a5fa;
+      --ox-o-soft: #172540;
+      --ox-x: #fb7185;
+      --ox-x-soft: #311720;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      --header-bg: rgba(14, 17, 23, 0.92);
+      --footer-bg: rgba(23, 28, 38, 0.96);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--bg);
+    }
+
+    /* Sticky Top Header & Tabs */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 16px 12px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-muted);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      min-height: 40px;
+      padding: 6px 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-count {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tab-btn.wrong-tab .tab-count {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+    }
+
+    .progress-track {
+      height: 5px;
+      background: var(--surface-muted);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Main Scroll Area */
+    .content {
+      flex: 1;
+      padding: 14px 16px calc(112px + env(safe-area-inset-bottom));
+    }
+
+    .wrong-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--wrong-bg);
+      border: 1px solid var(--wrong-border);
+      font-size: 13px;
+      color: var(--wrong);
+      font-weight: 600;
+    }
+
+    .text-action-btn {
+      border: 1px solid currentColor;
+      background: var(--surface);
+      color: var(--wrong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .chip.type {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+    }
+
+    .chip.diff-high {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border-color: transparent;
+    }
+
+    .chip.diff-mid {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: transparent;
+    }
+
+    .chip.diff-low {
+      background: var(--correct-bg);
+      color: var(--correct);
+      border-color: transparent;
+    }
+
+    .timer-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      background: var(--surface-muted);
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .timer-pill.over {
+      color: var(--wrong);
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .q-number-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-index-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .q-subtopic {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .statement-box {
+      padding: 16px 15px;
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+
+    .statement {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -0.015em;
+      margin: 0;
+      word-break: keep-all;
+    }
+
+    /* Big Thumb-Friendly O / X Buttons */
+    .ox-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .ox-btn {
+      position: relative;
+      width: 100%;
+      min-height: 118px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .ox-btn.opt-o:not(:disabled) {
+      border-color: var(--border);
+    }
+
+    .ox-btn.opt-o:active:not(:disabled) {
+      transform: scale(0.965);
+      background: var(--ox-o-soft);
+      border-color: var(--ox-o);
+    }
+
+    .ox-btn.opt-x:active:not(:disabled) {
+      transform: scale(0.965);
+      background: var(--ox-x-soft);
+      border-color: var(--ox-x);
+    }
+
+    .ox-symbol {
+      font-size: 40px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .ox-btn.opt-o .ox-symbol {
+      color: var(--ox-o);
+    }
+
+    .ox-btn.opt-x .ox-symbol {
+      color: var(--ox-x);
+    }
+
+    .ox-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .ox-badge {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .ox-btn.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .ox-btn.is-correct .ox-symbol,
+    .ox-btn.is-correct .ox-label {
+      color: var(--correct);
+    }
+
+    .ox-btn.is-correct .ox-badge {
+      background: var(--correct);
+      color: #ffffff;
+    }
+
+    .ox-btn.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .ox-btn.is-wrong .ox-symbol,
+    .ox-btn.is-wrong .ox-label {
+      color: var(--wrong);
+    }
+
+    .ox-btn.is-wrong .ox-badge {
+      background: var(--wrong);
+      color: #ffffff;
+    }
+
+    .ox-btn.is-dimmed {
+      opacity: 0.52;
+    }
+
+    .ox-btn:disabled {
+      cursor: default;
+    }
+
+    /* Explanation Card */
+    .explanation-box {
+      margin-top: 16px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .result-banner.correct {
+      background: var(--correct-bg);
+      color: var(--correct);
+      border: 1px solid var(--correct-border);
+    }
+
+    .result-banner.wrong {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border: 1px solid var(--wrong-border);
+    }
+
+    .bookmark-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .bookmark-btn.saved {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border-color: var(--wrong-border);
+    }
+
+    .correction-box {
+      padding: 12px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .correction-title {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--amber);
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+
+    .corr-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .corr-row + .corr-row {
+      margin-top: 6px;
+    }
+
+    .corr-badge {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-top: 2px;
+    }
+
+    .corr-badge.bad {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border: 1px solid var(--wrong-border);
+    }
+
+    .corr-badge.ok {
+      background: var(--correct-bg);
+      color: var(--correct);
+      border: 1px solid var(--correct-border);
+    }
+
+    .corr-wrong {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+    }
+
+    .corr-right {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .exp-section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      margin: 0 0 8px;
+    }
+
+    .exp-line {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .exp-line.is-ok {
+      border-left: 3px solid var(--correct);
+    }
+
+    .exp-line.is-no {
+      border-left: 3px solid var(--wrong);
+    }
+
+    .key-concept-box {
+      margin-top: 12px;
+      padding: 12px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      font-size: 14px;
+      line-height: 1.58;
+      word-break: keep-all;
+    }
+
+    .key-concept-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    /* Empty & Summary States */
+    .state-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .state-emoji {
+      font-size: 40px;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .state-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .state-desc {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin: 0 0 20px;
+      word-break: keep-all;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .stat-item {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 8px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .stat-value.wrong-val {
+      color: var(--wrong);
+    }
+
+    .stat-value.ok-val {
+      color: var(--correct);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .primary-btn, .secondary-btn {
+      width: 100%;
+      min-height: 52px;
+      border-radius: var(--radius-md);
+      font-size: 15.5px;
+      font-weight: 800;
+      border: none;
+      padding: 12px 16px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.985);
+      background: var(--primary-hover);
+    }
+
+    .secondary-btn {
+      background: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .secondary-btn:active {
+      transform: scale(0.985);
+    }
+
+    /* Sticky Bottom Navigation Bar (iOS Safari Safe Area) */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 520px;
+      z-index: 25;
+      background: var(--footer-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 12px;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .nav-btn.next {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .nav-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .jump-trigger {
+      min-height: 48px;
+      min-width: 88px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      padding: 0 12px;
+    }
+
+    /* Jump Drawer Modal */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 75dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .sheet-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .sheet-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .q-cell {
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      position: relative;
+    }
+
+    .q-cell.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .q-cell.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+    }
+
+    .q-cell.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+    }
+
+    .q-cell.saved::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--wrong);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="header-row">
+        <div class="brand">
+          <div class="brand-title" id="appTitle">예금일반 제1편 제1장 · O/X</div>
+          <div class="brand-sub" id="appSubtitle">금융경제 일반 전범위 정복 62제</div>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="화면 테마 전환">🌙</button>
+      </div>
+      <div class="segmented" role="tablist" aria-label="학습 모드 선택">
+        <button type="button" class="tab-btn active" id="tabAll" role="tab" aria-selected="true">
+          <span>전체 풀기</span>
+          <span class="tab-count" id="allCount">62</span>
+        </button>
+        <button type="button" class="tab-btn wrong-tab" id="tabWrong" role="tab" aria-selected="false">
+          <span>틀린 문제만 다시 풀기</span>
+          <span class="tab-count" id="wrongCount">0</span>
+        </button>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </header>
+
+    <main class="content" id="mainContent"></main>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="문항 이동">
+      <button type="button" class="nav-btn" id="prevBtn">← 이전</button>
+      <button type="button" class="jump-trigger" id="jumpBtn" aria-label="문항 목록 열기">1 / 62</button>
+      <button type="button" class="nav-btn next" id="nextBtn">다음 →</button>
+    </nav>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet">
+      <div class="sheet-header">
+        <div class="sheet-title" id="sheetTitle">문항 한눈에 보기</div>
+        <button type="button" class="icon-btn" id="closeSheetBtn" aria-label="닫기">✕</button>
+      </div>
+      <div class="sheet-legend">
+        <span><span class="legend-dot" style="background: var(--correct);"></span>정답</span>
+        <span><span class="legend-dot" style="background: var(--wrong);"></span>오답</span>
+        <span><span class="legend-dot" style="background: var(--surface-muted); border: 1px solid var(--border);"></span>미풀이</span>
+        <span><span class="legend-dot" style="background: var(--wrong); border-radius: 999px;"></span>오답노트 저장</span>
+      </div>
+      <div class="q-grid" id="qGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       [세트 메타 정보 & O/X 문제 데이터 영역]
+       근거 문서: docs/notes/01_예금제1편제1장.md (전범위 누락 방지 62제, O 31 / X 31)
+       ========================================================================= */
+    const QUIZ_META = {
+      setId: "ox_u1_01",
+      title: "예금일반 제1편 제1장 · O/X",
+      subtitle: "금융경제 일반 전범위 62제 (근거: 01_예금제1편제1장.md)",
+      storageKey: "dep_ox_wrong_u1_01"
+    };
+
+    const questions = [
+      {
+        "question_id": "DEP-OX-U01-001",
+        "section": "1-1. 국민경제의 순환",
+        "sub_topic": "경제주체의 역할",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "국민경제의 주체 중 가계는 재화·용역을 생산하는 주체이며, 기업은 노동·자본·토지 등의 생산요소를 공급하고 소득을 얻어 소비하거나 저축하는 주체이다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "가계 = 생산의 주체 / 기업 = 생산요소 공급주체",
+          "right": "가계 = 생산요소의 공급주체(소비·저축) / 기업 = 생산의 주체"
+        },
+        "explanation": "가계(Household)와 기업(Corporation)의 역할이 서로 뒤바뀌었습니다. 가계는 노동·자본·토지를 제공해 소득을 얻어 소비 또는 저축하는 '생산요소의 공급주체'이고, 기업은 생산요소를 투입해 재화·용역을 생산하는 '생산의 주체'입니다.",
+        "key_concept": "가계 = 생산요소 공급(소비·저축), 기업 = 재화·용역 생산(이윤 획득)."
+      },
+      {
+        "question_id": "DEP-OX-U01-002",
+        "section": "1-1. 국민경제의 순환",
+        "sub_topic": "기업의 활동과 이윤",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "기업은 노동·자본·토지 등의 생산요소를 투입하여 재화와 용역을 생산하며, 투입량을 초과하여 산출할 때 이윤(profit)을 획득한다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "기업은 생산의 주체로서 생산요소(노동·자본·토지)를 투입해 재화·용역을 생산하고, 투입량을 초과해 산출할 경우 이윤(profit)을 얻습니다.",
+        "key_concept": "기업 = 생산요소 투입 → 재화·용역 생산 → 투입량 초과 산출 시 이윤 획득."
+      },
+      {
+        "question_id": "DEP-OX-U01-003",
+        "section": "1-1. 국민경제의 순환",
+        "sub_topic": "정부의 역할",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "정부는 규율(regulation)과 정책(policy)의 주체로서 가계·기업의 경제행위를 규율하고 정책을 수립·집행하며, 세금 징수·재정지출과 공공재·인프라를 제공한다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "정부(Government)는 규율과 정책의 주체로, 가계와 기업의 경제행위를 규율하고 정책 수립·집행, 세금 징수·재정지출, 공공재·인프라 제공 활동을 수행합니다.",
+        "key_concept": "정부 = 규율(regulation)·정책(policy) 주체, 세금·재정지출·공공재·인프라 제공."
+      },
+      {
+        "question_id": "DEP-OX-U01-004",
+        "section": "1-1. 국민경제의 순환",
+        "sub_topic": "해외 부문의 역할",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "해외(국외자) 부문은 상품의 수출·수입을 통해 국내부문의 과부족을 해결하는 역할만 수행하며, 인력이나 자본의 유출입은 포함하지 않는다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "인력이나 자본의 유출입은 포함하지 않는다",
+          "right": "수출·수입을 통한 국내부문 과부족 해결뿐만 아니라 인력·자본의 유출입도 포함한다"
+        },
+        "explanation": "해외(Foreign, 국외자) 부문은 수출·수입을 통해 국내부문의 과부족을 해결하는 활동과 함께 인력·자본의 유출입 활동도 수행합니다.",
+        "key_concept": "해외(국외자) = 수출·수입(국내부문 과부족 해결) + 인력·자본 유출입."
+      },
+      {
+        "question_id": "DEP-OX-U01-005",
+        "section": "1-1. 국민경제의 순환",
+        "sub_topic": "생산요소의 비소멸성",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "생산요소는 원재료·중간재와 마찬가지로 생산과정에 한 번 투입되면 소멸되어 다음 회차의 생산에는 재투입할 수 없다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "원재료·중간재와 마찬가지로 투입 후 소멸되어 재투입 불가",
+          "right": "생산요소는 '비소멸성'을 가져 투입 후에도 소멸되지 않고 다음 회차에 재투입 가능(원재료·중간재와 구별)"
+        },
+        "explanation": "생산요소는 생산과정에 투입된 후에도 소멸되지 않고 다음 회차에 재투입할 수 있는 '비소멸성'을 가지며, 이 점에서 원재료·중간재와 구별됩니다.",
+        "key_concept": "생산요소의 비소멸성: 투입 후에도 재투입 가능(원재료·중간재와 구별)."
+      },
+      {
+        "question_id": "DEP-OX-U01-006",
+        "section": "1-1. 국민경제의 순환",
+        "sub_topic": "본원적 vs 생산된 생산요소",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "자본은 노동·토지와 함께 원래부터 존재하던 것으로서 재생산된 것이 아니므로 본원적 생산요소에 해당한다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "자본은 본원적 생산요소",
+          "right": "본원적 생산요소는 '노동·토지'이며, '자본'은 생산된 산출물 중 소비되지 않고 재투입되는 '생산된 생산요소'"
+        },
+        "explanation": "원래 존재하던 것으로 재생산된 것이 아닌 '본원적 생산요소'는 노동과 토지입니다. 자본은 생산된 산출물 중 소비되지 않고 재투입되어 부가가치를 생산하는 '생산된 생산요소'입니다.",
+        "key_concept": "본원적 생산요소 = 노동·토지 / 생산된 생산요소 = 자본."
+      },
+      {
+        "question_id": "DEP-OX-U01-007",
+        "section": "1-1. 국민경제의 순환",
+        "sub_topic": "생산과 분배",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "생산은 인적 요소(노동), 물적 요소(토지·자본), 기업가의 경영행위를 투입해 부가가치를 창출하는 과정이며, 생산물 판매 소득을 임금·지대·이자로 배분하고 남은 몫은 기업가의 이윤이 된다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "생산은 인적 요소(노동)·물적 요소(토지·자본)·기업가의 경영행위로 재화·용역을 산출해 부가가치를 창출하며, 분배 과정에서 임금·지대·이자로 배분하고 남은 몫이 기업가의 이윤이 됩니다.",
+        "key_concept": "생산(노동·토지·자본+경영행위 → 부가가치) / 분배(임금·지대·이자 + 남은 몫 이윤)."
+      },
+      {
+        "question_id": "DEP-OX-U01-008",
+        "section": "1-1. 국민경제의 순환",
+        "sub_topic": "국민소득 3면 등가의 법칙",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "지출은 가계(소비지출), 기업(투자지출), 정부(재정지출), 해외(수출)로 이행되며, 1년간 생산국민소득·지출국민소득·분배국민소득은 서로 일치하는 국민소득 3면 등가의 법칙이 성립한다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "지출(Expenditure)은 가계 소비지출, 기업 투자지출, 정부 재정지출, 해외 수출로 이행되며, 1년간 생산국민소득 = 지출국민소득 = 분배국민소득이라는 3면 등가의 법칙이 성립합니다.",
+        "key_concept": "1년간 생산국민소득 = 지출국민소득(소비·투자·재정·수출) = 분배국민소득."
+      },
+      {
+        "question_id": "DEP-OX-U01-009",
+        "section": "1-1. 국민경제의 순환",
+        "sub_topic": "플로우(flow) vs 스톡(stock)",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "국민경제의 순환은 회계상 대차대조표처럼 일정 시점에 축적된 양을 나타내는 스톡(stock) 개념이며, 손익계산서 같은 플로우(flow) 개념이 아니다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "스톡(stock) 개념(대차대조표)이며 플로우(flow) 개념이 아니다",
+          "right": "일정한 시간의 흐름상에서 나타나는 플로우(flow) 개념(손익계산서)이며 스톡(대차대조표) 개념이 아니다"
+        },
+        "explanation": "국민경제의 순환은 일정한 시간의 흐름상에서 파악되는 플로우(flow) 개념(회계상 손익계산서)이며, 대차대조표처럼 축적된 양을 나타내는 스톡(stock) 개념이 아닙니다.",
+        "key_concept": "국민경제 순환 = 플로우(flow, 손익계산서) 개념 ≠ 스톡(stock, 대차대조표)."
+      },
+      {
+        "question_id": "DEP-OX-U01-010",
+        "section": "1-1. 국민경제와 금융",
+        "sub_topic": "금융의 정의와 금융활동 4주체",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "금융활동의 4주체는 가계, 기업, 정부, 금융회사이며, 이 중 금융회사는 최종 자금수요자이자 최종 자금공급자로서 자금을 직접 소비하거나 생산에 투입하는 역할을 수행한다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "금융회사는 최종 자금수요자·공급자 역할 수행",
+          "right": "금융회사는 최종 자금수요자·공급자가 아니라 다른 세 주체(가계·기업·정부) 간 '금융 중개기능'을 수행"
+        },
+        "explanation": "금융은 자금이 부족하거나 여유가 있는 사람과 금융회사 간에 돈을 융통하는 행위입니다. 금융활동의 4주체 중 금융회사는 최종 자금수요자·공급자가 아니라 가계·기업·정부 간 금융 중개기능을 수행합니다.",
+        "key_concept": "금융활동 4주체(가계·기업·정부·금융회사) 중 금융회사 = 중개기능 수행 주체."
+      },
+      {
+        "question_id": "DEP-OX-U01-011",
+        "section": "1-1. 국민경제와 금융",
+        "sub_topic": "상업적 유통 vs 금융적 유통",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "기업과 가계 간 재화·용역 및 생산요소의 거래와 대금 지급을 '상업적 유통'이라 하고, 가계의 예금이 금융기관을 거쳐 기업의 대출로 이어지는 자금 흐름을 '금융적 유통'이라 한다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "실물(재화·용역 및 생산요소) 거래와 대금 지급은 상업적 유통, 예금 → 금융기관 → 대출로 이어지는 자금 흐름은 금융적 유통으로 구분합니다.",
+        "key_concept": "재화·생산요소 거래 = 상업적 유통 / 예금→금융기관→대출 = 금융적 유통."
+      },
+      {
+        "question_id": "DEP-OX-U01-012",
+        "section": "1-1. 국민경제와 금융",
+        "sub_topic": "금융회사 미경유(비중개) 수단",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "한국은행 금융자산·부채잔액표 기준으로 유가증권, 기업간신용(외상매출·외상매입 및 기업의 개인에 대한 할부판매채권 포함), 출자금 등은 금융회사 미경유(비중개) 금융수단에 해당한다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "한국은행 금융자산·부채잔액표상 유가증권, 기업간신용(외상매출·외상매입, 기업의 개인에 대한 할부판매채권 포함), 출자금 등은 금융회사를 경유하지 않는 비중개 금융수단입니다.",
+        "key_concept": "금융회사 미경유(비중개) 수단 = 유가증권, 기업간신용(개인 할부판매채권 포함), 출자금."
+      },
+      {
+        "question_id": "DEP-OX-U01-013",
+        "section": "1-1. 국민경제와 금융",
+        "sub_topic": "금융회사 경유(중개) 수단",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "한국은행 금융자산·부채잔액표상 단기·장기 은행차입과 상업어음 할인은 금융회사 미경유(비중개) 금융수단으로 분류된다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "금융회사 미경유(비중개) 금융수단",
+          "right": "금융회사 경유(중개) 금융수단"
+        },
+        "explanation": "단기·장기 은행차입과 상업어음 할인 등은 금융회사를 거치는 '금융회사 경유(중개) 금융수단'에 해당합니다.",
+        "key_concept": "단기·장기 은행차입, 상업어음 할인 = 금융회사 경유(중개) 금융수단."
+      },
+      {
+        "question_id": "DEP-OX-U01-014",
+        "section": "1-2. 금융의 역할(6대 기능)",
+        "sub_topic": "자금거래 중개 및 거래비용 절감",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "금융은 여유자금 보유 주체로부터 자금을 모아 필요 주체에게 이전하는 자금거래 중개(예금·대출, 국채·회사채 인수 및 판매)와 탐색비용·정보획득비용·시간을 절감하는 역할을 수행한다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "금융의 6대 기능 중 '자금거래 중개'는 예금·대출 및 국채·회사채 인수·판매 등을 통해 자금을 이전하며, '거래비용의 절감'은 금융회사를 통해 탐색비용·정보획득비용·시간을 획기적으로 줄여줍니다.",
+        "key_concept": "금융 기능 ① 자금거래 중개(예금·대출, 국채·회사채 인수·판매) / ② 탐색·정보획득비용·시간 절감."
+      },
+      {
+        "question_id": "DEP-OX-U01-015",
+        "section": "1-2. 금융의 역할(6대 기능)",
+        "sub_topic": "지급결제수단의 제공",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "금융이 채권·채무 관계를 해소하기 위해 제공하는 지급결제수단에는 현금·어음·수표 외에 신용·직불·체크·선불카드, 전자지급결제망 계좌이체, 가상화폐 등이 포함된다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "지급결제수단의 제공 기능은 거래당사자 간 채권·채무 관계를 해소하는 것으로, 현금·어음·수표는 물론 각종 카드(신용·직불·체크·선불), 전자지급결제망 계좌이체, 가상화폐 등 다양한 수단을 포함합니다.",
+        "key_concept": "지급결제수단 = 현금·어음·수표 + 신용·직불·체크·선불카드 + 계좌이체 + 가상화폐."
+      },
+      {
+        "question_id": "DEP-OX-U01-016",
+        "section": "1-2. 금융의 역할(6대 기능)",
+        "sub_topic": "금융위험 관리수단 제공",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "금융회사에 예금할 때 차입자의 부도 위험은 예금자가 직접 부담하며, 금융위험 관리수단은 보험 가입에만 국한된다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "예금자가 부도 위험 직접 부담 / 보험 가입에만 국한",
+          "right": "예금 시 차입자 부도 위험은 '금융회사'가 부담 / 분산투자·파생금융상품(선물·옵션)·보험 등 포함"
+        },
+        "explanation": "금융은 불확실성과 변동성(위험)을 분산·해소합니다. 예금 시 차입자의 부도 위험은 예금자가 아니라 금융회사가 부담하며, 분산투자, 파생금융상품(선물·옵션), 보험 가입 등 다양한 수단으로 위험을 관리합니다.",
+        "key_concept": "예금 시 차입자 부도 위험 = 금융회사 부담! 위험관리 = 예금 중개 + 분산투자 + 선물·옵션 + 보험."
+      },
+      {
+        "question_id": "DEP-OX-U01-017",
+        "section": "1-2. 금융의 역할(6대 기능)",
+        "sub_topic": "자산관리수단 및 효율적 자금 배분",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "금융은 가계의 생애주기·소득 변동성에 맞춰 운용 기회와 차입 기회를 제공해 소득·지출 차이를 해소하고, 차입자 신용도 평가·금리 조정·자금의 만기·크기 재조정으로 자금을 효율적으로 배분한다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "가계에 소득이 많을 때 운용 기회를, 지출이 많을 때 차입 기회를 제공하는 '자산관리수단 제공'과 신용도 평가·금리 조정·만기·크기 재조정을 통한 '자금의 효율적 배분'은 금융의 핵심 기능입니다.",
+        "key_concept": "가계 자산관리(생애주기 운용·차입) + 자금의 효율적 배분(신용도 평가·금리·만기·크기 재조정)."
+      },
+      {
+        "question_id": "DEP-OX-U01-018",
+        "section": "2-1. 금리(이자율)",
+        "sub_topic": "금리의 개념과 상승 요인",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "이자율(금리)은 일정 기간 원금에 대한 이자의 비율로 현재 소비를 희생한 대가이자 돈의 시간가치이며, 물가상승 예상·차입자 신용위험 증가·차입기간 장기화는 금리 상승 요인이다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "이자율은 보통 연간 비율로 표시되는 현재 소비 희생의 대가이자 돈의 시간가치입니다. 물가상승 예상, 차입자 신용위험(부도위험) 증가, 차입기간 장기화는 모두 금리를 상승시키는 요인입니다.",
+        "key_concept": "금리 = 현재 소비 희생 대가·돈의 시간가치 / 물가↑예상·신용위험↑·기간 장기화 → 금리 상승."
+      },
+      {
+        "question_id": "DEP-OX-U01-019",
+        "section": "2-1. 금리(이자율)",
+        "sub_topic": "자금 수급과 금리 결정",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "금융시장에서 자금수요가 감소하거나 자금공급이 증가하면 금리는 상승한다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "자금수요 감소 / 자금공급 증가 → 금리 상승",
+          "right": "자금수요 증가 / 자금공급 감소 → 금리 상승 (수요 감소·공급 증가는 금리 하락 요인)"
+        },
+        "explanation": "금리는 금융시장에서 자금의 수요(가계소비·기업투자 등)와 공급(가계저축·한국은행 통화정책 등)으로 결정됩니다. 자금수요 증가 또는 자금공급 감소가 금리 상승 요인입니다.",
+        "key_concept": "자금수요 증가·자금공급 감소 → 금리 상승 / 자금수요 감소·자금공급 증가 → 금리 하락."
+      },
+      {
+        "question_id": "DEP-OX-U01-020",
+        "section": "2-1. 금리(이자율)",
+        "sub_topic": "금리 변동의 파급효과",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "국내 금리가 상승하여 해외 금리보다 높아지면 해외자금의 국내 유입이 감소하고, 가계 소비와 기업 투자가 확대된다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "해외자금 유입 감소 / 소비·투자 확대",
+          "right": "해외자금 국내 유입 '증가' / 저축 증가·소비 감소·대출 감소·기업 투자 '위축'(물가 하락 가능성)"
+        },
+        "explanation": "금리가 상승하면 저축이 늘고 소비가 줄며, 대출 감소와 기업 투자 위축으로 물가 하락 가능성이 나타납니다. 또한 국내 금리가 해외 금리보다 높아지면 해외자금의 국내 유입이 증가합니다.",
+        "key_concept": "금리 상승 → 저축↑·소비↓·대출↓·투자 위축·물가 하락 가능·해외자금 국내 유입↑."
+      },
+      {
+        "question_id": "DEP-OX-U01-021",
+        "section": "2-1. 금리(이자율)",
+        "sub_topic": "단리와 복리 공식",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "단리 원리금은 '원금 × (1 + 이자율 × 거치기간)'이고 복리 원리금은 '원금 × (1 + 이자율)^거치기간'으로, 복리는 원금과 이자에 다시 이자가 붙어 기간이 길수록 단리와 기하급수적 차이가 발생한다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "단리는 원금에만 이자가 붙지만, 복리는 원금에 더해진 이자에도 다시 이자가 붙어 거치기간이 길어질수록 원리금 차이가 기하급수적으로 커집니다.",
+        "key_concept": "단리 = 원금×(1+r×n) / 복리 = 원금×(1+r)^n (기간 길수록 기하급수적 차이)."
+      },
+      {
+        "question_id": "DEP-OX-U01-022",
+        "section": "2-1. 금리(이자율)",
+        "sub_topic": "표면금리와 실효금리",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "계약증서상에 기재된 표면금리가 동일하다면 단·복리 계산법이나 과세 여부가 다르더라도 실제 지급받거나 부담하는 실효금리는 항상 동일하다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "계산법·과세 여부와 무관하게 실효금리 항상 동일",
+          "right": "동일 표면금리라도 단·복리 계산법, 과세 여부에 따라 실효금리가 달라진다"
+        },
+        "explanation": "표면금리는 계약증서상 기재된 금리이고 실효금리는 실제 지급받거나 부담하는 금리입니다. 동일한 표면금리라도 단·복리 계산 방식이나 과세 여부에 따라 실효금리는 서로 달라집니다.",
+        "key_concept": "표면금리(계약서 기재) ≠ 실효금리(실제 부담·수취): 단·복리 계산법 및 과세 여부에 따라 상이."
+      },
+      {
+        "question_id": "DEP-OX-U01-023",
+        "section": "2-1. 금리(이자율)",
+        "sub_topic": "할인율과 수익률 계산",
+        "difficulty": "상",
+        "target_time_sec": 30,
+        "statement": "액면가격 100만 원인 채권을 90만 원에 매입한 경우, 이 채권의 할인율과 수익률은 모두 10.0%로 동일하다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "할인율과 수익률 모두 10.0%",
+          "right": "할인율(할인금액/액면가격) = 10만/100만 = 10.0%, 수익률(이자금액/매입가격) = 10만/90만 = 11.1%"
+        },
+        "explanation": "할인율은 '할인금액 / 액면가격'(10만/100만 = 10.0%)이고, 수익률은 '이자금액 / 채권매입가격'(10만/90만 = 11.1%)으로 분모가 다르므로 할인율 10% 채권의 수익률은 11.1%입니다.",
+        "key_concept": "할인율 분모 = 액면가격(10.0%), 수익률 분모 = 매입가격(11.1%)."
+      },
+      {
+        "question_id": "DEP-OX-U01-024",
+        "section": "2-1. 금리(이자율)",
+        "sub_topic": "금융시장 일반 금리 기준",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "금융시장에서 일반적으로 사용하는 금리는 할인율이 아니라 매입가격에 대한 이자금액의 비율인 수익률 개념이다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "금융시장의 일반 금리는 수익률(= 이자금액 / 채권매입가격) 개념을 사용하며, 할인율로 표기된 경우에는 수익률로 전환하여 비교해야 합니다.",
+        "key_concept": "금융시장 일반 금리 = 수익률 개념(할인율 표기 시 수익률로 전환 비교)."
+      },
+      {
+        "question_id": "DEP-OX-U01-025",
+        "section": "2-1. 금리(이자율)",
+        "sub_topic": "기준금리의 결정과 방향",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "기준금리는 한국은행 금융통화위원회(금통위) 의결로 결정하는 정책금리로서, 경기가 과열될 때는 인하하고 경기가 침체될 때는 인상한다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "경기 과열 시 인하 / 경기 침체 시 인상",
+          "right": "경기 과열 시 '인상' / 경기 침체 시 '인하'"
+        },
+        "explanation": "한국은행 금융통화위원회(금통위)가 의결하는 기준금리는 모든 금리의 출발점이자 나침반으로, 경기가 과열될 때는 인상하고 경기가 침체될 때는 인하합니다.",
+        "key_concept": "기준금리 = 한국은행 금통위 의결 / 경기 과열 시 인상, 경기 침체 시 인하."
+      },
+      {
+        "question_id": "DEP-OX-U01-026",
+        "section": "2-1. 금리(이자율)",
+        "sub_topic": "단기금리와 장기금리",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "만기 1년 이내의 단기금리에는 콜금리, RP 금리, CP(기업어음) 금리, CD(양도성예금증서) 금리가 있으며, 만기 1년 초과의 장기금리에는 국공채·회사채·금융채 수익률이 해당한다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "시장금리는 만기 1년을 기준으로 단기금리(콜·RP·CP·CD 금리)와 장기금리(국공채·회사채·금융채 수익률)로 나뉩니다.",
+        "key_concept": "단기금리(1년 이내) = 콜·RP·CP·CD / 장기금리(1년 초과) = 국공채·회사채·금융채."
+      },
+      {
+        "question_id": "DEP-OX-U01-027",
+        "section": "2-1. 금리(이자율)",
+        "sub_topic": "채권가격·수익률·만기·신용도",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "채권가격과 채권수익률은 정비례 관계로 같은 방향으로 움직이며, 일반적으로 단기금리가 장기금리보다 높고 차입자의 신용도가 낮을수록 금리도 낮아진다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "채권가격·수익률 정비례 / 단기금리 > 장기금리 / 신용도↓ → 금리↓",
+          "right": "채권가격·수익률 '반비례'(가격↑→수익률↓) / 일반적으로 '장기금리 > 단기금리' / 신용도↓ → 금리↑"
+        },
+        "explanation": "채권가격과 채권수익률은 서로 반대방향(반비례)으로 움직입니다. 또한 일반적으로 장기금리가 단기금리보다 높고, 발행자의 신용도가 낮아질수록 금리는 높아집니다.",
+        "key_concept": "채권가격 ↔ 채권수익률은 반비례! 장기금리 > 단기금리, 신용도↓ → 금리↑."
+      },
+      {
+        "question_id": "DEP-OX-U01-028",
+        "section": "2-1. 금리(이자율)",
+        "sub_topic": "피셔방정식과 실질금리",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "피셔방정식(명목금리 = 실질금리 + 물가상승률)에 따라 명목금리가 1.5%이고 물가상승률이 2%이면, 실질금리는 -0.5%가 되어 실질 손해가 발생한다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "실질금리 = 명목금리 - 물가상승률이므로 1.5% - 2% = -0.5%가 됩니다. 물가상승률이 명목금리보다 높으면 실질금리가 마이너스(-)가 되어 실질 손해가 발생합니다.",
+        "key_concept": "피셔방정식: 실질금리 = 명목금리 - 물가상승률 (1.5% - 2% = -0.5%)."
+      },
+      {
+        "question_id": "DEP-OX-U01-029",
+        "section": "2-1. 금리(이자율)",
+        "sub_topic": "국내외 주요 신용평가회사",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "세계 3대 신용평가회사는 Moody's, S&P, Fitch Ratings이며, 국내 신용평가회사에는 NICE신용평가, 한국기업평가, 한국신용평가가 있다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "세계 3대 신용평가회사는 Moody's, S&P, Fitch Ratings이고, 국내 대표 신용평가회사는 NICE신용평가, 한국기업평가, 한국신용평가입니다.",
+        "key_concept": "세계 3대 신평사: Moody's·S&P·Fitch / 국내: NICE·한기평·한신평."
+      },
+      {
+        "question_id": "DEP-OX-U01-030",
+        "section": "2-2. 환율",
+        "sub_topic": "환율의 개념과 표시법",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "환율은 각 나라 화폐 간 교환비율이며, 우리나라는 외국 화폐 1단위에 상응하는 원화 금액을 표시하는 자국통화표시법(예: ₩1,300/$)을 사용한다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "우리나라는 미화 1달러 등 외국 화폐 1단위에 해당하는 원화 금액을 표시하는 자국통화표시법(예: ₩1,300/$)을 사용합니다.",
+        "key_concept": "우리나라 환율 표시 = 자국통화표시법(외국 화폐 1단위당 원화 금액, ₩1,300/$)."
+      },
+      {
+        "question_id": "DEP-OX-U01-031",
+        "section": "2-2. 환율",
+        "sub_topic": "환율 상승의 의미",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "환율이 상승한다는 것은 원화 가치가 상승하여 원화 강세(원화 평가절상)가 되고 외화 가치가 하락함을 의미한다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "원화 가치 상승(원화 강세·원화 평가절상) / 외화 가치 하락",
+          "right": "원화 가치 하락(원화 약세·원화 평가절하) / 외화 가치 상승"
+        },
+        "explanation": "자국통화표시법에서 환율 상승(예: 1,300원/$ → 1,400원/$)은 같은 1달러를 사기 위해 원화를 더 많이 내야 하므로 원화 가치 하락(원화 약세, 원화 평가절하)과 외화 가치 상승을 뜻합니다.",
+        "key_concept": "환율 상승 = 원화 가치 하락(원화 약세·평가절하), 외화 가치 상승."
+      },
+      {
+        "question_id": "DEP-OX-U01-032",
+        "section": "2-2. 환율",
+        "sub_topic": "외화 공급(환율 하락) 요인",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "수출 증가, 외국인 국내여행·투자 증가, 경상수지 흑자 확대, 국내 금리 상승은 외화 수요를 늘려 환율을 상승시키는 요인이다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "외화 수요를 늘려 환율을 상승시키는 요인",
+          "right": "외화 '공급(유입)'을 늘려 환율을 '하락'시키는 요인"
+        },
+        "explanation": "수출 증가, 외국인 국내여행·투자 증가, 경상수지 흑자 확대, 국내 금리 상승은 국내로 외화가 들어오는 '외화 공급(유입) 요인'이므로 환율을 하락시킵니다.",
+        "key_concept": "수출↑·외국인 여행/투자↑·경상흑자 확대·국내금리↑ = 외화 공급(유입) → 환율 하락."
+      },
+      {
+        "question_id": "DEP-OX-U01-033",
+        "section": "2-2. 환율",
+        "sub_topic": "외화 수요(환율 상승) 요인",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "수입 증가, 자본 유출, 내국인 해외투자·해외여행 증가, 미국 연준 금리 인상 등 해외 금리 상승은 외화 수요(유출) 요인으로 환율을 상승시킨다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "수입 증가, 자본 유출, 내국인의 해외투자·해외여행 증가, 해외 금리 상승(예: 미국 연준 금리 인상)은 외화 수요(유출)를 늘려 환율을 상승시키는 요인입니다.",
+        "key_concept": "수입↑·자본유출·내국인 해외투자/여행↑·해외금리↑ = 외화 수요(유출) → 환율 상승."
+      },
+      {
+        "question_id": "DEP-OX-U01-034",
+        "section": "2-2. 환율",
+        "sub_topic": "자유변동환율제도와 속도 조정 개입",
+        "difficulty": "상",
+        "target_time_sec": 30,
+        "statement": "우리나라는 1997년 IMF 외환위기 이후 자유변동환율제도를 채택하고 있으므로, 환율이 급격히 변동하더라도 정부는 외환보유고 등을 활용한 속도 조정 개입을 할 수 없다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "급격한 변동에도 속도 조정 개입 불가",
+          "right": "급격한 변동 시 정부가 외환보유고 등을 활용해 '속도 조정(smoothing operation)' 개입 가능"
+        },
+        "explanation": "우리나라는 1997년 IMF 외환위기 이후 외환시장 수급에 따라 환율이 결정되는 자유변동환율제도를 채택했지만, 급격한 변동 시에는 정부가 외환보유고 등을 활용해 속도 조정(smoothing operation) 개입을 할 수 있습니다.",
+        "key_concept": "1997년 이후 자유변동환율제도 채택 + 단, 급격한 변동 시 정부의 속도 조정(smoothing operation) 개입 가능."
+      },
+      {
+        "question_id": "DEP-OX-U01-035",
+        "section": "2-2. 환율",
+        "sub_topic": "고정환율제도와 환율 상승의 긍정적 영향",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "고정환율제도는 정부·중앙은행이 개입해 환율을 일정 수준으로 유지하는 제도이며, 환율이 상승하면 수출품의 외화표시 가격이 하락해 수출 증가·수입 감소로 경상수지가 개선되고 경기회복에 도움이 될 수 있다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "고정환율제도는 정부·중앙은행 개입으로 환율을 일정 수준 유지하는 제도입니다. 또한 환율 상승은 수출품의 외화표시 가격을 낮춰 수출 증가·수입 감소 → 경상수지 개선 및 경기회복에 긍정적 영향을 줄 수 있습니다.",
+        "key_concept": "고정환율 = 정부·중앙은행 일정 수준 유지 / 환율↑ 긍정적 영향 = 수출↑·수입↓·경상수지 개선."
+      },
+      {
+        "question_id": "DEP-OX-U01-036",
+        "section": "2-2. 환율",
+        "sub_topic": "환율 상승의 부정적 영향",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "환율이 상승하면 수입 원자재·기계류 가격이 하락하여 국내 물가가 안정되고 투자비용이 줄어들며, 외화표시 부채를 보유한 기업의 상환부담도 감소한다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "수입 가격 하락·물가 안정·투자비용 감소·외화부채 상환부담 감소",
+          "right": "수입 원자재·기계류 가격 '상승' → 국내 물가 상승·투자비용 증가, 해외여행 비용 상승, 외화표시 부채 상환부담 '증가'"
+        },
+        "explanation": "환율 상승의 부정적 영향으로 수입 원자재·기계류 가격이 올라 국내 물가 상승과 투자비용 증가를 유발하고, 해외여행 비용 상승 및 외화표시 부채 기업의 상환부담 증가가 나타납니다.",
+        "key_concept": "환율↑ 부정적 영향 = 수입물가↑·국내물가↑·투자비용↑·해외여행비↑·외화부채 상환부담↑."
+      },
+      {
+        "question_id": "DEP-OX-U01-037",
+        "section": "2-3. 주가 및 주가지수",
+        "sub_topic": "주가지수 공식과 성격",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "주가지수는 '(비교시점 시가총액 / 기준시점 시가총액) × 100'으로 산출하며, 경기 상황의 바로미터이자 투자성과 평가 기준이 되고 외국인 투자 증감과 같은 방향으로 움직이는 경향이 있다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "시가총액 방식 주가지수는 '(비교시점 시가총액 / 기준시점 시가총액) × 100'으로 계산되며, 경기 상황의 바로미터, 외국인 투자 증감과 같은 방향, 투자성과 평가 기준으로 활용됩니다.",
+        "key_concept": "주가지수 = (비교시점 시가총액 / 기준시점 시가총액) × 100, 경기 바로미터·외국인 투자와 동행."
+      },
+      {
+        "question_id": "DEP-OX-U01-038",
+        "section": "2-3. 주가 및 주가지수",
+        "sub_topic": "코스피·코스닥 기준시점과 기준지수",
+        "difficulty": "상",
+        "target_time_sec": 30,
+        "statement": "코스피지수(KOSPI)는 1980.1.4.을 기준지수 1,000으로 하고, 코스닥지수(KOSDAQ)는 1996.7.1.을 기준지수 100으로 하여 시가총액 방식으로 산출한다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "코스피 기준지수 = 1,000 / 코스닥 기준지수 = 100",
+          "right": "코스피지수 = 1980.1.4. 기준 '100' / 코스닥지수 = 1996.7.1. 기준 '1,000'"
+        },
+        "explanation": "두 지수의 기준지수가 반대로 치환되었습니다. 유가증권시장 상장 전체 종목 대상인 코스피지수는 1980.1.4. = 100이고, 코스닥시장 상장 전체 종목 대상인 코스닥지수는 1996.7.1. = 1,000입니다.",
+        "key_concept": "코스피(KOSPI) = 1980.1.4. (100) / 코스닥(KOSDAQ) = 1996.7.1. (1,000)."
+      },
+      {
+        "question_id": "DEP-OX-U01-039",
+        "section": "2-3. 주가 및 주가지수",
+        "sub_topic": "코스피200지수",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "코스피200지수는 기준시점 1990.1.3.을 바탕으로 유가증권시장 대표 200종목의 유동주식 시가총액을 합산해 산출하며, 선물·옵션·ETF 등에 활용된다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "코스피200지수는 유가증권시장 대표 200종목의 유동주식 시가총액을 합산하는 방식으로 산출(기준시점 1990.1.3.)되며 선물·옵션·ETF에 널리 활용됩니다.",
+        "key_concept": "코스피200 = 대표 200종목 유동주식 시가총액, 기준 1990.1.3., 선물·옵션·ETF 활용."
+      },
+      {
+        "question_id": "DEP-OX-U01-040",
+        "section": "2-3. 주가 및 주가지수",
+        "sub_topic": "KRX100지수와 코스닥150지수",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "KRX100지수는 유가증권시장과 코스닥시장의 우량 100종목을 통합해 유동주식 시가총액으로 산출하며, 코스닥150지수는 2015년 7월 개발되어 선물·ETF 기초지수로 활용된다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "KRX100지수는 유가증권+코스닥 우량 100종목 통합 지수(유동주식 시가총액)이고, 코스닥150지수는 코스닥 대표 150종목으로 2015년 7월 개발되어 선물·ETF 기초지수로 쓰입니다.",
+        "key_concept": "KRX100 = 유가증권+코스닥 우량 100종목 통합 / 코스닥150 = 2015.7월 개발, 선물·ETF 기초지수."
+      },
+      {
+        "question_id": "DEP-OX-U01-041",
+        "section": "2-3. 주가 및 주가지수",
+        "sub_topic": "글로벌 주가지수(MSCI vs FTSE)",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "MSCI 지수는 파이낸셜타임즈와 런던증권거래소가 산출하여 주로 유럽에서 활용되며, FTSE 지수는 미국계 펀드가 해외투자 기준으로 많이 활용한다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "MSCI = 파이낸셜타임즈+런던거래소(유럽) / FTSE = 미국계 펀드",
+          "right": "MSCI(미국 MSCI Inc, EAFE·World·EM) = 미국계 펀드 활용 / FTSE(파이낸셜타임즈+런던거래소, FTSE100) = 주로 유럽 활용"
+        },
+        "explanation": "MSCI 지수와 FTSE 지수의 산출 주체 및 활용 지역이 서로 바뀌었습니다. MSCI는 미국 MSCI Inc가 산출해 미국계 펀드가 해외투자 기준으로 많이 쓰며, FTSE는 파이낸셜타임즈와 런던증권거래소가 산출해 주로 유럽에서 활용합니다.",
+        "key_concept": "MSCI = 미국계 펀드(EAFE·World·EM) / FTSE = 파이낸셜타임즈+런던증권거래소, 유럽(FTSE100)."
+      },
+      {
+        "question_id": "DEP-OX-U01-042",
+        "section": "2-3. 주가 및 주가지수",
+        "sub_topic": "미국 주요 주가지수(DJIA·NASDAQ)",
+        "difficulty": "상",
+        "target_time_sec": 30,
+        "statement": "미국 다우존스 산업평균지수(DJIA)는 대표 30개 대형 우량주를 시가총액 방식으로 산출하며, NASDAQ은 산업기술주가 아닌 전통 제조업 중심으로 구성된다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "DJIA = 시가총액 방식 / NASDAQ = 산업기술주 아님",
+          "right": "DJIA = 대표 30개 대형 우량주 '가격가중 방식' / NASDAQ = '산업기술주 중심'"
+        },
+        "explanation": "미국 주요 지수 중 다우존스 산업평균지수(DJIA)는 대표 30개 대형 우량주를 시가총액 방식이 아니라 '가격가중 방식'으로 산출하며, NYSE·AMEX와 함께 대표되는 NASDAQ은 '산업기술주 중심' 시장입니다.",
+        "key_concept": "다우존스(DJIA) = 대표 30개 우량주 '가격가중 방식' / NASDAQ = 산업기술주 중심."
+      },
+      {
+        "question_id": "DEP-OX-U01-043",
+        "section": "2-3. 주가 및 주가지수",
+        "sub_topic": "시장 국면과 거래량의 선행성",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "주식시장에서 거래량은 주가 변동에 선행하는 경향이 있어, 강세장(Bull Market)에서는 거래량이 증가하고 약세장(Bear Market)에서는 거래량이 감소한다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "시장 국면은 강세장(Bull Market)과 약세장(Bear Market)으로 구분되며, 거래량은 주가 변동에 선행하는 경향이 있어 강세장 시 증가, 약세장 시 감소합니다.",
+        "key_concept": "거래량은 주가에 선행: 강세장(Bull) 시 거래량↑, 약세장(Bear) 시 거래량↓."
+      },
+      {
+        "question_id": "DEP-OX-U01-044",
+        "section": "3-1. 직접·간접금융시장",
+        "sub_topic": "직접금융의 매개 증권과 특징",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "직접금융은 최종 차입자가 주식·사채·어음·채무증서 등 본원적 증권을 최종 대출자에게 직접 발행·매각해 자금을 조달하며, 장기설비 투자 자금 조달에 용이하지만 주식은 지배구조에 영향을 미치고 회사채는 신용도에 따라 고금리·발행 곤란 우려가 있다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "직접금융은 본원적 증권(주식·사채·어음·채무증서 등)을 매개로 하며 장기설비 투자 자금 조달에 유리하지만, 주식 발행 시 지배구조 영향과 회사채 발행 시 신용도별 고금리·발행 곤란 우려가 존재합니다.",
+        "key_concept": "직접금융 = 본원적 증권(주식·사채·어음), 장기설비 조달 용이 / 지배구조 영향·신용도별 회사채 발행 제약."
+      },
+      {
+        "question_id": "DEP-OX-U01-045",
+        "section": "3-1. 직접·간접금융시장",
+        "sub_topic": "간접금융의 매개 증권과 효과",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "간접금융의 매개 증권인 정기예금증서는 본원적 증권에 해당하며, 금융중개기관이 개입하므로 증권 발행의 한계비용은 증가하고 보유의 한계효용은 감소한다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "본원적 증권 / 발행 한계비용 증가·보유 한계효용 감소",
+          "right": "'간접증권(제2차 증권)' / 발행 한계비용 '감소(↓)'·보유 한계효용 '증가(↑)'"
+        },
+        "explanation": "간접금융(2단계 거래)에서 정기예금증서 등 금융중개기관에 대한 청구권은 '간접증권(제2차 증권)'입니다. 금융중개기관이 본원적 증권을 간접증권으로 전환해 기간·금액·이율 차이를 조정하므로 발행 한계비용은 감소하고 보유 한계효용은 증가합니다.",
+        "key_concept": "간접금융 = 2단계 거래, 간접증권(제2차 증권, 정기예금증서), 발행 한계비용↓·보유 한계효용↑."
+      },
+      {
+        "question_id": "DEP-OX-U01-046",
+        "section": "3-2. 금융시장의 4대 기능",
+        "sub_topic": "자원배분 및 소비자 효용 증진",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "금융시장은 흑자주체(가계)의 여유자금을 투자수익성 높은 기업부문으로 이전해 생산력을 높이는 자원배분기능과, 가계의 시간선호(time preference)에 맞게 소비 시기를 선택하도록 돕는 소비자 효용 증진 기능을 수행한다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "금융시장의 4대 기능 중 '자원배분기능'은 여유자금을 생산성 높은 기업부문으로 이전하고, '소비자 효용 증진(시간선호 충족)'은 가계의 시간선호에 맞춰 자산운용·차입 기회를 제공합니다.",
+        "key_concept": "자원배분(생산력 향상) + 소비자 효용 증진(시간선호에 맞는 소비 시기 선택)."
+      },
+      {
+        "question_id": "DEP-OX-U01-047",
+        "section": "3-2. 금융시장의 4대 기능",
+        "sub_topic": "정보생산 및 거래비용 절감",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "금융시장에서는 차입자의 신용 정보가 주식 가격이나 회사채 금리에 반영되지 않으므로 정보 취득 비용과 시간을 절감하는 기능은 기대하기 어렵다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "신용 정보가 가격·금리에 반영되지 않아 정보 취득 비용 절감 불가",
+          "right": "차입자의 신용 정보가 주식 가격·회사채 금리에 '반영·유통'되어 정보 취득 비용과 시간을 절감"
+        },
+        "explanation": "금융시장은 차입자의 신용 정보가 주식 가격·회사채 금리에 반영·유통되도록 하여 정보 취득 비용과 시간을 줄여주는 '정보생산 및 거래비용 절감' 기능을 수행합니다.",
+        "key_concept": "정보생산 및 거래비용 절감 = 신용 정보가 주가·회사채 금리에 반영·유통되어 탐색 비용·시간 절감."
+      },
+      {
+        "question_id": "DEP-OX-U01-048",
+        "section": "3-2. 금융시장의 4대 기능",
+        "sub_topic": "시장규율(Market Discipline) 기능",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "기업이 무리한 M&A를 발표할 때 주가·채권가격 하락이라는 시장신호(market signal)로 자금조달 비용이 상승하여 경영진을 견제하는 것은 금융시장의 시장규율(Market Discipline) 기능이다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "시장참가자가 주식·채권 가격 등 시장신호(market signal)를 통해 차입자의 건전성을 감시하고 자금조달 비용 상승 등으로 견제하는 것이 '시장규율(Market Discipline) 기능'입니다.",
+        "key_concept": "시장규율(Market Discipline) = 주가·채권가격(시장신호)을 통한 차입자 건전성 감시·견제."
+      },
+      {
+        "question_id": "DEP-OX-U01-049",
+        "section": "3-3. 금융시장의 유형",
+        "sub_topic": "단기 vs 장기금융시장 비교",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "단기금융시장(자금시장)은 장기금융시장(자본시장)에 비해 거래규모가 작고 유동성이 낮은 반면, 가격 변동폭과 금리 수준은 더 높다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "거래규모 작음·유동성 낮음 / 변동폭 높음·금리 높음",
+          "right": "단기금융시장은 거래규모가 '크고(대규모)' 유동성이 '높으며', 가격 변동폭과 금리 수준은 '낮다'"
+        },
+        "explanation": "단기금융시장(자금시장, 만기 1년 이내)과 장기금융시장(자본시장, 만기 1년 이상 또는 주식)의 4대 속성이 모두 반대로 서술되었습니다. 단기금융시장은 대규모·고유동성·저변동폭·저금리가 특징입니다.",
+        "key_concept": "단기(자금)시장 = 대규모·유동성↑·변동폭↓·금리↓ / 장기(자본)시장 = 소규모·유동성↓·변동폭↑·금리↑."
+      },
+      {
+        "question_id": "DEP-OX-U01-050",
+        "section": "3-3. 금융시장의 유형",
+        "sub_topic": "콜(Call)과 CD의 발행 특성",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "단기금융시장 상품 중 콜(Call)은 최장 90일 이내이지만 대부분 익일물로 거래되며, 양도성예금증서(CD)는 할인방식으로 발행된다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "콜(Call) 거래는 최장 90일 이내이며 대부분 익일물(1일)로 거래되고, 양도성예금증서(CD)는 액면금액에서 이자를 선공제하는 할인방식으로 발행되는 단기금융상품입니다.",
+        "key_concept": "콜(Call) = 최장 90일 이내(대부분 익일물) / CD = 할인방식 발행."
+      },
+      {
+        "question_id": "DEP-OX-U01-051",
+        "section": "3-3. 금융시장의 유형",
+        "sub_topic": "단기 vs 장기금융시장 상품 분류",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "기업어음(CP), 환매조건부채권(RP), 표지어음, 만기 1년 이내 통화안정증권은 장기금융시장 상품이며, 자산유동화증권(ABS)시장과 주식시장은 단기금융시장에 속한다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "CP·RP·표지어음·1년 이내 통안증권 = 장기 / ABS·주식 = 단기",
+          "right": "CP·RP·표지어음·1년 이내 통화안정증권 = '단기금융시장' / 채권·주식·ABS시장 = '장기금융시장'"
+        },
+        "explanation": "콜·CP·CD·RP·표지어음·통화안정증권(1년 이내)은 단기금융시장(자금시장) 상품이고, 채권시장(국공채·회사채·금융채)·주식시장·자산유동화증권(ABS)시장은 장기금융시장(자본시장)에 속합니다.",
+        "key_concept": "단기 = 콜·CP·CD·RP·표지어음·통안증권(1년 이내) / 장기 = 채권·주식·ABS."
+      },
+      {
+        "question_id": "DEP-OX-U01-052",
+        "section": "3-3. 금융시장의 유형",
+        "sub_topic": "통화정책의 시장별 파급",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "중앙은행의 통화정책은 단기금융시장에 일차적으로 영향을 미치며, 장기금융시장에는 단기금리 파급과 더불어 기대인플레이션·재정수지 등이 간접적·복합적으로 영향을 미친다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "중앙은행 통화정책은 단기금융시장(자금시장)에 일차적으로 파급되고, 장기금융시장(자본시장)에는 기대인플레이션·재정수지 등 복합 요인과 함께 간접적·복잡하게 파급됩니다.",
+        "key_concept": "통화정책 파급: 단기금융시장 = 일차적 영향 / 장기금융시장 = 기대인플레·재정수지 등 간접·복합 영향."
+      },
+      {
+        "question_id": "DEP-OX-U01-053",
+        "section": "3-3. 금융시장의 유형",
+        "sub_topic": "채무증서시장 vs 주식시장",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "주식 투자자는 원리금 상환 청구권과 발행회사 청산 시 우선변제권을 행사하므로 채권 투자자보다 부도 위험과 자산가치 변동성이 작다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "주식 = 원리금 상환·우선변제권·위험/변동성 작음",
+          "right": "채무증서(채권) = 원리금 상환·고정 이자·우선변제권 / 주식 = 배당청구권·청산 시 '잔여재산 지분권'(위험·변동성 큼)"
+        },
+        "explanation": "원리금 상환 의무, 안정적인 미래 현금흐름(고정 이자·원금), 청산 시 우선변제권은 채무증서시장(채권)의 특징입니다. 주식은 원리금 상환 의무가 없고 배당청구권 및 청산 시 잔여재산 지분권(residual claim)을 가져 부도 위험과 변동성이 채권보다 큽니다.",
+        "key_concept": "채권 = 우선변제권·원리금 상환 의무 / 주식 = 잔여재산 지분권(residual claim)·변동성 큼."
+      },
+      {
+        "question_id": "DEP-OX-U01-054",
+        "section": "3-3. 금융시장의 유형",
+        "sub_topic": "발행시장 인수기관과 국고채 전문딜러(PD)",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "발행시장의 간접발행 시 인수기관(주로 증권회사)은 발행사무 대행·인수위험 부담·유통시장 조성을 담당하며, 국고채 발행 시에는 국고채 전문딜러(PD)가 경쟁입찰 독점 참여 및 매수·매도 호가 공시로 시장을 조성한다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "발행시장은 직접발행과 간접발행으로 나뉘며, 간접발행 시 인수기관(주로 증권회사)이 발행사무 대행·인수위험 부담·유통시장 조성을 수행합니다. 국고채 발행 시에는 국고채 전문딜러(PD)가 경쟁입찰 독점 참여와 호가 공시로 시장을 조성합니다.",
+        "key_concept": "간접발행 인수기관 = 사무대행+인수위험+유통조성 / 국고채 전문딜러(PD) = 경쟁입찰 독점+호가 공시."
+      },
+      {
+        "question_id": "DEP-OX-U01-055",
+        "section": "3-3. 금융시장의 유형",
+        "sub_topic": "발행시장 vs 유통시장",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "유통시장(Secondary Market)은 기업공개(IPO)나 유상증자 등을 통해 신규 발행 증권을 최초 매각하는 시장이며, 이미 발행된 증권의 매매는 발행시장의 가격 결정에 영향을 미치지 않는다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "신규 발행 증권 매각 = 유통시장 / 발행시장 가격 결정에 영향 없음",
+          "right": "신규 발행 증권 매각(IPO·유상증자) = '발행시장' / '유통시장'은 기발행 증권 매매로 유동성 제고 및 발행시장 가격 결정에 영향"
+        },
+        "explanation": "신규 발행 증권 매각을 통해 자본을 조달하는 곳은 발행시장(Primary Market)입니다. 유통시장(Secondary Market)은 기발행 증권 매매로 유동성을 높이고 발행시장의 가격 결정에도 영향을 미칩니다.",
+        "key_concept": "발행시장 = 신규 발행(IPO·유상증자) / 유통시장 = 기발행 증권 매매 → 유동성 제고 + 발행가격에 영향."
+      },
+      {
+        "question_id": "DEP-OX-U01-056",
+        "section": "3-3. 금융시장의 유형",
+        "sub_topic": "거래소시장 vs 장외시장 가격결정방식",
+        "difficulty": "상",
+        "target_time_sec": 30,
+        "statement": "거래소시장(장내시장)은 호가주도형(quote-driven)으로 가격이 결정되고, 장외시장(OTC)은 주문주도형(order-driven)으로 거래정보 투명성과 거래 상대방 익명성이 높다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "거래소 = 호가주도형 / 장외 = 주문주도형·투명성/익명성 높음",
+          "right": "거래소(장내) = '주문주도형(order-driven)'·투명성/익명성 보장 / 장외(점두) = '호가주도형(quote-driven)'·투명성/익명성 낮음"
+        },
+        "explanation": "거래소시장은 주문 집중·표준화 규칙에 따른 '주문주도형(order-driven)'으로 투명성과 익명성이 보장됩니다. 반면 장외시장(점두시장)은 당사자 개별 접촉의 '호가주도형(quote-driven)'으로 투명성·익명성이 낮고 동일 시간·동일 상품의 가격이 다를 수 있습니다.",
+        "key_concept": "장내(거래소) = 주문주도형·투명/익명↑ / 장외(OTC) = 호가주도형·투명/익명↓·동일상품 가격 상이 가능."
+      },
+      {
+        "question_id": "DEP-OX-U01-057",
+        "section": "3-3. 금융시장의 유형",
+        "sub_topic": "장외시장(OTC) 주요 거래 상품",
+        "difficulty": "상",
+        "target_time_sec": 30,
+        "statement": "채권 대부분과 콜·CD·CP, 외환 및 금리·통화스왑 거래는 주로 한국거래소(KRX) 장내시장에서 이루어진다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "주로 한국거래소(KRX) 장내시장에서 거래",
+          "right": "채권 대부분, 콜·CD·CP, 외환 및 금리·통화스왑은 주로 점두시장(OTC) 등 '장외시장'에서 거래"
+        },
+        "explanation": "채권의 대부분과 단기금융상품(콜·CD·CP), 외환 및 금리·통화스왑 등은 거래소가 아닌 점두시장(OTC) 중심의 장외시장에서 주로 거래됩니다.",
+        "key_concept": "채권 대부분·콜·CD·CP·외환·금리/통화스왑 = 장외시장(점두시장) 중심 거래!"
+      },
+      {
+        "question_id": "DEP-OX-U01-058",
+        "section": "3-3. 금융시장의 유형",
+        "sub_topic": "한국거래소(KRX) 연혁과 상품",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "한국거래소(KRX)는 2005년 증권·선물·코스닥 거래소를 통합하고 2009년 현재의 명칭으로 변경되었으며, 주식·채권·ETF·ETN·파생상품이 거래된다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "한국거래소(KRX)는 2005년 증권·선물·코스닥 통합 후 2009년 명칭이 변경된 국내 대표 장내시장으로, 주식·채권·ETF·ETN·파생상품을 거래합니다.",
+        "key_concept": "한국거래소(KRX) = 2005년 통합, 2009년 명칭 변경 / 주식·채권·ETF·ETN·파생상품 거래."
+      },
+      {
+        "question_id": "DEP-OX-U01-059",
+        "section": "3-3. 대체거래소·주식시장",
+        "sub_topic": "대체거래소(ATS) 넥스트레이드(NXT)",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "statement": "2025년 3월 출범한 국내 첫 대체거래소 넥스트레이드(NXT)는 코스피200·코스닥150 등 650여 개 종목을 거래하며, Pre마켓(08:00~08:50)과 After마켓(15:30~20:00) 추가 운영으로 주식 거래시간이 12시간으로 확대되었다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "국내 첫 대체거래소(ATS) 넥스트레이드(NXT)는 2025년 3월 출범해 코스피200·코스닥150 등 650여 개 종목을 거래하고, Pre마켓(08:00~08:50) 및 After마켓(15:30~20:00)을 추가해 총 12시간 거래가 가능해졌습니다.",
+        "key_concept": "넥스트레이드(NXT): 2025.3월 출범, 650여 종목, Pre(08:00~08:50)·After(15:30~20:00) 총 12시간."
+      },
+      {
+        "question_id": "DEP-OX-U01-060",
+        "section": "3-3. 대체거래소·주식시장",
+        "sub_topic": "대체거래소(NXT) IPO 상장 첫날 예외",
+        "difficulty": "상",
+        "target_time_sec": 30,
+        "statement": "대체거래소 넥스트레이드(NXT) 출범으로 인해 기업공개(IPO) 종목도 상장 첫날부터 한국거래소(KRX)와 넥스트레이드(NXT)에서 동시에 거래할 수 있다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "IPO 종목도 상장 첫날 KRX와 NXT 동시 거래 가능",
+          "right": "단, 기업공개(IPO) 종목은 상장 첫날 '한국거래소(KRX)에서만' 거래 가능"
+        },
+        "explanation": "대체거래소 넥스트레이드(NXT)의 핵심 예외 규정으로, 기업공개(IPO) 종목은 상장 첫날에는 대체거래소에서 거래할 수 없고 오직 한국거래소(KRX)에서만 거래할 수 있습니다.",
+        "key_concept": "대체거래소(NXT) 핵심 예외: IPO 종목 상장 첫날은 한국거래소(KRX)에서만 거래 가능!"
+      },
+      {
+        "question_id": "DEP-OX-U01-061",
+        "section": "3-3. 대체거래소·주식시장",
+        "sub_topic": "코스닥(KOSDAQ)과 코넥스(KONEX)",
+        "difficulty": "상",
+        "target_time_sec": 30,
+        "statement": "코스닥시장(KOSDAQ)은 2005년 통합거래소 출범 이후에도 장외시장으로 분류되며, 창업 초기 중소기업을 위한 코넥스시장(KONEX)은 일반투자자가 직접 거래하려면 일반예탁금 3,000만 원을 예치해야 한다.",
+        "answer": "X",
+        "correction": {
+          "wrong": "코스닥 = 장외시장 / 코넥스 = 일반예탁금 3,000만 원 필수",
+          "right": "코스닥 = 2005년 '장내시장' 편입 / 코넥스 = 2022년 5월 일반예탁금 3,000만 원 제도 '폐지'(제한 없이 직접 거래)"
+        },
+        "explanation": "중소·벤처기업 중심의 코스닥시장은 2005년 통합거래소 체제로 장내시장에 편입되었습니다. 또한 코스닥 전 단계인 코넥스시장은 2022년 5월 일반예탁금 3,000만 원 제도가 폐지되어 일반투자자도 예탁금 제한 없이 직접 거래할 수 있습니다.",
+        "key_concept": "코스닥 = 장내시장(2005년 편입) / 코넥스 = 2022.5월 일반예탁금 3,000만 원 폐지."
+      },
+      {
+        "question_id": "DEP-OX-U01-062",
+        "section": "3-3. 대체거래소·주식시장",
+        "sub_topic": "유가증권시장과 K-OTC시장",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "statement": "국내 주식 유통시장 중 유가증권시장은 한국거래소(KRX)가 개설한 엄격한 상장요건 충족 주식의 장내시장이며, K-OTC시장은 한국금융투자협회가 개설·운영하는 제도화된 비상장주식 장외시장이다.",
+        "answer": "O",
+        "correction": null,
+        "explanation": "국내 주식 유통시장은 장내 3단계(유가증권시장·코스닥시장·코넥스시장)와 장외(한국금융투자협회 개설·운영 K-OTC시장)의 4단계로 구성됩니다.",
+        "key_concept": "국내 주식 유통 4단계: 장내(유가증권·코스닥·코넥스) + 장외(금융투자협회 K-OTC)."
+      }
+    ];
+    /* ===================== [데이터 영역 끝] ===================== */
+
+    (function () {
+      const THEME_KEY = "dep_quiz_theme_pref";
+
+      const state = {
+        mode: "all", // "all" | "wrong"
+        currentIndex: 0,
+        allAnswers: {}, // question_id -> "O" | "X"
+        wrongAnswers: {}, // question_id -> "O" | "X"
+        wrongIds: loadWrongIds(),
+        wrongSessionIds: [],
+        allTimes: {},
+        wrongTimes: {},
+        showSummary: false,
+        questionStartAt: Date.now(),
+        timerHandle: null,
+        removedOnThisRetry: {}
+      };
+
+      const el = {
+        appTitle: document.getElementById("appTitle"),
+        appSubtitle: document.getElementById("appSubtitle"),
+        themeToggle: document.getElementById("themeToggle"),
+        tabAll: document.getElementById("tabAll"),
+        tabWrong: document.getElementById("tabWrong"),
+        allCount: document.getElementById("allCount"),
+        wrongCount: document.getElementById("wrongCount"),
+        progressFill: document.getElementById("progressFill"),
+        mainContent: document.getElementById("mainContent"),
+        bottomNav: document.getElementById("bottomNav"),
+        prevBtn: document.getElementById("prevBtn"),
+        nextBtn: document.getElementById("nextBtn"),
+        jumpBtn: document.getElementById("jumpBtn"),
+        sheetBackdrop: document.getElementById("sheetBackdrop"),
+        closeSheetBtn: document.getElementById("closeSheetBtn"),
+        qGrid: document.getElementById("qGrid")
+      };
+
+      function loadWrongIds() {
+        try {
+          const raw = localStorage.getItem(QUIZ_META.storageKey);
+          const parsed = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(parsed)) return [];
+          const validIds = new Set(questions.map(q => q.question_id));
+          return parsed.filter((id, idx) => validIds.has(id) && parsed.indexOf(id) === idx);
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveWrongIds() {
+        try {
+          localStorage.setItem(QUIZ_META.storageKey, JSON.stringify(state.wrongIds));
+        } catch (e) {
+          // private mode 등 localStorage 제한 시 무시
+        }
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        el.themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch (e) {}
+      }
+
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(THEME_KEY);
+        } catch (e) {}
+        if (saved === "dark" || saved === "light") {
+          applyTheme(saved);
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          applyTheme(prefersDark ? "dark" : "light");
+        }
+      }
+
+      function getQuestionById(id) {
+        return questions.find(q => q.question_id === id);
+      }
+
+      function getActiveList() {
+        if (state.mode === "all") return questions;
+        return state.wrongSessionIds.map(getQuestionById).filter(Boolean);
+      }
+
+      function getAnswerMap() {
+        return state.mode === "all" ? state.allAnswers : state.wrongAnswers;
+      }
+
+      function getTimeMap() {
+        return state.mode === "all" ? state.allTimes : state.wrongTimes;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatSeconds(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        if (m === 0) return `${r}초`;
+        return `${m}분 ${String(r).padStart(2, "0")}초`;
+      }
+
+      function difficultyClass(diff) {
+        if (diff === "상") return "diff-high";
+        if (diff === "하") return "diff-low";
+        return "diff-mid";
+      }
+
+      function stopTimer() {
+        if (state.timerHandle) {
+          clearInterval(state.timerHandle);
+          state.timerHandle = null;
+        }
+      }
+
+      function startTimerForCurrent() {
+        stopTimer();
+        const list = getActiveList();
+        if (state.showSummary || list.length === 0) return;
+        const q = list[state.currentIndex];
+        if (!q) return;
+        const answers = getAnswerMap();
+        if (answers[q.question_id] !== undefined) return;
+
+        state.questionStartAt = Date.now();
+        state.timerHandle = setInterval(() => {
+          const pill = document.getElementById("timerPill");
+          if (!pill) return;
+          const elapsed = Math.floor((Date.now() - state.questionStartAt) / 1000);
+          pill.textContent = `⏱ ${elapsed}초 / 목표 ${q.target_time_sec}초`;
+          pill.classList.toggle("over", elapsed > q.target_time_sec);
+        }, 500);
+      }
+
+      function updateHeaderCounts() {
+        el.allCount.textContent = questions.length;
+        el.wrongCount.textContent = state.wrongIds.length;
+        el.tabAll.classList.toggle("active", state.mode === "all");
+        el.tabAll.setAttribute("aria-selected", String(state.mode === "all"));
+        el.tabWrong.classList.toggle("active", state.mode === "wrong");
+        el.tabWrong.setAttribute("aria-selected", String(state.mode === "wrong"));
+
+        const list = getActiveList();
+        const answers = getAnswerMap();
+        const answeredCount = list.filter(q => answers[q.question_id] !== undefined).length;
+        const pct = list.length === 0 ? 0 : Math.round((answeredCount / list.length) * 100);
+        el.progressFill.style.width = `${pct}%`;
+      }
+
+      function renderExplanationHtml(q, selectedVal) {
+        const isCorrect = selectedVal === q.answer;
+        const isSaved = state.wrongIds.includes(q.question_id);
+        const autoRemoved = state.mode === "wrong" && isCorrect && state.removedOnThisRetry[q.question_id];
+        const answerLabel = q.answer === "O" ? "O (맞다)" : "X (틀리다)";
+
+        let bannerText = isCorrect
+          ? `정답입니다! · 정답 ${answerLabel}`
+          : `오답입니다 · 정답은 ${answerLabel}`;
+        if (autoRemoved && !isSaved) {
+          bannerText = `정답! 오답노트에서 자동 제거됨 · ${answerLabel}`;
+        } else if (!isCorrect && state.mode === "all" && isSaved) {
+          bannerText = `오답 (오답노트 자동 저장됨) · 정답 ${answerLabel}`;
+        }
+
+        const bookmarkLabel = isSaved ? "오답노트 빼기" : "오답노트 담기";
+
+        const correctionHtml = (q.answer === "X" && q.correction)
+          ? `
+            <div class="correction-box">
+              <span class="correction-title">틀린 키워드 교정 (X → O)</span>
+              <div class="corr-row">
+                <span class="corr-badge bad">틀림</span>
+                <span class="corr-wrong">${escapeHtml(q.correction.wrong)}</span>
+              </div>
+              <div class="corr-row">
+                <span class="corr-badge ok">교정</span>
+                <span class="corr-right">${escapeHtml(q.correction.right)}</span>
+              </div>
+            </div>
+          `
+          : "";
+
+        return `
+          <section class="explanation-box" aria-live="polite">
+            <div class="result-banner ${isCorrect ? "correct" : "wrong"}">
+              <span>${escapeHtml(bannerText)}</span>
+              <button type="button" class="bookmark-btn ${isSaved ? "saved" : ""}" id="toggleWrongBtn">
+                ${isSaved ? "★ " : "☆ "}${bookmarkLabel}
+              </button>
+            </div>
+            ${correctionHtml}
+            <h3 class="exp-section-title">상세 해설</h3>
+            <div class="exp-line ${q.answer === "O" ? "is-ok" : "is-no"}">
+              ${escapeHtml(q.explanation)}
+            </div>
+            <div class="key-concept-box">
+              <div class="key-concept-title">핵심 한 줄 요약</div>
+              ${escapeHtml(q.key_concept)}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderSummary() {
+        stopTimer();
+        const list = getActiveList();
+        const answers = getAnswerMap();
+        const times = getTimeMap();
+
+        let correctCount = 0;
+        let answeredCount = 0;
+        let totalTime = 0;
+
+        list.forEach(q => {
+          const sel = answers[q.question_id];
+          if (sel !== undefined) {
+            answeredCount += 1;
+            if (sel === q.answer) correctCount += 1;
+          }
+          if (times[q.question_id] !== undefined) {
+            totalTime += times[q.question_id];
+          }
+        });
+
+        const wrongNow = answeredCount - correctCount;
+        const rate = list.length > 0 ? Math.round((correctCount / list.length) * 100) : 0;
+        const modeTitle = state.mode === "all"
+          ? `전체 ${list.length}문항 O/X 풀이 완료!`
+          : "오답노트 재풀이 완료!";
+
+        el.mainContent.innerHTML = `
+          <div class="state-card">
+            <div class="state-emoji">${rate >= 85 ? "🎉" : rate >= 60 ? "💪" : "📚"}</div>
+            <h2 class="state-title">${modeTitle}</h2>
+            <p class="state-desc">
+              ${answeredCount < list.length
+                ? `총 ${list.length}문항 중 ${answeredCount}문항을 풀었습니다. 미풀이 문항도 확인해 보세요.`
+                : `수고하셨습니다! 아래 성적과 오답노트를 확인하고 약점을 집중 복습하세요.`}
+              <br/>총 소요 시간: <strong>${formatSeconds(totalTime)}</strong>
+            </p>
+            <div class="stat-grid">
+              <div class="stat-item">
+                <div class="stat-value ok-val">${correctCount}/${list.length}</div>
+                <div class="stat-label">정답 수</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">${rate}%</div>
+                <div class="stat-label">정답률</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value wrong-val">${state.wrongIds.length}</div>
+                <div class="stat-label">오답노트</div>
+              </div>
+            </div>
+            <div class="btn-stack">
+              ${state.wrongIds.length > 0
+                ? `<button type="button" class="primary-btn" id="retryWrongFromSummary">틀린 문제만 다시 풀기 (${state.wrongIds.length}문항)</button>`
+                : ""}
+              <button type="button" class="secondary-btn" id="restartModeBtn">
+                ${state.mode === "all" ? "전체 문제 처음부터 다시 풀기" : "전체 풀기 탭으로 돌아가기"}
+              </button>
+              ${wrongNow === 0 && answeredCount === list.length && state.mode === "wrong"
+                ? `<div style="font-size: 13px; color: var(--correct); font-weight: 700; margin-top: 4px;">이번 재풀이에서 모든 문제를 맞혔습니다!</div>`
+                : ""}
+            </div>
+          </div>
+        `;
+
+        el.bottomNav.classList.add("hidden");
+
+        const retryBtn = document.getElementById("retryWrongFromSummary");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", () => switchMode("wrong"));
+        }
+        document.getElementById("restartModeBtn").addEventListener("click", () => {
+          if (state.mode === "all") {
+            state.allAnswers = {};
+            state.allTimes = {};
+            state.currentIndex = 0;
+            state.showSummary = false;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            switchMode("all");
+          }
+        });
+      }
+
+      function renderEmptyWrongState() {
+        stopTimer();
+        el.bottomNav.classList.add("hidden");
+        el.mainContent.innerHTML = `
+          <div class="state-card">
+            <div class="state-emoji">✨</div>
+            <h2 class="state-title">저장된 오답이 없습니다</h2>
+            <p class="state-desc">
+              [전체 풀기] 탭에서 문제를 풀고 틀리면 자동으로 이 오답노트에 저장됩니다.<br/>
+              맞힌 문제도 해설 화면의 <strong>☆ 오답노트 담기</strong> 버튼으로 직접 추가할 수 있습니다.
+            </p>
+            <button type="button" class="primary-btn" id="goAllBtn">전체 문제 풀러 가기</button>
+          </div>
+        `;
+        document.getElementById("goAllBtn").addEventListener("click", () => switchMode("all"));
+      }
+
+      function render() {
+        updateHeaderCounts();
+
+        if (state.showSummary) {
+          renderSummary();
+          return;
+        }
+
+        const list = getActiveList();
+        if (state.mode === "wrong" && list.length === 0) {
+          renderEmptyWrongState();
+          return;
+        }
+
+        el.bottomNav.classList.remove("hidden");
+
+        if (state.currentIndex >= list.length) {
+          state.currentIndex = Math.max(0, list.length - 1);
+        }
+
+        const q = list[state.currentIndex];
+        const answers = getAnswerMap();
+        const times = getTimeMap();
+        const selectedVal = answers[q.question_id];
+        const isAnswered = selectedVal !== undefined;
+        const savedElapsed = times[q.question_id];
+
+        const wrongToolbarHtml = state.mode === "wrong"
+          ? `
+            <div class="wrong-toolbar">
+              <span>오답 재풀이 모드 · 현재 저장 ${state.wrongIds.length}문항</span>
+              <button type="button" class="text-action-btn" id="clearWrongAllBtn">오답 전체 비우기</button>
+            </div>
+          `
+          : "";
+
+        const options = [
+          { val: "O", symbol: "O", label: "맞다", cls: "opt-o" },
+          { val: "X", symbol: "X", label: "틀리다", cls: "opt-x" }
+        ];
+
+        const oxButtonsHtml = options.map(opt => {
+          let cls = `ox-btn ${opt.cls}`;
+          let badge = "";
+          if (isAnswered) {
+            if (opt.val === q.answer) {
+              cls += " is-correct";
+              badge = "✓ 정답";
+            } else if (opt.val === selectedVal) {
+              cls += " is-wrong";
+              badge = "✕ 내 선택";
+            } else {
+              cls += " is-dimmed";
+            }
+          }
+          return `
+            <button type="button" class="${cls}" data-choice="${opt.val}" ${isAnswered ? "disabled" : ""} aria-label="${opt.symbol} (${opt.label})">
+              ${badge ? `<span class="ox-badge">${badge}</span>` : ""}
+              <span class="ox-symbol">${opt.symbol}</span>
+              <span class="ox-label">${opt.label}</span>
+            </button>
+          `;
+        }).join("");
+
+        const timerText = isAnswered
+          ? `⏱ ${savedElapsed !== undefined ? savedElapsed : 0}초 / 목표 ${q.target_time_sec}초`
+          : `⏱ 0초 / 목표 ${q.target_time_sec}초`;
+        const timerOver = isAnswered && savedElapsed > q.target_time_sec;
+
+        el.mainContent.innerHTML = `
+          ${wrongToolbarHtml}
+          <article class="card">
+            <div class="meta-row">
+              <div class="chip-group">
+                <span class="chip type">${escapeHtml(q.section)}</span>
+                <span class="chip ${difficultyClass(q.difficulty)}">난이도 ${escapeHtml(q.difficulty)}</span>
+              </div>
+              <span class="timer-pill ${timerOver ? "over" : ""}" id="timerPill">${timerText}</span>
+            </div>
+            <div class="q-number-line">
+              <span class="q-index-label">Q${String(state.currentIndex + 1).padStart(2, "0")} · ${escapeHtml(q.question_id)}</span>
+              <span class="q-subtopic">${escapeHtml(q.sub_topic)}</span>
+            </div>
+            <div class="statement-box">
+              <p class="statement">${escapeHtml(q.statement)}</p>
+            </div>
+            <div class="ox-choices" role="group" aria-label="O/X 선택">
+              ${oxButtonsHtml}
+            </div>
+          </article>
+          ${isAnswered ? renderExplanationHtml(q, selectedVal) : ""}
+        `;
+
+        // Navigation buttons
+        el.prevBtn.disabled = state.currentIndex === 0;
+        el.jumpBtn.textContent = `${state.currentIndex + 1} / ${list.length}`;
+        el.nextBtn.textContent = state.currentIndex === list.length - 1 ? "결과 보기" : "다음 →";
+
+        // Attach O/X listeners
+        el.mainContent.querySelectorAll(".ox-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-choice");
+            handleAnswer(q, val);
+          });
+        });
+
+        // Attach wrong-note toggle listener
+        const toggleBtn = document.getElementById("toggleWrongBtn");
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            const exists = state.wrongIds.includes(q.question_id);
+            if (exists) {
+              state.wrongIds = state.wrongIds.filter(id => id !== q.question_id);
+            } else {
+              state.wrongIds = [...state.wrongIds, q.question_id];
+            }
+            saveWrongIds();
+            render();
+          });
+        }
+
+        // Attach clear-all wrong button
+        const clearBtn = document.getElementById("clearWrongAllBtn");
+        if (clearBtn) {
+          clearBtn.addEventListener("click", () => {
+            if (!confirm("저장된 오답노트를 모두 비울까요?")) return;
+            state.wrongIds = [];
+            state.wrongSessionIds = [];
+            state.wrongAnswers = {};
+            state.wrongTimes = {};
+            state.removedOnThisRetry = {};
+            state.currentIndex = 0;
+            saveWrongIds();
+            render();
+          });
+        }
+
+        if (!isAnswered) {
+          startTimerForCurrent();
+        } else {
+          stopTimer();
+        }
+      }
+
+      function handleAnswer(q, selectedVal) {
+        const answers = getAnswerMap();
+        if (answers[q.question_id] !== undefined) return;
+
+        const times = getTimeMap();
+        const elapsed = Math.max(1, Math.round((Date.now() - state.questionStartAt) / 1000));
+        times[q.question_id] = elapsed;
+        answers[q.question_id] = selectedVal;
+        stopTimer();
+
+        const isCorrect = selectedVal === q.answer;
+        if (!isCorrect) {
+          if (!state.wrongIds.includes(q.question_id)) {
+            state.wrongIds = [...state.wrongIds, q.question_id];
+            saveWrongIds();
+          }
+          delete state.removedOnThisRetry[q.question_id];
+        } else if (state.mode === "wrong" && state.wrongIds.includes(q.question_id)) {
+          state.wrongIds = state.wrongIds.filter(id => id !== q.question_id);
+          state.removedOnThisRetry[q.question_id] = true;
+          saveWrongIds();
+        }
+
+        render();
+      }
+
+      function switchMode(newMode) {
+        stopTimer();
+        state.mode = newMode;
+        state.currentIndex = 0;
+        state.showSummary = false;
+
+        if (newMode === "wrong") {
+          state.wrongSessionIds = [...state.wrongIds];
+          state.wrongAnswers = {};
+          state.wrongTimes = {};
+          state.removedOnThisRetry = {};
+        }
+
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function openSheet() {
+        const list = getActiveList();
+        if (list.length === 0) return;
+        const answers = getAnswerMap();
+
+        el.qGrid.innerHTML = list.map((q, idx) => {
+          const sel = answers[q.question_id];
+          let cls = "q-cell";
+          if (idx === state.currentIndex && !state.showSummary) cls += " current";
+          if (sel !== undefined) {
+            cls += sel === q.answer ? " correct" : " wrong";
+          }
+          if (state.wrongIds.includes(q.question_id)) cls += " saved";
+          return `<button type="button" class="${cls}" data-jump="${idx}">${idx + 1}</button>`;
+        }).join("");
+
+        el.qGrid.querySelectorAll(".q-cell").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.currentIndex = Number(btn.getAttribute("data-jump"));
+            state.showSummary = false;
+            closeSheet();
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+
+        el.sheetBackdrop.classList.add("open");
+      }
+
+      function closeSheet() {
+        el.sheetBackdrop.classList.remove("open");
+      }
+
+      function goPrev() {
+        if (state.currentIndex > 0) {
+          state.currentIndex -= 1;
+          state.showSummary = false;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      function goNext() {
+        const list = getActiveList();
+        if (state.currentIndex < list.length - 1) {
+          state.currentIndex += 1;
+          state.showSummary = false;
+        } else {
+          state.showSummary = true;
+        }
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Wire static controls
+      el.appTitle.textContent = QUIZ_META.title;
+      el.appSubtitle.textContent = QUIZ_META.subtitle;
+      document.title = `${QUIZ_META.title} · 전범위 ${questions.length}제`;
+
+      el.themeToggle.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      el.tabAll.addEventListener("click", () => switchMode("all"));
+      el.tabWrong.addEventListener("click", () => switchMode("wrong"));
+      el.prevBtn.addEventListener("click", goPrev);
+      el.nextBtn.addEventListener("click", goNext);
+      el.jumpBtn.addEventListener("click", openSheet);
+      el.closeSheetBtn.addEventListener("click", closeSheet);
+      el.sheetBackdrop.addEventListener("click", (e) => {
+        if (e.target === el.sheetBackdrop) closeSheet();
+      });
+
+      // Optional keyboard shortcuts for desktop review
+      document.addEventListener("keydown", (e) => {
+        if (el.sheetBackdrop.classList.contains("open")) {
+          if (e.key === "Escape") closeSheet();
+          return;
+        }
+        if (state.showSummary) return;
+        const list = getActiveList();
+        if (list.length === 0) return;
+        const q = list[state.currentIndex];
+        if (!q) return;
+        if (e.key === "o" || e.key === "O") {
+          handleAnswer(q, "O");
+        } else if (e.key === "x" || e.key === "X") {
+          handleAnswer(q, "X");
+        } else if (e.key === "ArrowLeft") {
+          goPrev();
+        } else if (e.key === "ArrowRight") {
+          goNext();
+        }
+      });
+
+      initTheme();
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="예금일반 O/X" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>예금일반 제3편 제9장 · 전 범위 O/X 퀴즈 60제</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-muted: #f0f3f8;
+      --surface-accent: #eef4ff;
+      --text: #161b26;
+      --text-secondary: #525d73;
+      --text-muted: #768299;
+      --border: #dfe5f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #e8f0fe;
+      --correct: #0f9d58;
+      --correct-bg: #e7f6ee;
+      --correct-border: #34a853;
+      --wrong: #dc2626;
+      --wrong-bg: #fdecec;
+      --wrong-border: #ef4444;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #f59e0b;
+      --ox-o: #2563eb;
+      --ox-x: #dc2626;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --header-bg: rgba(244, 246, 250, 0.92);
+      --footer-bg: rgba(255, 255, 255, 0.95);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0e1117;
+      --surface: #171c26;
+      --surface-muted: #1f2633;
+      --surface-accent: #1a263f;
+      --text: #eef2f9;
+      --text-secondary: #b4bfd3;
+      --text-muted: #8895ad;
+      --border: #2a3344;
+      --primary: #4f8cff;
+      --primary-hover: #6da0ff;
+      --primary-soft: #1b2c4e;
+      --correct: #34d399;
+      --correct-bg: #0f2c22;
+      --correct-border: #10b981;
+      --wrong: #f87171;
+      --wrong-bg: #321619;
+      --wrong-border: #ef4444;
+      --amber: #fbbf24;
+      --amber-bg: #31250e;
+      --amber-border: #d97706;
+      --ox-o: #60a5fa;
+      --ox-x: #f87171;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      --header-bg: rgba(14, 17, 23, 0.92);
+      --footer-bg: rgba(23, 28, 38, 0.96);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--bg);
+    }
+
+    /* Sticky Top Header & Tabs */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 16px 12px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-muted);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      min-height: 40px;
+      padding: 6px 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-count {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tab-btn.wrong-tab .tab-count {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+    }
+
+    .progress-track {
+      height: 5px;
+      background: var(--surface-muted);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Main Scroll Area */
+    .content {
+      flex: 1;
+      padding: 14px 16px calc(112px + env(safe-area-inset-bottom));
+    }
+
+    .wrong-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--wrong-bg);
+      border: 1px solid var(--wrong-border);
+      font-size: 13px;
+      color: var(--wrong);
+      font-weight: 600;
+    }
+
+    .text-action-btn {
+      border: 1px solid currentColor;
+      background: var(--surface);
+      color: var(--wrong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .chip.type {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+    }
+
+    .chip.diff-high {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border-color: transparent;
+    }
+
+    .chip.diff-mid {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: transparent;
+    }
+
+    .chip.diff-low {
+      background: var(--correct-bg);
+      color: var(--correct);
+      border-color: transparent;
+    }
+
+    .timer-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      background: var(--surface-muted);
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .timer-pill.over {
+      color: var(--wrong);
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .q-number-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-index-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .q-subtopic {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .stem {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -0.015em;
+      margin: 0;
+      word-break: keep-all;
+    }
+
+    /* Large Thumb-Friendly O / X Buttons */
+    .ox-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .ox-btn {
+      position: relative;
+      min-height: 116px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ox-btn:active:not(:disabled) {
+      transform: scale(0.965);
+    }
+
+    .ox-btn.ox-o:hover:not(:disabled),
+    .ox-btn.ox-o:active:not(:disabled) {
+      border-color: var(--ox-o);
+      background: var(--surface-accent);
+    }
+
+    .ox-btn.ox-x:hover:not(:disabled),
+    .ox-btn.ox-x:active:not(:disabled) {
+      border-color: var(--ox-x);
+      background: var(--wrong-bg);
+    }
+
+    .ox-symbol {
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .ox-btn.ox-o .ox-symbol {
+      color: var(--ox-o);
+    }
+
+    .ox-btn.ox-x .ox-symbol {
+      color: var(--ox-x);
+    }
+
+    .ox-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .ox-badge {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .ox-btn.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.16);
+    }
+
+    .ox-btn.is-correct .ox-symbol,
+    .ox-btn.is-correct .ox-label {
+      color: var(--correct);
+    }
+
+    .ox-btn.is-correct .ox-badge {
+      background: var(--correct);
+      color: #ffffff;
+    }
+
+    .ox-btn.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.16);
+    }
+
+    .ox-btn.is-wrong .ox-symbol,
+    .ox-btn.is-wrong .ox-label {
+      color: var(--wrong);
+    }
+
+    .ox-btn.is-wrong .ox-badge {
+      background: var(--wrong);
+      color: #ffffff;
+    }
+
+    .ox-btn.is-dimmed {
+      opacity: 0.52;
+    }
+
+    .ox-btn:disabled {
+      cursor: default;
+    }
+
+    /* Explanation Card */
+    .explanation-box {
+      margin-top: 16px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .result-banner.correct {
+      background: var(--correct-bg);
+      color: var(--correct);
+      border: 1px solid var(--correct-border);
+    }
+
+    .result-banner.wrong {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border: 1px solid var(--wrong-border);
+    }
+
+    .bookmark-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .bookmark-btn.saved {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border-color: var(--wrong-border);
+    }
+
+    /* Keyword Correction Box for X items */
+    .correction-box {
+      padding: 12px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .correction-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--amber);
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+
+    .correction-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .corr-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .corr-tag {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-top: 1px;
+    }
+
+    .corr-tag.bad {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+    }
+
+    .corr-tag.good {
+      background: var(--correct-bg);
+      color: var(--correct);
+    }
+
+    .corr-text-bad {
+      color: var(--wrong);
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+
+    .corr-text-good {
+      color: var(--correct);
+      font-weight: 800;
+    }
+
+    .exp-section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      margin: 0 0 8px;
+    }
+
+    .exp-body {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border-left: 3px solid var(--primary);
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .exp-body.is-ok {
+      border-left-color: var(--correct);
+    }
+
+    .exp-body.is-no {
+      border-left-color: var(--wrong);
+    }
+
+    .key-concept-box {
+      margin-top: 12px;
+      padding: 12px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      font-size: 14px;
+      line-height: 1.58;
+      word-break: keep-all;
+    }
+
+    .key-concept-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    /* Empty & Summary States */
+    .state-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .state-emoji {
+      font-size: 40px;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .state-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .state-desc {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin: 0 0 20px;
+      word-break: keep-all;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .stat-item {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 8px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .stat-value.wrong-val {
+      color: var(--wrong);
+    }
+
+    .stat-value.ok-val {
+      color: var(--correct);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .primary-btn, .secondary-btn {
+      width: 100%;
+      min-height: 52px;
+      border-radius: var(--radius-md);
+      font-size: 15.5px;
+      font-weight: 800;
+      border: none;
+      padding: 12px 16px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.985);
+      background: var(--primary-hover);
+    }
+
+    .secondary-btn {
+      background: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .secondary-btn:active {
+      transform: scale(0.985);
+    }
+
+    /* Sticky Bottom Navigation Bar (iOS Safari Safe Area) */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 520px;
+      z-index: 25;
+      background: var(--footer-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 12px;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .nav-btn.next {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .nav-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .jump-trigger {
+      min-height: 48px;
+      min-width: 92px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      padding: 0 12px;
+    }
+
+    /* Jump Drawer Modal */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 75dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .sheet-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .sheet-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .q-cell {
+      min-height: 46px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      position: relative;
+    }
+
+    .q-cell.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .q-cell.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+    }
+
+    .q-cell.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+    }
+
+    .q-cell.saved::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--wrong);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="header-row">
+        <div class="brand">
+          <div class="brand-title" id="appTitle">예금일반 제3편 제9장 · O/X</div>
+          <div class="brand-sub" id="appSubtitle">우체국금융 서비스 전 범위 O/X 60제</div>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="화면 테마 전환">🌙</button>
+      </div>
+      <div class="segmented" role="tablist" aria-label="학습 모드 선택">
+        <button type="button" class="tab-btn active" id="tabAll" role="tab" aria-selected="true">
+          <span>전체 풀기</span>
+          <span class="tab-count" id="allCount">60</span>
+        </button>
+        <button type="button" class="tab-btn wrong-tab" id="tabWrong" role="tab" aria-selected="false">
+          <span>틀린 문제만 다시 풀기</span>
+          <span class="tab-count" id="wrongCount">0</span>
+        </button>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </header>
+
+    <main class="content" id="mainContent"></main>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="문항 이동">
+      <button type="button" class="nav-btn" id="prevBtn">← 이전</button>
+      <button type="button" class="jump-trigger" id="jumpBtn" aria-label="문항 목록 열기">1 / 60</button>
+      <button type="button" class="nav-btn next" id="nextBtn">다음 →</button>
+    </nav>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet">
+      <div class="sheet-header">
+        <div class="sheet-title" id="sheetTitle">문항 한눈에 보기</div>
+        <button type="button" class="icon-btn" id="closeSheetBtn" aria-label="닫기">✕</button>
+      </div>
+      <div class="sheet-legend">
+        <span><span class="legend-dot" style="background: var(--correct);"></span>정답</span>
+        <span><span class="legend-dot" style="background: var(--wrong);"></span>오답</span>
+        <span><span class="legend-dot" style="background: var(--surface-muted); border: 1px solid var(--border);"></span>미풀이</span>
+        <span><span class="legend-dot" style="background: var(--wrong); border-radius: 999px;"></span>오답노트 저장</span>
+      </div>
+      <div class="q-grid" id="qGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       [O/X 세트 메타 정보 & 문제 데이터 영역]
+       근거 자료: docs/notes/09_예금제3편제9장.md (외부 내용 미포함)
+       총 60문항 (O 30문항 / X 30문항, 전 소주제 누락 없이 출제)
+       ========================================================================= */
+    const QUIZ_META = {
+      setId: "ox_u1_09",
+      title: "예금일반 제3편 제9장 · O/X",
+      subtitle: "우체국금융 서비스 전 범위 60제 (09_예금제3편제9장.md)",
+      storageKey: "dep_ox_wrong_u1_09"
+    };
+
+    const questions = [
+      {
+        "question_id": "DEP-OX-U09-001",
+        "section": "1. 전자금융",
+        "sub_topic": "1-1. 전자금융거래의 의의",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "전자금융거래란 우체국이 휴대폰·컴퓨터·CD/ATM·지급용단말기 등 전자적 장치를 통해 제공하는 금융상품·서비스를 이용자가 비대면·자동화된 방식으로 직접 이용하는 거래를 말한다.",
+        "answer": "O",
+        "trap_type": "정의 확인",
+        "correction": null,
+        "explanation": "전자금융거래는 우체국이 전자적 장치(휴대폰, 컴퓨터, CD/ATM, 지급용단말기 등)를 통해 제공하는 금융상품·서비스를 이용자가 비대면·자동화된 방식으로 직접 이용하는 거래를 의미합니다.",
+        "key_concept": "전자금융거래 = 전자적 장치(휴대폰·컴퓨터·CD/ATM·지급용단말기 등)를 통한 비대면·자동화 직접 이용 거래."
+      },
+      {
+        "question_id": "DEP-OX-U09-002",
+        "section": "1. 전자금융",
+        "sub_topic": "1-1. 개인고객 가입대상(만 17세 이상·외국인)",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "만 17세 이상 개인고객은 본인 단독으로 우체국 온라인 서비스에 가입할 수 있으며, 내국인 외에 재외국민·외국국적동포·외국인도 신원 확인 서류를 제출하면 가입할 수 있다.",
+        "answer": "O",
+        "trap_type": "요건 확인",
+        "correction": null,
+        "explanation": "만 17세 이상 개인고객은 본인 단독 가입이 가능하며(대리인 가입 신청 불가), 내국인뿐만 아니라 재외국민·외국국적동포·외국인도 신원 확인 서류를 제출하여 가입할 수 있습니다.",
+        "key_concept": "만 17세 이상 개인 = 본인 단독 가입(대리인 불가) / 재외국민·외국국적동포·외국인도 신원 확인 서류 제출 시 가입 가능."
+      },
+      {
+        "question_id": "DEP-OX-U09-003",
+        "section": "1. 전자금융",
+        "sub_topic": "1-1. 개인고객 대리인 가입 및 미성년자 기준",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "만 17세 이상 개인고객도 위임장을 통해 대리인이 온라인 서비스 가입을 신청할 수 있으며, 만 17세 미만 미성년자는 부모의 동의만 있으면 본인 단독으로 가입할 수 있다.",
+        "answer": "X",
+        "trap_type": "주체·예외 반전",
+        "correction": {
+          "wrong": "만 17세 이상 대리인 가입 가능 / 만 17세 미만 본인 단독 가입 가능",
+          "right": "만 17세 이상은 대리인 가입 신청 불가(본인 단독만 가능) / 만 17세 미만 미성년자는 단독 가입 불가하며 법정대리인(부모·친권자·후견인)이 신청하여 가입"
+        },
+        "explanation": "만 17세 이상은 본인 단독 가입만 가능하고 대리인 가입 신청은 불가합니다. 반대로 만 17세 미만 미성년자는 단독 가입이 불가하며 법정대리인(부모·친권자·후견인)이 신청하여 가입할 수 있습니다.",
+        "key_concept": "만 17세 이상 = 본인 단독만(대리인 X) / 만 17세 미만 = 단독 X, 법정대리인(부모·친권자·후견인) 신청."
+      },
+      {
+        "question_id": "DEP-OX-U09-004",
+        "section": "1. 전자금융",
+        "sub_topic": "1-1. 피성년·피한정후견인 및 개인사업자 대리인 제한",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "피성년후견인과 피한정후견인은 법정대리인을 통해 온라인 서비스에 가입할 수 있으며, 기업고객 중 개인사업자 역시 대리인 가입 신청이 허용된다.",
+        "answer": "X",
+        "trap_type": "예외 삭제·가입 불가 주체 반전",
+        "correction": {
+          "wrong": "피성년·피한정후견인 및 개인사업자 대리인 가입 가능",
+          "right": "피성년후견인·피한정후견인 및 개인사업자는 모두 대리인 가입 신청 불가"
+        },
+        "explanation": "피성년후견인과 피한정후견인은 대리인을 통한 온라인 서비스 가입 신청이 불가하며, 기업고객 중 개인사업자 역시 대리인 가입 신청이 불가합니다.",
+        "key_concept": "대리인 가입 신청 불가 대상 = 만 17세 이상 개인, 피성년후견인, 피한정후견인, 개인사업자."
+      },
+      {
+        "question_id": "DEP-OX-U09-005",
+        "section": "1. 전자금융",
+        "sub_topic": "1-1. 기업고객 가입대상",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우체국 온라인 서비스의 기업고객 가입대상에는 개인사업자, 법인, 고유번호 또는 납세번호가 있는 단체가 포함된다.",
+        "answer": "O",
+        "trap_type": "대상 확인",
+        "correction": null,
+        "explanation": "온라인 서비스의 기업고객 가입대상은 개인사업자, 법인, 고유번호 또는 납세번호가 있는 단체입니다(단, 개인사업자는 대리인 가입 신청 불가).",
+        "key_concept": "기업고객 가입대상 = 개인사업자(대리인 신청 불가), 법인, 고유번호 또는 납세번호가 있는 단체."
+      },
+      {
+        "question_id": "DEP-OX-U09-006",
+        "section": "1. 전자금융",
+        "sub_topic": "1-2. 인터넷뱅킹 가입 및 홈페이지 구성",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "인터넷뱅킹은 우체국 창구 신청 또는 '우체국뱅킹' 앱에서 비대면으로 가입할 수 있으며, 예금(www.epostbank.go.kr)과 보험(www.epostlife.go.kr) 홈페이지가 분리되어 있으나 내부 이동이 가능하다.",
+        "answer": "O",
+        "trap_type": "채널 확인",
+        "correction": null,
+        "explanation": "인터넷뱅킹은 창구 신청 또는 '우체국뱅킹' 앱에서 비대면 가입이 가능하며, 예금(www.epostbank.go.kr)과 보험(www.epostlife.go.kr) 홈페이지가 분리 운영되되 내부 이동을 지원합니다.",
+        "key_concept": "인터넷뱅킹 = 창구 또는 우체국뱅킹 앱 비대면 가입 / 예금·보험 홈페이지 분리(내부 이동 가능)."
+      },
+      {
+        "question_id": "DEP-OX-U09-007",
+        "section": "1. 전자금융",
+        "sub_topic": "1-2. 인터넷뱅킹 외국인 언어 및 비대면 서류 제출",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "우체국 인터넷뱅킹은 외국인을 위해 5개 언어를 지원하며, 비대면 창구서비스를 통한 창구 누락·보완서류 제출은 사전 협의 여부와 관계없이 모든 서류를 자유롭게 제출할 수 있다.",
+        "answer": "X",
+        "trap_type": "숫자 치환·예외 삭제",
+        "correction": {
+          "wrong": "5개 언어 지원 / 사전 협의 없이 모든 누락·보완서류 제출 가능",
+          "right": "7개 언어(영·중·일·베트남·스리랑카·태국·필리핀어) 지원 / 창구 누락·보완서류는 사전 협의된 서류만 제출 가능"
+        },
+        "explanation": "인터넷뱅킹은 외국인 7개 언어(영·중·일·베트남·스리랑카·태국·필리핀어)를 지원하며, 비대면서류 제출 시 창구 누락·보완서류는 사전 협의된 서류만 제출할 수 있습니다.",
+        "key_concept": "인터넷뱅킹 외국인 7개 언어(영·중·일·베트남·스리랑카·태국·필리핀어) / 창구 누락·보완서류 = 사전 협의된 서류만 가능."
+      },
+      {
+        "question_id": "DEP-OX-U09-008",
+        "section": "1. 전자금융",
+        "sub_topic": "1-2. 인터넷뱅킹 비대면 창구서비스",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "인터넷뱅킹의 비대면 창구서비스에서는 온라인 증명서 발급, 비대면서류 제출, 사고신고, 경조금배달, 오픈뱅킹 등의 서비스를 이용할 수 있다.",
+        "answer": "O",
+        "trap_type": "서비스 항목 확인",
+        "correction": null,
+        "explanation": "인터넷뱅킹의 비대면 창구서비스는 온라인 증명서 발급, 비대면서류 제출(창구 누락/보완서류는 사전 협의된 서류만 가능), 사고신고, 경조금배달, 오픈뱅킹을 제공합니다.",
+        "key_concept": "인터넷뱅킹 비대면 창구서비스 = 온라인 증명서 발급, 비대면서류 제출, 사고신고, 경조금배달, 오픈뱅킹."
+      },
+      {
+        "question_id": "DEP-OX-U09-009",
+        "section": "1. 전자금융",
+        "sub_topic": "1-2. 폰뱅킹 지정전화번호 및 편의 서비스",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "폰뱅킹에서 지정전화번호를 등록하더라도 본인 인증만 통과하면 미등록 전화번호로 자금이체와 보험금 지급이 가능하며, 고령층 등을 위한 쉬운말 서비스는 제공되지 않는다.",
+        "answer": "X",
+        "trap_type": "기능 반전·서비스 부정",
+        "correction": {
+          "wrong": "미등록 번호로도 이체·지급 가능 / 쉬운말 서비스 미제공",
+          "right": "지정전화번호 등록 시 지정 번호로만 자금이체·보험금 지급 가능 / 단축코드 맞춤서비스 및 고령층 등을 위한 쉬운말 서비스 제공"
+        },
+        "explanation": "고객센터 전화를 이용하는 폰뱅킹은 지정전화번호 등록 시 지정 번호로만 자금이체 및 보험금 지급이 가능하며, 단축코드 맞춤서비스와 고령층 등을 위한 쉬운말 서비스를 제공합니다.",
+        "key_concept": "폰뱅킹 = 지정전화번호 등록 시 지정 번호로만 이체·보험금 지급 / 단축코드 맞춤서비스·쉬운말 서비스 제공."
+      },
+      {
+        "question_id": "DEP-OX-U09-010",
+        "section": "1. 전자금융",
+        "sub_topic": "1-2. 모바일뱅킹 가입 요건 및 안면인식",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "모바일뱅킹('우체국뱅킹')은 본인명의 휴대폰·신분증·타 금융기관 계좌(없으면 화상통화 대체)로 가입할 수 있으며, 실물 신분증으로 가입 시 실시간 안면인식으로 신분증 사진과 대조한다.",
+        "answer": "O",
+        "trap_type": "가입 절차 확인",
+        "correction": null,
+        "explanation": "'우체국뱅킹'은 본인명의 휴대폰, 신분증, 타 금융기관 계좌(없는 경우 화상통화 대체)로 가입하며, 실물 신분증 가입 시 실시간 안면인식을 통해 신분증 사진과 대조합니다.",
+        "key_concept": "우체국뱅킹 가입 = 본인명의 휴대폰 + 신분증 + 타 금융기관 계좌(없으면 화상통화 대체) / 실물 신분증은 실시간 안면인식 대조."
+      },
+      {
+        "question_id": "DEP-OX-U09-011",
+        "section": "1. 전자금융",
+        "sub_topic": "1-2. 모바일뱅킹 연혁(IC칩·VM 종료)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "우체국 모바일뱅킹은 과거 VM 방식이 2016년 7월에 종료되고 IC칩 방식이 2015년 12월에 종료된 이후 현재의 앱 기반 스마트폰뱅킹으로 운영되고 있다.",
+        "answer": "X",
+        "trap_type": "시기 치환",
+        "correction": {
+          "wrong": "VM 2016.7 종료 / IC칩 2015.12 종료",
+          "right": "VM 2015.12 종료 / IC칩 2016.7 종료"
+        },
+        "explanation": "우체국 모바일뱅킹은 과거 VM 방식이 2015년 12월에, IC칩 방식이 2016년 7월에 각각 종료되어 현재의 앱 기반 스마트폰뱅킹으로 운영되고 있습니다.",
+        "key_concept": "모바일뱅킹 종료 연혁 = VM(2015.12 종료), IC칩(2016.7 종료) → 현재 앱 기반 스마트폰뱅킹."
+      },
+      {
+        "question_id": "DEP-OX-U09-012",
+        "section": "1. 전자금융",
+        "sub_topic": "1-2. 모바일뱅킹 PASS 인증 거래 제한",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "'우체국뱅킹' 앱에서는 공동·금융·간편(PIN/패턴/생체)·PASS 인증으로 로그인할 수 있으며, PASS 인증으로 로그인한 경우에도 계좌이체 등 금융거래가 가능하다.",
+        "answer": "X",
+        "trap_type": "예외 삭제(기출 함정)",
+        "correction": {
+          "wrong": "PASS 인증으로 로그인해도 계좌이체 등 금융거래 가능",
+          "right": "PASS 인증은 이체 등 금융거래 불가, 단순 조회만 가능"
+        },
+        "explanation": "'우체국뱅킹' 앱은 공동·금융·간편(PIN/패턴/생체)·PASS 인증 로그인을 지원하지만, PASS 인증은 이체 등 금융거래가 불가하며 단순 조회만 가능합니다.",
+        "key_concept": "PASS 인증 로그인 = 이체 등 금융거래 불가, 단순 조회만 가능!"
+      },
+      {
+        "question_id": "DEP-OX-U09-013",
+        "section": "1. 전자금융",
+        "sub_topic": "1-2. 모바일뱅킹 간편모드 및 비금융 생활혜택",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "'우체국뱅킹' 앱은 고령층을 위한 간편모드(간편홈)와 비금융 생활혜택 서비스 「혜택잇다」를 운영하고 있다.",
+        "answer": "O",
+        "trap_type": "서비스 확인",
+        "correction": null,
+        "explanation": "모바일뱅킹('우체국뱅킹')은 고령층을 위한 간편모드(간편홈) 및 비금융 생활혜택 서비스 「혜택잇다」를 운영하고 있습니다.",
+        "key_concept": "우체국뱅킹 편의 기능 = 고령층 간편모드(간편홈) + 비금융 생활혜택 서비스 「혜택잇다」."
+      },
+      {
+        "question_id": "DEP-OX-U09-014",
+        "section": "1. 전자금융",
+        "sub_topic": "1-2. 우체국페이 주요 서비스",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "stem": "앱 기반 핀테크 서비스인 우체국페이는 제로페이(QR)·제로페이 상품권·포인트 결제(바코드) 등 간편결제, 계좌번호·전화번호·경조 송금 등 간편송금, 모임서비스·더치페이·경조금배달(집배원 현물 배달)·잇다머니 등 생활금융 서비스를 제공한다.",
+        "answer": "O",
+        "trap_type": "서비스 항목 확인",
+        "correction": null,
+        "explanation": "우체국페이는 간편결제(제로페이 QR, 제로페이 상품권, 포인트 바코드 결제), 간편송금(계좌번호·전화번호·경조 송금), 생활금융(모임서비스, 더치페이, 집배원 현물 배달 경조금배달, 잇다머니)을 제공합니다.",
+        "key_concept": "우체국페이 = 간편결제(제로페이 QR/상품권·포인트 바코드) + 간편송금 + 생활금융(모임·더치페이·경조금배달·잇다머니)."
+      },
+      {
+        "question_id": "DEP-OX-U09-015",
+        "section": "1. 전자금융",
+        "sub_topic": "1-2. 기업뱅킹 및 모바일 우체국보험 가입 절차",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "급여이체·그룹이체·대량이체·결재/승인 관리를 제공하는 기업뱅킹은 '우체국뱅킹' 앱에서 비대면 신규 가입이 가능하며, 모바일 우체국보험은 기존 우체국 예금·보험 보유고객이라도 창구에서 별도 가입절차를 거쳐야 한다.",
+        "answer": "X",
+        "trap_type": "채널·절차 반전",
+        "correction": {
+          "wrong": "기업뱅킹 앱 비대면 가입 가능 / 모바일 우체국보험 창구 별도 가입 필요",
+          "right": "기업뱅킹은 우체국 금융창구에서만 가입 가능(개인고객 모드에서 기업고객 모드 전환 이용) / 모바일 우체국보험은 예금·보험 보유고객이 별도 가입절차 없이 앱 설치 및 로그인 인증 등록 후 바로 이용 가능"
+        },
+        "explanation": "기업뱅킹은 우체국 금융창구에서만 가입할 수 있으며(개인고객 모드에서 기업고객 모드 전환 이용), 반대로 모바일 우체국보험은 우체국 예금·보험 보유고객이 별도 가입절차 없이 앱 설치 및 로그인 인증 등록 후 바로 이용할 수 있습니다.",
+        "key_concept": "기업뱅킹 = 금융창구에서만 가입(모드 전환) / 모바일 우체국보험 = 예금·보험 보유고객 별도 가입 없이 앱 설치·인증 등록 후 이용."
+      },
+      {
+        "question_id": "DEP-OX-U09-016",
+        "section": "1. 전자금융",
+        "sub_topic": "1-3. 안전등급 인터넷·모바일 수단 및 개인 한도",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "인터넷·모바일뱅킹에서 인증서와 OTP(디지털 OTP 포함) 또는 HSM 공동인증서와 보안카드를 사용하면 보안등급 중 안전등급에 해당하며, 개인의 자금이체 한도는 1회 1억 원·1일 5억 원이다.",
+        "answer": "O",
+        "trap_type": "등급·한도 확인",
+        "correction": null,
+        "explanation": "인터넷·모바일뱅킹 안전등급의 거래이용수단은 '인증서 + OTP(디지털 OTP 포함)' 또는 'HSM 공동인증서 + 보안카드'이며, 개인 한도는 1회 1억 원, 1일 5억 원입니다.",
+        "key_concept": "안전등급(인터넷·모바일) = 인증서+OTP(디지털 OTP 포함) 또는 HSM 공동인증서+보안카드 / 개인 1억·5억 원."
+      },
+      {
+        "question_id": "DEP-OX-U09-017",
+        "section": "1. 전자금융",
+        "sub_topic": "1-3. 안전등급 법인 한도 및 1일 무제한 별도계약",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "인터넷·모바일뱅킹 안전등급의 법인 자금이체 한도는 1회 5억 원·1일 25억 원이며, 별도계약으로 1일 한도를 무제한으로 적용받으려면 안전등급 수단 이용과 함께 우정사업본부장의 승인이 필요하다.",
+        "answer": "X",
+        "trap_type": "금액 치환·주체 반전",
+        "correction": {
+          "wrong": "법인 1회 5억 원·1일 25억 원 / 우정사업본부장 승인",
+          "right": "법인 1회 10억 원·1일 50억 원 / 관할 지방우정청장 승인"
+        },
+        "explanation": "안전등급 인터넷·모바일뱅킹의 법인 이체한도는 1회 10억 원·1일 50억 원이며, 별도계약(1일 무제한)은 안전등급 수단 이용 및 '관할 지방우정청장 승인'이 필요합니다.",
+        "key_concept": "안전등급 법인(인터넷·모바일) = 1회 10억 / 1일 50억 원, 별도계약(1일 무제한) = 관할 지방우정청장 승인."
+      },
+      {
+        "question_id": "DEP-OX-U09-018",
+        "section": "1. 전자금융",
+        "sub_topic": "1-3. 안전등급 폰뱅킹 한도",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "폰뱅킹 안전등급(OTP 또는 디지털 OTP + 이체비밀번호)의 자금이체 한도는 개인 1회 5천만 원·1일 2억 5천만 원, 법인 1회 1억 원·1일 5억 원이다.",
+        "answer": "O",
+        "trap_type": "금액 확인",
+        "correction": null,
+        "explanation": "폰뱅킹 안전등급은 OTP(디지털 OTP 포함) + 이체비밀번호를 이용하며, 한도는 개인 1회 5천만 원 / 1일 2억 5천만 원, 법인 1회 1억 원 / 1일 5억 원입니다.",
+        "key_concept": "안전등급 폰뱅킹(OTP+이체비밀번호) = 개인 5천만 / 2억 5천만 원, 법인 1억 / 5억 원."
+      },
+      {
+        "question_id": "DEP-OX-U09-019",
+        "section": "1. 전자금융",
+        "sub_topic": "1-3. 일반등급 자금이체 한도",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "보안카드를 이용하는 일반등급의 개인 자금이체 한도는 인터넷·모바일뱅킹(인증서+보안카드)이 1회 3백만 원·1일 5백만 원이고, 폰뱅킹(보안카드+이체비밀번호)이 1회 1천만 원·1일 5천만 원이다.",
+        "answer": "X",
+        "trap_type": "채널별 한도 반전",
+        "correction": {
+          "wrong": "인터넷·모바일 3백만/5백만 원, 폰뱅킹 1천만/5천만 원",
+          "right": "인터넷·모바일 1회 1천만 원·1일 5천만 원, 폰뱅킹 1회 3백만 원·1일 5백만 원 (법인 해당 없음)"
+        },
+        "explanation": "일반등급 개인 한도는 인터넷·모바일뱅킹(인증서+보안카드)이 1회 1천만 원 / 1일 5천만 원, 폰뱅킹(보안카드+이체비밀번호)이 1회 3백만 원 / 1일 5백만 원입니다.",
+        "key_concept": "일반등급(개인) = 인터넷·모바일 1천만/5천만 원, 폰뱅킹 3백만/5백만 원."
+      },
+      {
+        "question_id": "DEP-OX-U09-020",
+        "section": "1. 전자금융",
+        "sub_topic": "1-3. 기본등급 이체한도 및 본인거래 적용",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "우체국이 정한 인증서만 사용하는 기본등급의 자금이체 한도는 인터넷뱅킹 1회 3백만 원·1일 3백만 원, 모바일뱅킹 1회 1천만 원·1일 1천만 원이며, 인터넷뱅킹 기본등급은 본인 우체국계좌 거래나 공과금 납부 등 본인거래에 한해 적용된다.",
+        "answer": "O",
+        "trap_type": "한도·조건 확인",
+        "correction": null,
+        "explanation": "기본등급(우체국이 정한 인증서만 사용)은 인터넷 3백만 원/3백만 원, 모바일 1천만 원/1천만 원이며, 인터넷뱅킹 기본등급은 본인거래(본인 우체국계좌 거래, 공과금 납부 등)에 한해 적용됩니다.",
+        "key_concept": "기본등급 = 인터넷 3백만/3백만 원(본인거래 한정), 모바일 1천만/1천만 원."
+      },
+      {
+        "question_id": "DEP-OX-U09-021",
+        "section": "1. 전자금융",
+        "sub_topic": "1-3. 인터넷·모바일 1일 이체한도 합산 규칙",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "인터넷뱅킹과 모바일뱅킹은 서로 다른 비대면 채널이므로 1일 자금이체한도는 합산하지 않고 각각 별도로 적용된다.",
+        "answer": "X",
+        "trap_type": "규칙 반전(기출 함정)",
+        "correction": {
+          "wrong": "합산하지 않고 각각 별도 적용",
+          "right": "인터넷뱅킹·모바일뱅킹의 1일 자금이체한도는 합산 처리"
+        },
+        "explanation": "인터넷뱅킹과 모바일뱅킹의 1일 자금이체한도는 각각 별도가 아니라 합산하여 처리됩니다.",
+        "key_concept": "인터넷뱅킹 + 모바일뱅킹 1일 자금이체한도 = 합산 처리!"
+      },
+      {
+        "question_id": "DEP-OX-U09-022",
+        "section": "1. 전자금융",
+        "sub_topic": "1-3. 전화번호이체·주소송금·기부금송금 한도",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "전화번호이체·주소송금(경조금배달)·기부금송금은 1회 100만 원·1일 200만 원이 합산 적용되며, 우체국페이 이체한도에 포함되어 차감된다.",
+        "answer": "X",
+        "trap_type": "금액 치환·합산 범위 반전",
+        "correction": {
+          "wrong": "1회 100만 원·1일 200만 원 / 우체국페이 한도에 포함",
+          "right": "1회 200만 원·1일 300만 원 합산 적용 (우체국페이 한도와 별도)"
+        },
+        "explanation": "전화번호이체·주소송금(경조금배달)·기부금송금은 1회 200만 원 / 1일 300만 원이 합산 적용되며, 우체국페이 한도와는 별도로 운영됩니다.",
+        "key_concept": "전화번호이체·주소송금·기부금송금 = 1회 200만 원 / 1일 300만 원 합산 (우체국페이 한도와 별도)."
+      },
+      {
+        "question_id": "DEP-OX-U09-023",
+        "section": "1. 전자금융",
+        "sub_topic": "1-4. 비밀번호·보안매체 연속 오입력 제한",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "계좌·보안카드·폰뱅킹 이체비밀번호, 모바일 인증서(PIN·패턴·생체), OTP(디지털 OTP 포함) 인증번호 등을 연속 5회 이상 오입력하면 온라인 서비스가 제한된다.",
+        "answer": "O",
+        "trap_type": "횟수 확인",
+        "correction": null,
+        "explanation": "계좌·보안카드·폰뱅킹 이체비밀번호, 모바일 인증서(PIN·패턴·생체), OTP(디지털 OTP 포함) 인증번호 등은 연속 5회 이상 오입력 시 온라인 서비스가 제한됩니다.",
+        "key_concept": "비밀번호·보안카드·모바일 인증서·OTP 등 연속 5회 이상 오입력 시 온라인 서비스 제한."
+      },
+      {
+        "question_id": "DEP-OX-U09-024",
+        "section": "1. 전자금융",
+        "sub_topic": "1-4. OTP 전 금융기관 통합 오류 제한",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "OTP 인증번호는 타 금융기관과 별개로 우체국에서 연속 5회 이상 오입력한 경우에만 이용이 제한되며, 전 금융기관 통합 오류 횟수 제한 규정은 없다.",
+        "answer": "X",
+        "trap_type": "예외·규정 삭제(기출 함정)",
+        "correction": {
+          "wrong": "우체국 연속 5회만 적용, 전 금융기관 통합 제한 없음",
+          "right": "우체국 연속 5회 이상 외에 전 금융기관을 통합하여 연속 10회 이상 오입력 시에도 제한"
+        },
+        "explanation": "OTP는 우체국 내 연속 5회 이상 오입력 제한과 더불어, 전 금융기관을 통합하여 연속 10회 이상 오입력한 경우에도 이용이 제한됩니다.",
+        "key_concept": "OTP 오류 제한 = 우체국 연속 5회 이상 + 전 금융기관 통합 연속 10회 이상!"
+      },
+      {
+        "question_id": "DEP-OX-U09-025",
+        "section": "1. 전자금융",
+        "sub_topic": "1-4. 비대면 한도제한 계좌 1일 누적 한도",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "비대면 계좌 개설 시 적용되는 한도제한 계좌의 1일 누적 한도는 우체국 창구 인출·이체 300만 원, 자동화기기 인출·이체 100만 원, 전자금융(인터넷+스마트+폰뱅킹) 이체 100만 원이다.",
+        "answer": "O",
+        "trap_type": "금액 확인",
+        "correction": null,
+        "explanation": "비대면 개설 한도제한 계좌의 1일 누적 한도는 우체국 창구 300만 원(인출·이체), 자동화기기 100만 원(인출·이체), 전자금융(인터넷+스마트+폰뱅킹) 100만 원(이체)입니다.",
+        "key_concept": "비대면 한도제한 계좌(1일 누적) = 창구 300만 원 / 자동화기기 100만 원 / 전자금융(인터넷+스마트+폰) 이체 100만 원."
+      },
+      {
+        "question_id": "DEP-OX-U09-026",
+        "section": "1. 전자금융",
+        "sub_topic": "1-4. 비대면 한도제한 해제 방법 및 증빙 요건",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "비대면 한도제한 계좌의 한도제한 해제는 창구 방문으로만 가능하며, 공과금 자동이체 증빙은 1개월 거래내역만 확인되면 컴퓨터 모니터 촬영본도 인정된다.",
+        "answer": "X",
+        "trap_type": "채널·기간·예외 왜곡",
+        "correction": {
+          "wrong": "창구 방문만 가능 / 1개월 거래내역 / 모니터 촬영본 인정",
+          "right": "창구 방문 또는 우체국뱅킹 비대면 서류 제출 가능 / 공과금 자동이체는 3개월 거래내역 확인 및 주소지 일치 필수(모니터 촬영분 불인정)"
+        },
+        "explanation": "한도제한 해제는 창구 방문 또는 '우체국뱅킹' 비대면 서류 제출(급여수령자·사업자·공과금 자동이체자 증빙서류)로 가능하며, 공과금 자동이체는 3개월 거래내역 확인과 주소지 일치가 필수이고 모니터 촬영분은 인정되지 않습니다.",
+        "key_concept": "한도제한 해제 = 창구 또는 우체국뱅킹 비대면 제출 / 공과금 자동이체 3개월 거래내역 + 주소지 일치(모니터 촬영분 불가)."
+      },
+      {
+        "question_id": "DEP-OX-U09-027",
+        "section": "1. 전자금융",
+        "sub_topic": "1-5. 일반 자동화기기(CD/ATM) 취급 업무",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우체국 CD/ATM에서는 입금·출금·조회, 계좌이체·해외송금, 통장·보험정리, 무통장·무카드거래, 공과금·대학등록금 납부 등의 업무를 처리할 수 있다.",
+        "answer": "O",
+        "trap_type": "업무 범위 확인",
+        "correction": null,
+        "explanation": "CD/ATM은 입금·출금·조회, 계좌이체·해외송금, 통장/보험정리, 무통장/무카드거래, 공과금·대학등록금 납부 등 다양한 금융업무를 지원합니다.",
+        "key_concept": "CD/ATM = 입출금·조회, 계좌이체·해외송금, 통장/보험정리, 무통장/무카드거래, 공과금·대학등록금 납부."
+      },
+      {
+        "question_id": "DEP-OX-U09-028",
+        "section": "1. 전자금융",
+        "sub_topic": "1-5. 스마트ATM 인증 방식 및 가능 창구업무",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "스마트ATM은 화상인증(신분증 복사+얼굴 촬영) 및 지문·얼굴 생체인증으로 수시입출식예금 개설과 통장 재발급은 가능하지만, 저축성예금 계좌 개설과 보안카드·카드형 OTP 발급, 인터넷뱅킹 신규가입은 처리할 수 없다.",
+        "answer": "X",
+        "trap_type": "업무 범위 축소",
+        "correction": {
+          "wrong": "저축성예금 개설, 보안카드·카드형 OTP 발급, 인터넷뱅킹 신규가입 불가",
+          "right": "수시입출식·저축성예금 계좌 개설, 체크카드 발급, 보안카드·카드형 OTP 발급, 인터넷뱅킹 신규가입, 통장(재)발급, 분실신고·해제 모두 가능"
+        },
+        "explanation": "스마트ATM은 화상인증 및 지문·얼굴 생체인증으로 수시입출식·저축성예금 계좌 개설, 체크카드 발급, 보안매체(보안카드·카드형 OTP) 발급, 인터넷뱅킹 신규가입, 통장(재)발급, 분실신고/해제 등 창구업무까지 처리 가능합니다.",
+        "key_concept": "스마트ATM = 화상·생체인증 / 수시입출식·저축성예금 개설, 체크카드, 보안카드·카드형 OTP, 인터넷뱅킹 신규, 통장(재)발급, 분실신고/해제."
+      },
+      {
+        "question_id": "DEP-OX-U09-029",
+        "section": "2. 통합멤버십 (잇다머니)",
+        "sub_topic": "2. 잇다머니 개요 및 적립포인트",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "통합멤버십('잇다머니')은 체크카드·우체국쇼핑·이벤트 참여 등으로 적립한 포인트를 '1포인트 = 1원'으로 통합 사용하는 서비스이며, '우체국뱅킹'과 '우체국페이' 앱에서 가입 및 탈회가 가능하다.",
+        "answer": "O",
+        "trap_type": "개념·비율 확인",
+        "correction": null,
+        "explanation": "잇다머니는 체크카드·우체국쇼핑·이벤트 등으로 모은 포인트를 1포인트 = 1원으로 통합 사용하는 멤버십 서비스이며, 우체국뱅킹과 우체국페이 앱에서 가입 및 탈회할 수 있습니다.",
+        "key_concept": "잇다머니 = 1포인트=1원 통합 사용, 우체국뱅킹·우체국페이 앱 가입/탈회, 적립포인트=체크카드·쇼핑·이벤트."
+      },
+      {
+        "question_id": "DEP-OX-U09-030",
+        "section": "2. 통합멤버십 (잇다머니)",
+        "sub_topic": "2. 충전포인트 한도",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "'잇다머니'의 충전포인트는 우체국 계좌를 연결해 선불 충전하는 방식으로, 건당 50만 원, 1일 100만 원, 총 보유한도 300만 원이 적용된다.",
+        "answer": "X",
+        "trap_type": "금액 치환",
+        "correction": {
+          "wrong": "건당 50만 원 / 1일 100만 원 / 총 보유한도 300만 원",
+          "right": "건당 30만 원 / 1일 50만 원 / 총 보유한도 200만 원"
+        },
+        "explanation": "우체국 계좌 연결 선불 충전 방식인 충전포인트의 한도는 건당 30만 원, 1일 50만 원, 총 보유한도 200만 원입니다.",
+        "key_concept": "잇다머니 충전포인트 한도 = 건당 30만 원 / 1일 50만 원 / 총 보유한도 200만 원."
+      },
+      {
+        "question_id": "DEP-OX-U09-031",
+        "section": "2. 통합멤버십 (잇다머니)",
+        "sub_topic": "2. 선물포인트 한도 및 재선물 제한",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "'잇다머니'의 선물포인트는 회원 간 포인트를 선물하는 유형으로 건당 10만 원·1일 30만 원·월 50만 원 한도가 적용되며, 받은 선물 포인트는 재선물할 수 없다.",
+        "answer": "O",
+        "trap_type": "한도·예외 확인",
+        "correction": null,
+        "explanation": "회원 간 선물포인트는 건당 10만 원, 1일 30만 원, 월 50만 원의 한도가 적용되며, 한 번 받은 선물 포인트는 다른 회원에게 재선물할 수 없습니다.",
+        "key_concept": "잇다머니 선물포인트 = 건당 10만 / 1일 30만 / 월 50만 원, 받은 선물 포인트 재선물 불가."
+      },
+      {
+        "question_id": "DEP-OX-U09-032",
+        "section": "2. 통합멤버십 (잇다머니)",
+        "sub_topic": "2. 전환포인트 전환 시점",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "기존 체크카드 및 우체국쇼핑 포인트는 '잇다머니' 통합멤버십 가입 즉시 실시간으로 전환포인트로 전환된다.",
+        "answer": "X",
+        "trap_type": "시점 치환",
+        "correction": {
+          "wrong": "멤버십 가입 즉시 실시간 전환",
+          "right": "멤버십 가입 후 익일에 일괄 전환(1:1)"
+        },
+        "explanation": "전환포인트는 기존 체크카드·우체국쇼핑 포인트가 멤버십 가입 후 '익일'에 1:1 비율로 일괄 전환되는 포인트입니다.",
+        "key_concept": "잇다머니 전환포인트 = 기존 체크카드·쇼핑 포인트가 멤버십 가입 후 '익일'에 1:1 일괄 전환."
+      },
+      {
+        "question_id": "DEP-OX-U09-033",
+        "section": "3. 우편환 · 대체",
+        "sub_topic": "3. 우편환의 의의 및 종류",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우편환은 「우편환법」에 따라 온라인망이 설치되지 않은 지역 송금 등을 위해 이용되는 환증서 송금 수단으로, 통상환·온라인환·경조금배달서비스가 있다.",
+        "answer": "O",
+        "trap_type": "정의·종류 확인",
+        "correction": null,
+        "explanation": "우편환은 「우편환법」에 따라 온라인망 미설치 지역 송금 등에 이용되는 환증서 송금 수단이며, 통상환·온라인환·경조금배달서비스로 구성됩니다.",
+        "key_concept": "우편환(「우편환법」) = 환증서 송금 수단(통상환, 온라인환, 경조금배달서비스)."
+      },
+      {
+        "question_id": "DEP-OX-U09-034",
+        "section": "3. 우편환 · 대체",
+        "sub_topic": "3. 우편대체와 우편환 구분",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우편대체는 환증서를 발행해 온라인망 미설치 지역으로 송금하는 수단이며, 세금·공과금 수납, 연금·급여 지급, 자동이체, 수표 발행 등을 처리하는 계좌 기반 자금결제 제도는 우편환이다.",
+        "answer": "X",
+        "trap_type": "개념 상호 치환",
+        "correction": {
+          "wrong": "우편대체=환증서 송금 / 우편환=계좌 기반 자금결제",
+          "right": "우편환=환증서 송금 수단 / 우편대체=우편대체계좌를 통한 세금·공과금 수납, 연금·급여 지급, 자동이체, 수표 발행 자금결제 제도"
+        },
+        "explanation": "우편환과 우편대체의 개념이 서로 바뀌었습니다. 환증서 송금 수단이 '우편환'이고, 우편대체계좌를 통해 세금·공과금 수납, 연금·급여 지급, 자동이체, 수표 발행 등을 처리하는 자금결제 제도가 '우편대체'입니다.",
+        "key_concept": "우편대체 = 우편대체계좌로 세금·공과금 수납, 연금·급여 지급, 자동이체, 수표 발행 처리."
+      },
+      {
+        "question_id": "DEP-OX-U09-035",
+        "section": "4. 외국환 (해외송금 및 환전)",
+        "sub_topic": "4. 외국환 업무의 법적 근거",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "우체국 외국환 업무의 법적 근거는 「외국환거래법 시행령」 제14조제3호(체신관서의 업무와 직접 관련된 외국환 업무)이다.",
+        "answer": "O",
+        "trap_type": "법령 조문 확인",
+        "correction": null,
+        "explanation": "우체국 외국환 업무는 「외국환거래법 시행령」 제14조제3호에 규정된 '체신관서의 업무와 직접 관련된 외국환 업무'를 법적 근거로 합니다.",
+        "key_concept": "우체국 외국환 법적 근거 = 「외국환거래법 시행령」 제14조제3호(체신관서의 업무와 직접 관련된 외국환 업무)."
+      },
+      {
+        "question_id": "DEP-OX-U09-036",
+        "section": "4. 외국환 (해외송금 및 환전)",
+        "sub_topic": "4. 외국환 이용시간",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "우체국 외국환 업무의 이용시간은 창구 09:00~16:00이며, 인터넷·CD/ATM·스마트뱅킹은 시스템 점검시간 없이 연중 24시간 이용할 수 있다.",
+        "answer": "X",
+        "trap_type": "시간 치환·예외 삭제",
+        "correction": {
+          "wrong": "창구 09:00~16:00 / 점검시간 없이 24시간",
+          "right": "창구 09:00~16:30 / 인터넷·CD/ATM·스마트뱅킹은 연중 24시간(점검시간 23:50~00:10 제외)"
+        },
+        "explanation": "외국환 업무 이용시간은 창구 '09:00~16:30'이며, 인터넷·CD/ATM·스마트뱅킹은 연중 24시간이나 점검시간(23:50~00:10)은 제외됩니다.",
+        "key_concept": "외국환 이용시간 = 창구 09:00~16:30 / 비대면·ATM 연중 24시간(점검시간 23:50~00:10 제외)."
+      },
+      {
+        "question_id": "DEP-OX-U09-037",
+        "section": "4. 외국환 (해외송금 및 환전)",
+        "sub_topic": "4. 거래외국환은행 지정 제도",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "2026년 1월 1일 거래외국환은행 지정 제도가 폐지됨에 따라 내국인 거주자는 물론 외국인·국민인 비거주자도 소액 해외송금 시 거래외국환은행을 지정하지 않아도 된다.",
+        "answer": "X",
+        "trap_type": "예외 삭제·대상 확대",
+        "correction": {
+          "wrong": "외국인·국민인 비거주자도 지정 불필요",
+          "right": "내국인 거주자 지정 제도만 2026. 1. 1. 폐지 / 외국인·국민인 비거주자는 송금금액과 무관하게 거래외국환은행 지정 필수"
+        },
+        "explanation": "2026. 1. 1. 폐지된 것은 '내국인 거주자'의 거래외국환은행 지정 제도이며, 외국인 및 국민인 비거주자는 송금금액과 무관하게 거래외국환은행 지정이 필수입니다.",
+        "key_concept": "거래외국환은행 지정 = 내국인 거주자 2026.1.1. 폐지 / 외국인·국민인 비거주자는 금액 무관 지정 필수."
+      },
+      {
+        "question_id": "DEP-OX-U09-038",
+        "section": "4. 외국환 (해외송금 및 환전)",
+        "sub_topic": "4-1. SWIFT 해외송금 제휴사·거래유형·통화·소요시간",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "SWIFT 해외송금은 신한은행과 제휴한 계좌송금(당발·타발·자동송금) 방식으로, USD 등 13종 통화를 송금할 수 있으며 소요시간은 3~5영업일이다.",
+        "answer": "O",
+        "trap_type": "비교표 확인",
+        "correction": null,
+        "explanation": "SWIFT 해외송금은 신한은행 제휴 계좌송금(당발·타발·자동송금)이며, 송금통화는 USD 등 13종, 소요시간은 3~5영업일입니다.",
+        "key_concept": "SWIFT 해외송금 = 신한은행, 계좌송금(당발·타발·자동), USD 등 13종, 3~5영업일."
+      },
+      {
+        "question_id": "DEP-OX-U09-039",
+        "section": "4. 외국환 (해외송금 및 환전)",
+        "sub_topic": "4-1. SWIFT 해외송금 채널 및 내국인 거주자 한도",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "SWIFT 해외송금은 창구·인터넷·CD/ATM·스마트뱅킹에서 모두 이용할 수 있으며, 내국인 거주자는 연간 10만 불 이하까지 송금 가능하고 초과 시에는 창구 대면으로 건당 5천 불 이하까지 송금할 수 있다.",
+        "answer": "O",
+        "trap_type": "채널·한도 확인",
+        "correction": null,
+        "explanation": "SWIFT 해외송금은 창구·인터넷·CD/ATM·스마트뱅킹 전 채널에서 가능하며, 내국인 거주자는 연간 10만 불 이하(초과 시 창구 대면 건당 5천 불 이하) 한도가 적용됩니다.",
+        "key_concept": "SWIFT = 창구·인터넷·CD/ATM·스마트뱅킹 / 내국인 거주자 연 10만 불 이하(초과 시 창구 대면 건당 5천 불 이하)."
+      },
+      {
+        "question_id": "DEP-OX-U09-040",
+        "section": "4. 외국환 (해외송금 및 환전)",
+        "sub_topic": "4-1. MoneyGram 특급송금 통화·한도·이용채널",
+        "difficulty": "상",
+        "target_time_sec": 20,
+        "stem": "MoneyGram 특급송금은 USD 등 13종 통화로 1일 1회 1만 불까지 송금할 수 있으며, 창구·인터넷·스마트뱅킹뿐만 아니라 CD/ATM에서도 이용할 수 있다.",
+        "answer": "X",
+        "trap_type": "통화·금액·채널 치환",
+        "correction": {
+          "wrong": "USD 등 13종 / 1일 1회 1만 불 / CD/ATM 이용 가능",
+          "right": "USD 전용 / 1일 1회 8천 불 한도 / CD/ATM 이용 불가(창구·인터넷·스마트뱅킹만 가능)"
+        },
+        "explanation": "MoneyGram 특급송금은 USD 통화만 취급하며 1일 1회 8천 불 한도가 적용됩니다. 또한 창구·인터넷·스마트뱅킹에서만 이용 가능하고 CD/ATM은 불가합니다.",
+        "key_concept": "MoneyGram = USD 전용(1일 1회 8천 불 한도), 창구·인터넷·스마트뱅킹 가능(CD/ATM 불가)."
+      },
+      {
+        "question_id": "DEP-OX-U09-041",
+        "section": "4. 외국환 (해외송금 및 환전)",
+        "sub_topic": "4-1. MoneyGram 특급송금 제휴사·방식·소요시간·내국인 한도",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "MoneyGram 특급송금은 신한은행·머니그램社와 제휴한 무계좌 실시간 송금(8자리 송금번호 REF.NO + 영문명)으로 송금 후 약 10분이 소요되며, 내국인 거주자는 연간 10만 불 이하(초과 시 창구 대면 건당 5천 불 이하) 한도가 적용된다.",
+        "answer": "O",
+        "trap_type": "비교표 확인",
+        "correction": null,
+        "explanation": "MoneyGram 특급송금은 신한은행·머니그램社 제휴, 무계좌 실시간 송금(8자리 REF.NO+영문명), 송금 후 약 10분 소요, 내국인 거주자 연간 10만 불 이하(초과 시 창구 대면 건당 5천 불 이하)입니다.",
+        "key_concept": "MoneyGram = 신한은행·머니그램社, 무계좌(8자리 REF.NO+영문명), 약 10분, 내국인 연 10만 불 이하(초과 시 창구 대면 건당 5천 불 이하)."
+      },
+      {
+        "question_id": "DEP-OX-U09-042",
+        "section": "4. 외국환 (해외송금 및 환전)",
+        "sub_topic": "4-1. 간편 해외송금 제휴사·유형·통화·소요시간",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "간편 해외송금은 핀테크 업체 ㈜와이어바알리社와 제휴한 당발송금 전용 서비스(계좌·방문·배달·전자지갑)로, 43개국 해당국가 통화를 취급하며 즉시~2영업일이 소요된다.",
+        "answer": "O",
+        "trap_type": "비교표 확인",
+        "correction": null,
+        "explanation": "간편 해외송금은 ㈜와이어바알리社(핀테크)와 제휴한 당발송금 전용 서비스(계좌·방문·배달·전자지갑)이며, 43개국 해당국가 통화 송금이 가능하고 소요시간은 즉시~2영업일입니다.",
+        "key_concept": "간편 해외송금 = ㈜와이어바알리社, 당발송금 전용(계좌·방문·배달·전자지갑), 43개국 통화, 즉시~2영업일."
+      },
+      {
+        "question_id": "DEP-OX-U09-043",
+        "section": "4. 외국환 (해외송금 및 환전)",
+        "sub_topic": "4-1. 간편 해외송금 이용채널 및 외국인 이용 여부",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "간편 해외송금은 우체국 창구와 인터넷뱅킹에서도 신청할 수 있으며, 외국인·비거주자도 연간 5만 불 이하 한도로 이용할 수 있다.",
+        "answer": "X",
+        "trap_type": "채널·대상 왜곡(기출 함정)",
+        "correction": {
+          "wrong": "창구·인터넷뱅킹 신청 가능 / 외국인·비거주자 연 5만 불 가능",
+          "right": "스마트뱅킹만 가능(창구·인터넷·ATM 불가) / 외국인·비거주자는 송금 불가"
+        },
+        "explanation": "간편 해외송금은 스마트뱅킹에서만 이용 가능(창구·인터넷·ATM 불가)하며, 외국인 및 비거주자는 송금이 불가합니다.",
+        "key_concept": "간편 해외송금 = 스마트뱅킹 전용(창구·인터넷·ATM 불가), 외국인·비거주자 송금 불가!"
+      },
+      {
+        "question_id": "DEP-OX-U09-044",
+        "section": "4. 외국환 (해외송금 및 환전)",
+        "sub_topic": "4-1. 간편 해외송금 내국인 거주자 한도",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "간편 해외송금에서 내국인 거주자의 송금 한도는 건당 5천 불·연간 10만 불 이하이며, 한도를 초과할 경우 송금이 불가하다.",
+        "answer": "O",
+        "trap_type": "한도·초과 규칙 확인",
+        "correction": null,
+        "explanation": "간편 해외송금은 내국인 거주자 기준 건당 5천 불 / 연간 10만 불 이하 한도가 적용되며, SWIFT·MoneyGram과 달리 초과 시 창구 대면 추가 송금 없이 송금 불가입니다.",
+        "key_concept": "간편 해외송금 내국인 한도 = 건당 5천 불 / 연간 10만 불 이하 (초과 시 송금 불가)."
+      },
+      {
+        "question_id": "DEP-OX-U09-045",
+        "section": "4. 외국환 (해외송금 및 환전)",
+        "sub_topic": "4-1. 외국인·비거주자 해외송금 한도 합산",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "외국인·비거주자의 해외송금 한도는 SWIFT 해외송금 연간 5만 불 이하, MoneyGram 특급송금 연간 5만 불 이하로 각각 별도 적용되어 합계 연간 10만 불까지 송금할 수 있다.",
+        "answer": "X",
+        "trap_type": "합산 규칙 반전",
+        "correction": {
+          "wrong": "SWIFT·머니그램 각각 별도 적용(합계 연 10만 불)",
+          "right": "SWIFT·머니그램을 합산하여 연간 5만 불 이하"
+        },
+        "explanation": "외국인·비거주자의 해외송금 한도는 SWIFT 해외송금과 MoneyGram 특급송금을 합산하여 연간 5만 불 이하입니다(간편 해외송금은 불가).",
+        "key_concept": "외국인·비거주자 한도 = SWIFT + MoneyGram 합산 연간 5만 불 이하 (간편 해외송금 불가)."
+      },
+      {
+        "question_id": "DEP-OX-U09-046",
+        "section": "4. 외국환 (해외송금 및 환전)",
+        "sub_topic": "4-2. 외화환전 예약서비스 수령일 및 한도",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "외화환전 예약서비스는 신청 당일에도 지정 우체국에서 외화 실물을 수령할 수 있으며, 환전 한도는 건당 200만 원 이내이다.",
+        "answer": "X",
+        "trap_type": "제한 삭제·금액 치환",
+        "correction": {
+          "wrong": "신청 당일 수령 가능 / 건당 200만 원 이내",
+          "right": "신청 당일 수령 불가 / 환전 한도 건당 100만 원 이내"
+        },
+        "explanation": "외화환전 예약서비스는 신청 당일 수령이 불가하며, 환전 한도는 건당 100만 원 이내입니다.",
+        "key_concept": "외화환전 예약서비스 = 신청 당일 수령 불가, 환전 한도 건당 100만 원 이내."
+      },
+      {
+        "question_id": "DEP-OX-U09-047",
+        "section": "4. 외국환 (해외송금 및 환전)",
+        "sub_topic": "4-2. 외화환전 예약서비스 수령처 및 취급 통화",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "stem": "외화환전 예약서비스는 창구·인터넷·스마트뱅킹에서 결제 후 지정 우체국 또는 제휴 하나은행 지점(환전소)에서 실물을 수령하며, USD·EUR·JPY·CNY·CAD·AUD·HKD·THB·SGD·GBP 등 10종 통화를 취급한다.",
+        "answer": "O",
+        "trap_type": "제휴사·통화 확인",
+        "correction": null,
+        "explanation": "외화환전 예약서비스는 창구·인터넷·스마트뱅킹 결제 후 지정 우체국 또는 제휴 하나은행 지점(환전소)에서 실물을 수령하며, 10종 통화(USD, EUR, JPY, CNY, CAD, AUD, HKD, THB, SGD, GBP)를 취급합니다.",
+        "key_concept": "외화환전 예약 = 지정 우체국 또는 하나은행 지점(환전소) 수령 / 10종 통화."
+      },
+      {
+        "question_id": "DEP-OX-U09-048",
+        "section": "4. 외국환 (해외송금 및 환전)",
+        "sub_topic": "4-2. 외화배달 서비스 배달방식 및 수령일 지정",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "외화배달 서비스는 우편(맞춤형 계약등기)으로 외화 실물을 배달하며, 수령일은 신청일로부터 3영업일~10영업일 이내로 지정할 수 있다.",
+        "answer": "O",
+        "trap_type": "방식·기간 확인",
+        "correction": null,
+        "explanation": "외화배달 서비스는 우편(맞춤형 계약등기)으로 실물을 배달하며, 수령일은 신청일로부터 3영업일 ~ 10영업일 이내로 지정합니다.",
+        "key_concept": "외화배달 서비스 = 우편(맞춤형 계약등기) 배달, 수령일 지정은 신청일로부터 3~10영업일 이내."
+      },
+      {
+        "question_id": "DEP-OX-U09-049",
+        "section": "4. 외국환 (해외송금 및 환전)",
+        "sub_topic": "4-2. 외화배달 서비스 접수 채널 및 취급 통화",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "외화배달 서비스는 우체국 창구와 인터넷·스마트뱅킹에서 모두 접수할 수 있으며, 외화환전 예약서비스와 동일하게 10종 통화를 배달받을 수 있다.",
+        "answer": "X",
+        "trap_type": "채널·통화 수 치환(기출 함정)",
+        "correction": {
+          "wrong": "우체국 창구 접수 가능 / 10종 통화 배달",
+          "right": "비대면 채널(인터넷·스마트뱅킹)만 가능(우체국 창구 접수 불가) / 취급 통화 4종(USD·EUR·JPY·CNY)만 가능"
+        },
+        "explanation": "외화배달 서비스는 비대면 채널(인터넷·스마트뱅킹) 전용으로 우체국 창구 접수가 불가하며, 취급 통화도 USD·EUR·JPY·CNY 4종만 가능합니다.",
+        "key_concept": "외화배달 서비스 = 비대면(인터넷·스마트뱅킹) 전용(창구 불가) + 4종 통화(USD·EUR·JPY·CNY)."
+      },
+      {
+        "question_id": "DEP-OX-U09-050",
+        "section": "5. 제휴서비스",
+        "sub_topic": "5. 제휴서비스 법적 근거 및 규모",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "우체국 제휴서비스는 「우정사업 운영에 관한 특례법 시행령」 제2조(제1항 부가통신·정보처리업, 제7항 위임·위탁업무)를 법적 근거로 하며, 창구망 개방 11개와 시스템 개방 10개를 합쳐 총 21개 업무를 운영한다.",
+        "answer": "O",
+        "trap_type": "법령·숫자 확인",
+        "correction": null,
+        "explanation": "제휴서비스의 법적 근거는 「우정사업 운영에 관한 특례법 시행령」 제2조(제1항 부가통신·정보처리업, 제7항 위임·위탁업무)이며, 규모는 창구망 개방 11개 + 시스템 개방 10개 = 총 21개 업무입니다.",
+        "key_concept": "제휴서비스 = 우정사업특례법 시행령 제2조(1항 부가통신·정보처리업, 7항 위임·위탁업무) / 창구망 11 + 시스템 10 = 총 21개."
+      },
+      {
+        "question_id": "DEP-OX-U09-051",
+        "section": "5. 제휴서비스",
+        "sub_topic": "5-1. 창구망 공동이용 제휴은행 수 및 거래 방식",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "창구망 공동이용 서비스는 14개 제휴은행 고객이 우체국 창구 및 자동화기기에서 타행환이 아닌 자행거래 방식으로 입금·출금·조회 서비스를 이용할 수 있는 제도이다.",
+        "answer": "O",
+        "trap_type": "숫자·방식 확인",
+        "correction": null,
+        "explanation": "창구망 공동이용은 14개 제휴은행 고객이 우체국 창구 및 자동화기기에서 타행환이 아닌 '자행거래 방식'으로 입·출금·조회를 이용하는 서비스입니다.",
+        "key_concept": "창구망 공동이용 = 14개 제휴은행, 우체국 창구·ATM에서 타행환 아닌 '자행거래 방식' 입·출금·조회."
+      },
+      {
+        "question_id": "DEP-OX-U09-052",
+        "section": "5. 제휴서비스",
+        "sub_topic": "5-1. 창구망 공동이용 제한사항",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "창구망 공동이용 서비스를 이용하면 우체국 창구에서 제휴은행 통장을 재발행하거나 해지할 수 있으며, 우체국 자동화기기에서 제휴은행 통장정리도 가능하다.",
+        "answer": "X",
+        "trap_type": "불가 항목 반전(기출 함정)",
+        "correction": {
+          "wrong": "창구에서 통장 재발행·해지 가능 / 자동화기기 통장정리 가능",
+          "right": "창구에서 제휴은행 통장 신규발행(재발행) 및 해지 불가 / 자동화기기에서는 카드 거래만 가능(통장정리 불가)"
+        },
+        "explanation": "창구망 공동이용 시 우체국 창구에서는 제휴은행 통장의 신규발행(재발행) 및 해지가 불가하며, 자동화기기에서는 카드 거래만 가능하고 통장정리는 불가합니다.",
+        "key_concept": "창구망 공동이용 제한 = 창구 통장 신규·재발행·해지 불가 / ATM 카드 거래만 가능(통장정리 불가)."
+      },
+      {
+        "question_id": "DEP-OX-U09-053",
+        "section": "5. 제휴서비스",
+        "sub_topic": "5-1. 노란우산 판매대행 기관 및 가입대상",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우체국에서 판매대행하는 노란우산은 중소기업중앙회의 공적 공제 상품으로, 소기업·소상공인 대표자뿐만 아니라 프리랜서 중 사업소득원천징수영수증 발급이 가능한 무등록 소상공인도 가입할 수 있다.",
+        "answer": "O",
+        "trap_type": "기관·대상 확인",
+        "correction": null,
+        "explanation": "노란우산은 중소기업중앙회 공적 공제이며, 가입대상은 소기업·소상공인 대표자 및 무등록 소상공인(프리랜서 중 사업소득원천징수영수증 발급 가능자)입니다.",
+        "key_concept": "노란우산(중소기업중앙회 공적 공제) = 소기업·소상공인 대표자 + 무등록 소상공인(사업소득원천징수영수증 발급 가능 프리랜서)."
+      },
+      {
+        "question_id": "DEP-OX-U09-054",
+        "section": "5. 제휴서비스",
+        "sub_topic": "5-1. 노란우산 주요 혜택(소득공제·상해보험·복리)",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "노란우산은 압류·담보·양도가 금지되고 연 단리이율이 적용되며, 무료상해보험 1년 제공과 연간 최대 500만 원 한도 소득공제 혜택을 제공한다.",
+        "answer": "X",
+        "trap_type": "숫자·기간·이율 치환",
+        "correction": {
+          "wrong": "연 단리이율 / 무료상해보험 1년 / 연간 최대 500만 원 한도 소득공제",
+          "right": "연 복리이율 / 무료상해보험 2년 / 연간 최대 600만 원 한도 소득공제('25.1.1. 확대)"
+        },
+        "explanation": "노란우산의 혜택은 압류·담보·양도 금지, 무료상해보험 2년, 연간 최대 600만 원 한도 소득공제('25.1.1. 확대), 연 복리이율 적용입니다.",
+        "key_concept": "노란우산 혜택 = 압류·담보·양도 금지, 무료상해보험 2년, 연 최대 600만 원 소득공제('25.1.1. 확대), 연 복리이율."
+      },
+      {
+        "question_id": "DEP-OX-U09-055",
+        "section": "5. 제휴서비스",
+        "sub_topic": "5-1. 노란우산 기 가입자 및 강제 해지 재청약 제한",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "노란우산은 강제 해지 후 6개월이 지나면 우체국에서 재청약이 가능하며, 기 가입자라도 청약 전 기가입 여부 조회 없이 추가로 신규 청약할 수 있다.",
+        "answer": "X",
+        "trap_type": "기간 치환·제한 삭제(기출 함정)",
+        "correction": {
+          "wrong": "강제 해지 후 6개월 경과 시 재청약 / 기 가입자 조회 없이 추가 청약 가능",
+          "right": "기 가입자 또는 강제 해지 후 1년 미경과 시 신규·재청약 불가(청약 전 기가입 여부 조회 필수)"
+        },
+        "explanation": "노란우산은 기 가입자이거나 강제 해지 후 1년이 경과하지 않은 경우 신규·재청약이 불가하므로, 청약 전 기가입 여부 조회가 필수입니다.",
+        "key_concept": "노란우산 제한 = 기 가입자 또는 강제 해지 후 1년 미경과 시 신규·재청약 불가(청약 전 기가입 조회 필수)."
+      },
+      {
+        "question_id": "DEP-OX-U09-056",
+        "section": "5. 제휴서비스",
+        "sub_topic": "5-1. 우체국 CMS 업무(자금관리서비스)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "우체국 CMS(자금관리서비스) 업무는 신한·롯데·삼성·현대카드 등 7개 제휴회사 대금을 우체국에서 무통장 입금·이체로 수납하며, 우정정보관리원이 입금내역 실시간 전송 및 정산계좌 일괄 이체를 수행한다.",
+        "answer": "O",
+        "trap_type": "기관·숫자 확인",
+        "correction": null,
+        "explanation": "우체국 CMS 업무는 신한·롯데·삼성·현대카드 등 7개 제휴회사 대금을 우체국에서 무통장 입금·이체로 수납하고, 우정정보관리원이 입금내역 실시간 전송 및 정산계좌 일괄 이체를 처리합니다.",
+        "key_concept": "우체국 CMS = 7개 제휴회사 대금 무통장 입금·이체 수납 / 우정정보관리원이 실시간 전송·정산계좌 일괄 이체."
+      },
+      {
+        "question_id": "DEP-OX-U09-057",
+        "section": "5. 제휴서비스",
+        "sub_topic": "5-1. 우체국 CMS 수수료 통보 및 정산 일정",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "우체국 CMS 업무의 수수료 정산은 우정정보관리원이 익월 20일까지 수수료 내역을 통보하고 매달 10일에 수수료를 출금 정산하는 일정으로 진행된다.",
+        "answer": "X",
+        "trap_type": "날짜 상호 치환",
+        "correction": {
+          "wrong": "익월 20일까지 통보 / 매달 10일 출금 정산",
+          "right": "익월 10일까지 수수료 내역 통보 / 매달 20일 수수료 출금 정산"
+        },
+        "explanation": "우체국 CMS 수수료 정산은 우정정보관리원이 '익월 10일'까지 수수료 내역을 통보한 뒤, '매달 20일'에 수수료를 출금 정산합니다.",
+        "key_concept": "우체국 CMS 수수료 일정 = 익월 10일까지 내역 통보 → 매달 20일 출금 정산!"
+      },
+      {
+        "question_id": "DEP-OX-U09-058",
+        "section": "5. 제휴서비스",
+        "sub_topic": "5-1. 카드 업무 대행(제휴 신용카드 — 하나카드)",
+        "difficulty": "중",
+        "target_time_sec": 15,
+        "stem": "우체국 제휴 신용카드(하나카드)는 개인 만 17세 이상이면 소득 유무와 관계없이 발급 대상이 되며, 결제계좌는 우체국 요구불 계좌 외에 우체국 저축성예금이나 타행 계좌도 지정할 수 있다.",
+        "answer": "X",
+        "trap_type": "연령·요건·계좌 제한 치환",
+        "correction": {
+          "wrong": "개인 만 17세 이상 소득 무관 / 저축성예금·타행 계좌 결제계좌 가능",
+          "right": "개인 19세 이상 소득이 있는 자(법인·임의단체는 카드사별 심사) / 결제계좌는 우체국 요구불(수시입출식) 계좌만 가능"
+        },
+        "explanation": "제휴 신용카드(하나카드) 발급대상은 개인 '19세 이상 소득이 있는 자' 및 법인·임의단체(카드사별 심사)이며, 결제계좌는 '우체국 요구불(수시입출식) 계좌만' 가능합니다.",
+        "key_concept": "제휴 신용카드(하나카드) = 개인 19세 이상 소득 있는 자·법인·임의단체 / 결제계좌 = 우체국 요구불(수시입출식) 계좌만 가능."
+      },
+      {
+        "question_id": "DEP-OX-U09-059",
+        "section": "5. 제휴서비스",
+        "sub_topic": "5-1. 증권계좌 개설 대행 규모 및 업무",
+        "difficulty": "하",
+        "target_time_sec": 15,
+        "stem": "우체국 증권계좌 개설 대행 업무는 증권 16개사·선물 1개사를 대상으로 하며, 우체국 고객(성년 본인 한정)의 증권·선물 계좌 개설, 제휴카드 발급, 자금이체, 비밀번호 변경 업무를 처리한다.",
+        "answer": "O",
+        "trap_type": "숫자·업무 범위 확인",
+        "correction": null,
+        "explanation": "증권계좌 개설 대행(증권 16개사·선물 1개사)은 우체국 고객(성년 본인 한정)의 증권·선물 계좌 개설, 제휴카드 발급, 자금이체, 비밀번호 변경을 취급합니다.",
+        "key_concept": "증권계좌 개설 대행 = 증권 16개사·선물 1개사, 우체국 고객(성년 본인 한정), 계좌 개설·제휴카드·자금이체·비밀번호 변경."
+      },
+      {
+        "question_id": "DEP-OX-U09-060",
+        "section": "5. 제휴서비스",
+        "sub_topic": "5-1. 증권계좌 개설 대행 제한(미성년자·신규 불가 증권사)",
+        "difficulty": "상",
+        "target_time_sec": 15,
+        "stem": "우체국 증권계좌 개설 대행은 미성년자라도 법정대리인이 동반하면 개설할 수 있으며, 제휴 증권사 중 DB증권과 우리투자 계좌도 우체국에서 신규 개설이 가능하다.",
+        "answer": "X",
+        "trap_type": "대상 확대·예외 삭제",
+        "correction": {
+          "wrong": "미성년자 법정대리인 동반 개설 가능 / DB증권·우리투자 신규 개설 가능",
+          "right": "우체국 고객 중 성년 본인 한정(미성년자·대리 불가) / DB증권·우리투자는 신규 개설 불가"
+        },
+        "explanation": "증권계좌 개설 대행은 '우체국 고객(성년 본인 한정)'만 이용할 수 있으며, DB증권과 우리투자는 신규 개설이 불가합니다.",
+        "key_concept": "증권계좌 개설 대행 제한 = 성년 본인 한정 + DB증권·우리투자 신규 개설 불가!"
+      }
+    ];
+    /* ===================== [데이터 영역 끝] ===================== */
+
+    (function () {
+      const THEME_KEY = "dep_quiz_theme_pref";
+
+      const state = {
+        mode: "all", // "all" | "wrong"
+        currentIndex: 0,
+        allAnswers: {}, // question_id -> "O" | "X"
+        wrongAnswers: {}, // question_id -> "O" | "X"
+        wrongIds: loadWrongIds(),
+        wrongSessionIds: [],
+        allTimes: {}, // question_id -> elapsed seconds
+        wrongTimes: {}, // question_id -> elapsed seconds
+        showSummary: false,
+        questionStartAt: Date.now(),
+        timerHandle: null,
+        removedOnThisRetry: {}
+      };
+
+      const el = {
+        appTitle: document.getElementById("appTitle"),
+        appSubtitle: document.getElementById("appSubtitle"),
+        themeToggle: document.getElementById("themeToggle"),
+        tabAll: document.getElementById("tabAll"),
+        tabWrong: document.getElementById("tabWrong"),
+        allCount: document.getElementById("allCount"),
+        wrongCount: document.getElementById("wrongCount"),
+        progressFill: document.getElementById("progressFill"),
+        mainContent: document.getElementById("mainContent"),
+        bottomNav: document.getElementById("bottomNav"),
+        prevBtn: document.getElementById("prevBtn"),
+        nextBtn: document.getElementById("nextBtn"),
+        jumpBtn: document.getElementById("jumpBtn"),
+        sheetBackdrop: document.getElementById("sheetBackdrop"),
+        closeSheetBtn: document.getElementById("closeSheetBtn"),
+        qGrid: document.getElementById("qGrid")
+      };
+
+      function loadWrongIds() {
+        try {
+          const raw = localStorage.getItem(QUIZ_META.storageKey);
+          const parsed = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(parsed)) return [];
+          const validIds = new Set(questions.map(q => q.question_id));
+          return parsed.filter((id, idx) => validIds.has(id) && parsed.indexOf(id) === idx);
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveWrongIds() {
+        try {
+          localStorage.setItem(QUIZ_META.storageKey, JSON.stringify(state.wrongIds));
+        } catch (e) {
+          // private mode 등 localStorage 제한 시 무시
+        }
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        el.themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch (e) {}
+      }
+
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(THEME_KEY);
+        } catch (e) {}
+        if (saved === "dark" || saved === "light") {
+          applyTheme(saved);
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          applyTheme(prefersDark ? "dark" : "light");
+        }
+      }
+
+      function getQuestionById(id) {
+        return questions.find(q => q.question_id === id);
+      }
+
+      function getActiveList() {
+        if (state.mode === "all") return questions;
+        return state.wrongSessionIds.map(getQuestionById).filter(Boolean);
+      }
+
+      function getAnswerMap() {
+        return state.mode === "all" ? state.allAnswers : state.wrongAnswers;
+      }
+
+      function getTimeMap() {
+        return state.mode === "all" ? state.allTimes : state.wrongTimes;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatSeconds(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        if (m === 0) return `${r}초`;
+        return `${m}분 ${String(r).padStart(2, "0")}초`;
+      }
+
+      function difficultyClass(diff) {
+        if (diff === "상") return "diff-high";
+        if (diff === "하") return "diff-low";
+        return "diff-mid";
+      }
+
+      function stopTimer() {
+        if (state.timerHandle) {
+          clearInterval(state.timerHandle);
+          state.timerHandle = null;
+        }
+      }
+
+      function startTimerForCurrent() {
+        stopTimer();
+        const list = getActiveList();
+        if (state.showSummary || list.length === 0) return;
+        const q = list[state.currentIndex];
+        if (!q) return;
+        const answers = getAnswerMap();
+        if (answers[q.question_id] !== undefined) return;
+
+        state.questionStartAt = Date.now();
+        state.timerHandle = setInterval(() => {
+          const pill = document.getElementById("timerPill");
+          if (!pill) return;
+          const elapsed = Math.floor((Date.now() - state.questionStartAt) / 1000);
+          pill.textContent = `⏱ ${elapsed}초 / 목표 ${q.target_time_sec}초`;
+          pill.classList.toggle("over", elapsed > q.target_time_sec);
+        }, 500);
+      }
+
+      function updateHeaderCounts() {
+        el.allCount.textContent = questions.length;
+        el.wrongCount.textContent = state.wrongIds.length;
+        el.tabAll.classList.toggle("active", state.mode === "all");
+        el.tabAll.setAttribute("aria-selected", String(state.mode === "all"));
+        el.tabWrong.classList.toggle("active", state.mode === "wrong");
+        el.tabWrong.setAttribute("aria-selected", String(state.mode === "wrong"));
+
+        const list = getActiveList();
+        const answers = getAnswerMap();
+        const answeredCount = list.filter(q => answers[q.question_id] !== undefined).length;
+        const pct = list.length === 0 ? 0 : Math.round((answeredCount / list.length) * 100);
+        el.progressFill.style.width = `${pct}%`;
+      }
+
+      function renderExplanationHtml(q, selectedVal) {
+        const isCorrect = selectedVal === q.answer;
+        const isSaved = state.wrongIds.includes(q.question_id);
+        const autoRemoved = state.mode === "wrong" && isCorrect && state.removedOnThisRetry[q.question_id];
+        const answerLabel = q.answer === "O" ? "O (맞다)" : "X (틀리다)";
+
+        let bannerText = isCorrect
+          ? `정답입니다! · 정답 ${answerLabel}`
+          : `오답입니다 · 정답은 ${answerLabel}`;
+        if (autoRemoved && !isSaved) {
+          bannerText = `정답! 오답노트에서 자동 제거됨 · 정답 ${answerLabel}`;
+        } else if (!isCorrect && state.mode === "all" && isSaved) {
+          bannerText = `오답 (오답노트 자동 저장됨) · 정답 ${answerLabel}`;
+        }
+
+        const bookmarkLabel = isSaved ? "오답노트 빼기" : "오답노트 담기";
+
+        const correctionHtml = (q.answer === "X" && q.correction)
+          ? `
+            <div class="correction-box">
+              <span class="correction-label">틀린 키워드 교정 · ${escapeHtml(q.trap_type)}</span>
+              <div class="correction-row">
+                <div class="corr-item">
+                  <span class="corr-tag bad">오답</span>
+                  <span class="corr-text-bad">${escapeHtml(q.correction.wrong)}</span>
+                </div>
+                <div class="corr-item">
+                  <span class="corr-tag good">교정</span>
+                  <span class="corr-text-good">${escapeHtml(q.correction.right)}</span>
+                </div>
+              </div>
+            </div>
+          `
+          : "";
+
+        return `
+          <section class="explanation-box" aria-live="polite">
+            <div class="result-banner ${isCorrect ? "correct" : "wrong"}">
+              <span>${escapeHtml(bannerText)}</span>
+              <button type="button" class="bookmark-btn ${isSaved ? "saved" : ""}" id="toggleWrongBtn">
+                ${isSaved ? "★ " : "☆ "}${bookmarkLabel}
+              </button>
+            </div>
+            ${correctionHtml}
+            <h3 class="exp-section-title">상세 해설</h3>
+            <div class="exp-body ${q.answer === "O" ? "is-ok" : "is-no"}">${escapeHtml(q.explanation)}</div>
+            <div class="key-concept-box">
+              <div class="key-concept-title">핵심 한 줄 요약</div>
+              ${escapeHtml(q.key_concept)}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderSummary() {
+        stopTimer();
+        const list = getActiveList();
+        const answers = getAnswerMap();
+        const times = getTimeMap();
+
+        let correctCount = 0;
+        let answeredCount = 0;
+        let totalTime = 0;
+
+        list.forEach(q => {
+          const sel = answers[q.question_id];
+          if (sel !== undefined) {
+            answeredCount += 1;
+            if (sel === q.answer) correctCount += 1;
+          }
+          if (times[q.question_id] !== undefined) {
+            totalTime += times[q.question_id];
+          }
+        });
+
+        const wrongNow = answeredCount - correctCount;
+        const rate = list.length > 0 ? Math.round((correctCount / list.length) * 100) : 0;
+        const modeTitle = state.mode === "all"
+          ? `전체 ${questions.length}문항 풀이 완료!`
+          : "오답노트 재풀이 완료!";
+
+        el.mainContent.innerHTML = `
+          <div class="state-card">
+            <div class="state-emoji">${rate >= 80 ? "🎉" : rate >= 50 ? "💪" : "📚"}</div>
+            <h2 class="state-title">${modeTitle}</h2>
+            <p class="state-desc">
+              ${answeredCount < list.length
+                ? `총 ${list.length}문항 중 ${answeredCount}문항을 풀었습니다. 미풀이 문항도 확인해 보세요.`
+                : `수고하셨습니다! 아래 성적과 오답노트를 확인하고 틀린 지문을 집중 복습하세요.`}
+              <br/>총 소요 시간: <strong>${formatSeconds(totalTime)}</strong>
+            </p>
+            <div class="stat-grid">
+              <div class="stat-item">
+                <div class="stat-value ok-val">${correctCount}/${list.length}</div>
+                <div class="stat-label">정답 수</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">${rate}%</div>
+                <div class="stat-label">정답률</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value wrong-val">${state.wrongIds.length}</div>
+                <div class="stat-label">오답노트</div>
+              </div>
+            </div>
+            <div class="btn-stack">
+              ${state.wrongIds.length > 0
+                ? `<button type="button" class="primary-btn" id="retryWrongFromSummary">틀린 문제만 다시 풀기 (${state.wrongIds.length}문항)</button>`
+                : ""}
+              <button type="button" class="secondary-btn" id="restartModeBtn">
+                ${state.mode === "all" ? "전체 문제 처음부터 다시 풀기" : "전체 풀기 탭으로 돌아가기"}
+              </button>
+              ${wrongNow === 0 && answeredCount === list.length && state.mode === "wrong"
+                ? `<div style="font-size: 13px; color: var(--correct); font-weight: 700; margin-top: 4px;">이번 재풀이에서 모든 문제를 맞혔습니다!</div>`
+                : ""}
+            </div>
+          </div>
+        `;
+
+        el.bottomNav.classList.add("hidden");
+
+        const retryBtn = document.getElementById("retryWrongFromSummary");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", () => switchMode("wrong"));
+        }
+        document.getElementById("restartModeBtn").addEventListener("click", () => {
+          if (state.mode === "all") {
+            state.allAnswers = {};
+            state.allTimes = {};
+            state.currentIndex = 0;
+            state.showSummary = false;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            switchMode("all");
+          }
+        });
+      }
+
+      function renderEmptyWrongState() {
+        stopTimer();
+        el.bottomNav.classList.add("hidden");
+        el.mainContent.innerHTML = `
+          <div class="state-card">
+            <div class="state-emoji">✨</div>
+            <h2 class="state-title">저장된 오답이 없습니다</h2>
+            <p class="state-desc">
+              [전체 풀기] 탭에서 O/X 문제를 풀고 틀리면 자동으로 이 오답노트에 저장됩니다.<br/>
+              맞힌 문제도 해설 화면의 <strong>☆ 오답노트 담기</strong> 버튼으로 직접 추가할 수 있습니다.
+            </p>
+            <button type="button" class="primary-btn" id="goAllBtn">전체 문제 풀러 가기</button>
+          </div>
+        `;
+        document.getElementById("goAllBtn").addEventListener("click", () => switchMode("all"));
+      }
+
+      function renderOxButton(val, label, q, selectedVal, isAnswered) {
+        let cls = `ox-btn ${val === "O" ? "ox-o" : "ox-x"}`;
+        let badge = "";
+        if (isAnswered) {
+          if (val === q.answer) {
+            cls += " is-correct";
+            badge = `<span class="ox-badge">✓ 정답</span>`;
+          } else if (val === selectedVal) {
+            cls += " is-wrong";
+            badge = `<span class="ox-badge">✕ 내 선택</span>`;
+          } else {
+            cls += " is-dimmed";
+          }
+        }
+        return `
+          <button type="button" class="${cls}" data-choice="${val}" ${isAnswered ? "disabled" : ""}>
+            ${badge}
+            <span class="ox-symbol">${val}</span>
+            <span class="ox-label">${label}</span>
+          </button>
+        `;
+      }
+
+      function render() {
+        updateHeaderCounts();
+
+        if (state.showSummary) {
+          renderSummary();
+          return;
+        }
+
+        const list = getActiveList();
+        if (state.mode === "wrong" && list.length === 0) {
+          renderEmptyWrongState();
+          return;
+        }
+
+        el.bottomNav.classList.remove("hidden");
+
+        if (state.currentIndex >= list.length) {
+          state.currentIndex = Math.max(0, list.length - 1);
+        }
+
+        const q = list[state.currentIndex];
+        const answers = getAnswerMap();
+        const times = getTimeMap();
+        const selectedVal = answers[q.question_id];
+        const isAnswered = selectedVal !== undefined;
+        const savedElapsed = times[q.question_id];
+
+        const wrongToolbarHtml = state.mode === "wrong"
+          ? `
+            <div class="wrong-toolbar">
+              <span>오답 재풀이 모드 · 현재 저장 ${state.wrongIds.length}문항</span>
+              <button type="button" class="text-action-btn" id="clearWrongAllBtn">오답 전체 비우기</button>
+            </div>
+          `
+          : "";
+
+        const timerText = isAnswered
+          ? `⏱ ${savedElapsed !== undefined ? savedElapsed : 0}초 / 목표 ${q.target_time_sec}초`
+          : `⏱ 0초 / 목표 ${q.target_time_sec}초`;
+        const timerOver = isAnswered && savedElapsed > q.target_time_sec;
+
+        el.mainContent.innerHTML = `
+          ${wrongToolbarHtml}
+          <article class="card">
+            <div class="meta-row">
+              <div class="chip-group">
+                <span class="chip type">${escapeHtml(q.section)}</span>
+                <span class="chip ${difficultyClass(q.difficulty)}">난이도 ${escapeHtml(q.difficulty)}</span>
+              </div>
+              <span class="timer-pill ${timerOver ? "over" : ""}" id="timerPill">${timerText}</span>
+            </div>
+            <div class="q-number-line">
+              <span class="q-index-label">Q${String(state.currentIndex + 1).padStart(2, "0")} · ${escapeHtml(q.question_id)}</span>
+              <span class="q-subtopic">${escapeHtml(q.sub_topic)}</span>
+            </div>
+            <p class="stem">${escapeHtml(q.stem)}</p>
+            <div class="ox-choices" role="group" aria-label="O/X 정답 선택">
+              ${renderOxButton("O", "맞다", q, selectedVal, isAnswered)}
+              ${renderOxButton("X", "틀리다", q, selectedVal, isAnswered)}
+            </div>
+          </article>
+          ${isAnswered ? renderExplanationHtml(q, selectedVal) : ""}
+        `;
+
+        el.prevBtn.disabled = state.currentIndex === 0;
+        el.jumpBtn.textContent = `${state.currentIndex + 1} / ${list.length}`;
+        el.nextBtn.textContent = state.currentIndex === list.length - 1 ? "결과 보기" : "다음 →";
+
+        el.mainContent.querySelectorAll(".ox-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-choice");
+            handleAnswer(q, val);
+          });
+        });
+
+        const toggleBtn = document.getElementById("toggleWrongBtn");
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            const exists = state.wrongIds.includes(q.question_id);
+            if (exists) {
+              state.wrongIds = state.wrongIds.filter(id => id !== q.question_id);
+            } else {
+              state.wrongIds = [...state.wrongIds, q.question_id];
+            }
+            saveWrongIds();
+            render();
+          });
+        }
+
+        const clearBtn = document.getElementById("clearWrongAllBtn");
+        if (clearBtn) {
+          clearBtn.addEventListener("click", () => {
+            if (!confirm("저장된 오답노트를 모두 비울까요?")) return;
+            state.wrongIds = [];
+            state.wrongSessionIds = [];
+            state.wrongAnswers = {};
+            state.wrongTimes = {};
+            state.removedOnThisRetry = {};
+            state.currentIndex = 0;
+            saveWrongIds();
+            render();
+          });
+        }
+
+        if (!isAnswered) {
+          startTimerForCurrent();
+        } else {
+          stopTimer();
+        }
+      }
+
+      function handleAnswer(q, selectedVal) {
+        const answers = getAnswerMap();
+        if (answers[q.question_id] !== undefined) return;
+
+        const times = getTimeMap();
+        const elapsed = Math.max(1, Math.round((Date.now() - state.questionStartAt) / 1000));
+        times[q.question_id] = elapsed;
+        answers[q.question_id] = selectedVal;
+        stopTimer();
+
+        const isCorrect = selectedVal === q.answer;
+        if (!isCorrect) {
+          if (!state.wrongIds.includes(q.question_id)) {
+            state.wrongIds = [...state.wrongIds, q.question_id];
+            saveWrongIds();
+          }
+          delete state.removedOnThisRetry[q.question_id];
+        } else if (state.mode === "wrong" && state.wrongIds.includes(q.question_id)) {
+          state.wrongIds = state.wrongIds.filter(id => id !== q.question_id);
+          state.removedOnThisRetry[q.question_id] = true;
+          saveWrongIds();
+        }
+
+        render();
+      }
+
+      function switchMode(newMode) {
+        stopTimer();
+        state.mode = newMode;
+        state.currentIndex = 0;
+        state.showSummary = false;
+
+        if (newMode === "wrong") {
+          state.wrongSessionIds = [...state.wrongIds];
+          state.wrongAnswers = {};
+          state.wrongTimes = {};
+          state.removedOnThisRetry = {};
+        }
+
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function openSheet() {
+        const list = getActiveList();
+        if (list.length === 0) return;
+        const answers = getAnswerMap();
+
+        el.qGrid.innerHTML = list.map((q, idx) => {
+          const sel = answers[q.question_id];
+          let cls = "q-cell";
+          if (idx === state.currentIndex && !state.showSummary) cls += " current";
+          if (sel !== undefined) {
+            cls += sel === q.answer ? " correct" : " wrong";
+          }
+          if (state.wrongIds.includes(q.question_id)) cls += " saved";
+          return `<button type="button" class="${cls}" data-jump="${idx}">${idx + 1}</button>`;
+        }).join("");
+
+        el.qGrid.querySelectorAll(".q-cell").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.currentIndex = Number(btn.getAttribute("data-jump"));
+            state.showSummary = false;
+            closeSheet();
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+
+        el.sheetBackdrop.classList.add("open");
+      }
+
+      function closeSheet() {
+        el.sheetBackdrop.classList.remove("open");
+      }
+
+      el.appTitle.textContent = QUIZ_META.title;
+      el.appSubtitle.textContent = QUIZ_META.subtitle;
+      document.title = `${QUIZ_META.title} · 전 범위 ${questions.length}제`;
+
+      el.themeToggle.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      el.tabAll.addEventListener("click", () => switchMode("all"));
+      el.tabWrong.addEventListener("click", () => switchMode("wrong"));
+
+      el.prevBtn.addEventListener("click", () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex -= 1;
+          state.showSummary = false;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      el.nextBtn.addEventListener("click", () => {
+        const list = getActiveList();
+        if (state.currentIndex < list.length - 1) {
+          state.currentIndex += 1;
+          state.showSummary = false;
+        } else {
+          state.showSummary = true;
+        }
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      el.jumpBtn.addEventListener("click", openSheet);
+      el.closeSheetBtn.addEventListener("click", closeSheet);
+      el.sheetBackdrop.addEventListener("click", (e) => {
+        if (e.target === el.sheetBackdrop) closeSheet();
+      });
+
+      initTheme();
+      render();
+    })();
+  </script>
+</body>
+</html>

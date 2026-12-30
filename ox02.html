@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="예금일반 O/X" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>예금일반 제1편 제2장 · 전 범위 O/X 60제</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-muted: #f0f3f8;
+      --surface-accent: #eef4ff;
+      --text: #161b26;
+      --text-secondary: #525d73;
+      --text-muted: #768299;
+      --border: #dfe5f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #e8f0fe;
+      --correct: #0f9d58;
+      --correct-bg: #e7f6ee;
+      --correct-border: #34a853;
+      --wrong: #dc2626;
+      --wrong-bg: #fdecec;
+      --wrong-border: #ef4444;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #f59e0b;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --header-bg: rgba(244, 246, 250, 0.92);
+      --footer-bg: rgba(255, 255, 255, 0.95);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0e1117;
+      --surface: #171c26;
+      --surface-muted: #1f2633;
+      --surface-accent: #1a263f;
+      --text: #eef2f9;
+      --text-secondary: #b4bfd3;
+      --text-muted: #8895ad;
+      --border: #2a3344;
+      --primary: #4f8cff;
+      --primary-hover: #6da0ff;
+      --primary-soft: #1b2c4e;
+      --correct: #34d399;
+      --correct-bg: #0f2c22;
+      --correct-border: #10b981;
+      --wrong: #f87171;
+      --wrong-bg: #321619;
+      --wrong-border: #ef4444;
+      --amber: #fbbf24;
+      --amber-bg: #31250e;
+      --amber-border: #d97706;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      --header-bg: rgba(14, 17, 23, 0.92);
+      --footer-bg: rgba(23, 28, 38, 0.96);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--bg);
+    }
+
+    /* Sticky Top Header & Tabs */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 16px 12px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-muted);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      min-height: 40px;
+      padding: 6px 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-count {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tab-btn.wrong-tab .tab-count {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+    }
+
+    .progress-track {
+      height: 5px;
+      background: var(--surface-muted);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Main Scroll Area */
+    .content {
+      flex: 1;
+      padding: 14px 16px calc(112px + env(safe-area-inset-bottom));
+    }
+
+    .wrong-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--wrong-bg);
+      border: 1px solid var(--wrong-border);
+      font-size: 13px;
+      color: var(--wrong);
+      font-weight: 600;
+    }
+
+    .text-action-btn {
+      border: 1px solid currentColor;
+      background: var(--surface);
+      color: var(--wrong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .chip.type {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+    }
+
+    .chip.diff-high {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border-color: transparent;
+    }
+
+    .chip.diff-mid {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: transparent;
+    }
+
+    .chip.diff-low {
+      background: var(--correct-bg);
+      color: var(--correct);
+      border-color: transparent;
+    }
+
+    .timer-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      background: var(--surface-muted);
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .timer-pill.over {
+      color: var(--wrong);
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .q-number-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-index-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .q-subtopic {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .stem {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.68;
+      letter-spacing: -0.015em;
+      margin: 0;
+      word-break: keep-all;
+      white-space: pre-line;
+    }
+
+    /* Large iPhone-friendly O / X Buttons */
+    .ox-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .ox-btn {
+      min-height: 108px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: var(--surface-muted);
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      position: relative;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ox-btn.btn-o .ox-symbol {
+      color: var(--primary);
+    }
+
+    .ox-btn.btn-x .ox-symbol {
+      color: var(--wrong);
+    }
+
+    .ox-btn:active:not(:disabled) {
+      transform: scale(0.96);
+      background: var(--surface-accent);
+      border-color: var(--primary);
+    }
+
+    .ox-symbol {
+      font-size: 40px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .ox-label {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .ox-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      line-height: 1.4;
+    }
+
+    .ox-btn.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.16);
+    }
+
+    .ox-btn.is-correct .ox-symbol,
+    .ox-btn.is-correct .ox-label {
+      color: var(--correct);
+    }
+
+    .ox-btn.is-correct .ox-badge {
+      background: var(--correct);
+      color: #ffffff;
+    }
+
+    .ox-btn.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.16);
+    }
+
+    .ox-btn.is-wrong .ox-symbol,
+    .ox-btn.is-wrong .ox-label {
+      color: var(--wrong);
+    }
+
+    .ox-btn.is-wrong .ox-badge {
+      background: var(--wrong);
+      color: #ffffff;
+    }
+
+    .ox-btn.is-dimmed {
+      opacity: 0.55;
+    }
+
+    .ox-btn:disabled {
+      cursor: default;
+    }
+
+    /* Explanation Card */
+    .explanation-box {
+      margin-top: 16px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .result-banner.correct {
+      background: var(--correct-bg);
+      color: var(--correct);
+      border: 1px solid var(--correct-border);
+    }
+
+    .result-banner.wrong {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border: 1px solid var(--wrong-border);
+    }
+
+    .bookmark-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .bookmark-btn.saved {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+      border-color: var(--wrong-border);
+    }
+
+    .correction-box {
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      font-size: 14px;
+      line-height: 1.56;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .correction-box.is-true-point {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+    }
+
+    .correction-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      margin-bottom: 3px;
+      opacity: 0.95;
+    }
+
+    .correction-body {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .exp-section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      margin: 0 0 8px;
+    }
+
+    .exp-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .exp-line {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border-left: 3px solid var(--primary);
+    }
+
+    .exp-line.is-ok {
+      border-left-color: var(--correct);
+    }
+
+    .exp-line.is-no {
+      border-left-color: var(--wrong);
+    }
+
+    .key-concept-box {
+      margin-top: 12px;
+      padding: 12px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      font-size: 14px;
+      line-height: 1.58;
+      word-break: keep-all;
+    }
+
+    .key-concept-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    /* Empty & Summary States */
+    .state-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .state-emoji {
+      font-size: 40px;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .state-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .state-desc {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin: 0 0 20px;
+      word-break: keep-all;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .stat-item {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 8px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .stat-value.wrong-val {
+      color: var(--wrong);
+    }
+
+    .stat-value.ok-val {
+      color: var(--correct);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .primary-btn, .secondary-btn {
+      width: 100%;
+      min-height: 52px;
+      border-radius: var(--radius-md);
+      font-size: 15.5px;
+      font-weight: 800;
+      border: none;
+      padding: 12px 16px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.985);
+      background: var(--primary-hover);
+    }
+
+    .secondary-btn {
+      background: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .secondary-btn:active {
+      transform: scale(0.985);
+    }
+
+    /* Sticky Bottom Navigation Bar (iOS Safari Safe Area) */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 520px;
+      z-index: 25;
+      background: var(--footer-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 12px;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .nav-btn.next {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .nav-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .jump-trigger {
+      min-height: 48px;
+      min-width: 92px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      padding: 0 12px;
+    }
+
+    /* Jump Drawer Modal */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 75dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .sheet-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .sheet-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .q-cell {
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      position: relative;
+    }
+
+    .q-cell.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .q-cell.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+    }
+
+    .q-cell.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+    }
+
+    .q-cell.saved::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--wrong);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="header-row">
+        <div class="brand">
+          <div class="brand-title" id="appTitle">예금일반 제1편 제2장 O/X</div>
+          <div class="brand-sub" id="appSubtitle">금융회사와 금융상품 전 범위 60제</div>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="화면 테마 전환">🌙</button>
+      </div>
+      <div class="segmented" role="tablist" aria-label="학습 모드 선택">
+        <button type="button" class="tab-btn active" id="tabAll" role="tab" aria-selected="true">
+          <span>전체 풀기</span>
+          <span class="tab-count" id="allCount">60</span>
+        </button>
+        <button type="button" class="tab-btn wrong-tab" id="tabWrong" role="tab" aria-selected="false">
+          <span>틀린 문제만 다시 풀기</span>
+          <span class="tab-count" id="wrongCount">0</span>
+        </button>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </header>
+
+    <main class="content" id="mainContent"></main>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="문항 이동">
+      <button type="button" class="nav-btn" id="prevBtn">← 이전</button>
+      <button type="button" class="jump-trigger" id="jumpBtn" aria-label="문항 목록 열기">1 / 60</button>
+      <button type="button" class="nav-btn next" id="nextBtn">다음 →</button>
+    </nav>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet">
+      <div class="sheet-header">
+        <div class="sheet-title" id="sheetTitle">문항 한눈에 보기</div>
+        <button type="button" class="icon-btn" id="closeSheetBtn" aria-label="닫기">✕</button>
+      </div>
+      <div class="sheet-legend">
+        <span><span class="legend-dot" style="background: var(--correct);"></span>정답</span>
+        <span><span class="legend-dot" style="background: var(--wrong);"></span>오답</span>
+        <span><span class="legend-dot" style="background: var(--surface-muted); border: 1px solid var(--border);"></span>미풀이</span>
+        <span><span class="legend-dot" style="background: var(--wrong); border-radius: 999px;"></span>오답노트 저장</span>
+      </div>
+      <div class="q-grid" id="qGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       [세트 메타 정보 & O/X 문제 데이터 영역]
+       근거 문서: docs/notes/02_예금제1편제2장.md (제1편 제2장 금융회사와 금융상품)
+       저장 키: dep_ox_wrong_u1_02
+       ========================================================================= */
+    const QUIZ_META = {
+      setId: "ox_u1_02",
+      title: "예금일반 제1편 제2장 O/X",
+      subtitle: "금융회사와 금융상품 전 범위 60제 (근거: 02_예금제1편제2장.md)",
+      storageKey: "dep_ox_wrong_u1_02"
+    };
+
+    const questions = [
+      {
+        "question_id": "DEP-OX-U02-001",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1. 금융회사 개요",
+        "question_type": "개념·분류",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "stem": "금융회사는 금융시장에서 자금수요자와 공급자 사이에서 자금을 중개하여 경제주체들의 시점 간 자원배분을 가능하게 하며, 취급하는 금융서비스의 성격에 따라 은행, 비은행예금취급기관, 금융투자회사, 보험회사, 기타금융회사, 금융유관기관으로 구분된다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 금융회사의 자금 중개·시점 간 자원배분 기능과 6대 분류가 교재 내용과 정확히 일치합니다.",
+        "explanation": "금융회사는 자금수요자와 공급자 사이에서 자금을 중개해 시점 간 자원배분을 가능하게 하며, 은행·비은행예금취급기관·금융투자회사·보험회사·기타금융회사·금융유관기관의 6가지로 구분합니다.",
+        "key_concept": "금융회사 6대 구분 = 은행 · 비은행예금취급기관 · 금융투자회사 · 보험회사 · 기타금융회사 · 금융유관기관."
+      },
+      {
+        "question_id": "DEP-OX-U02-002",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-1. 은행(일반은행 현황)",
+        "question_type": "개념·숫자",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "2024년 12월 기준 시중은행은 국내 5개사(국민·우리·신한·하나·iM뱅크)와 외국계 2개사(SC제일·한국씨티)이며, 2017년 개시한 인터넷전문은행(케이뱅크·카카오뱅크·토스뱅크)은 오프라인 영업점을 병행 운영하고 지방은행은 전국을 기반으로 영업한다.",
+        "answer": "X",
+        "correction": "인터넷전문은행 '오프라인 영업점 병행' → '오프라인 채널 없이 온라인으로만 영업' / 지방은행 '전국 기반' → '특정 지역 기반 영업(부산·경남·광주·전북·제주은행 5개사)'",
+        "explanation": "시중은행 현황(국내 5개사 + 외국계 2개사, 전국 영업 가능)과 인터넷전문은행 개시연도·3개사는 맞지만, 인터넷전문은행은 오프라인 채널 없이 온라인으로만 영업하며, 지방은행(부산·경남·광주·전북·제주은행 5개사)은 특정 지역을 기반으로 영업합니다.",
+        "key_concept": "시중은행(국내5·외국계2)=전국 영업 / 인터넷전문은행(2017년, 3개사)=온라인 전용 / 지방은행(5개사)=특정 지역 기반."
+      },
+      {
+        "question_id": "DEP-OX-U02-003",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-1. 은행(일반은행 정의·적용법률)",
+        "question_type": "정의·법령",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "stem": "시중은행·인터넷전문은행·지방은행·외국은행 국내지점으로 구분되는 일반은행은 「은행법」(「인터넷전문은행법」 포함)의 적용을 받으며, 불특정 다수로부터 예금·채무증서 등으로 자금을 조달하여 기업·가계 등에 대출한다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 은행의 정의와 일반은행의 4가지 구성 및 적용 법률이 정확합니다.",
+        "explanation": "은행은 불특정 다수로부터 예금·채무증서 등을 통해 자금을 조달해 기업·가계 등에 대출하는 금융회사이며, 일반은행(시중은행·인터넷전문은행·지방은행·외국은행 국내지점)은 「은행법」(「인터넷전문은행법」 포함)의 적용을 받습니다.",
+        "key_concept": "일반은행 = 시중·인터넷전문·지방·외국은행 국내지점(「은행법」·「인터넷전문은행법」 적용)."
+      },
+      {
+        "question_id": "DEP-OX-U02-004",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-1. 은행(특수은행 분류 함정)",
+        "question_type": "주체·기출함정",
+        "difficulty": "상",
+        "target_time_sec": 25,
+        "stem": "한국산업은행·한국수출입은행·IBK기업은행은 개별 특수은행법에 의해 설립된 특수은행이지만, NH농협은행과 SH수협은행은 협동조합법에 근거하므로 은행이 아니라 비은행예금취급기관으로 분류된다.",
+        "answer": "X",
+        "correction": "'NH농협은행·SH수협은행은 비은행예금취급기관' → '특수은행(은행)' / 비은행예금취급기관(신용협동기구)은 '지역 농·수협 단위조합'",
+        "explanation": "NH농협은행(농업협동조합법)과 SH수협은행(수산업협동조합법)은 비은행예금취급기관이 아니라 '특수은행(은행)'에 해당합니다. 반면 지역 농·수협 단위조합은 비은행예금취급기관(신용협동기구)입니다.",
+        "key_concept": "NH농협은행·SH수협은행 = 특수은행(은행) / 지역 농·수협 단위조합 = 비은행예금취급기관(신용협동기구)."
+      },
+      {
+        "question_id": "DEP-OX-U02-005",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-1. 은행(특수은행 설립목적·법 배제)",
+        "question_type": "법령·역할",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "특수은행은 개별 특수은행법에 의해 설립되어 일부 또는 모든 업무에서 「한국은행법」·「은행법」의 적용이 배제되며, 한국산업은행은 산업개발·기업구조조정, 한국수출입은행은 수출입·해외투자 자금, IBK기업은행은 중소기업 지원을 담당한다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 특수은행의 법 적용 배제 특징과 각 특수은행의 설립 목적이 정확합니다.",
+        "explanation": "특수은행은 개별 특수은행법에 의해 설립되어 일부 또는 모든 업무에서 「한국은행법」·「은행법」 적용이 배제되며, 한국산업은행·한국수출입은행·IBK기업은행·NH농협은행·SH수협은행 5개사가 해당합니다.",
+        "key_concept": "특수은행 5개사 = 산업·수출입·기업·NH농협·SH수협은행 (일부 또는 모든 업무에서 한은법·은행법 적용 배제)."
+      },
+      {
+        "question_id": "DEP-OX-U02-006",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-1. 은행 업무 범위(고유 vs 겸영)",
+        "question_type": "업무구분·기출함정",
+        "difficulty": "상",
+        "target_time_sec": 25,
+        "stem": "「은행법」 제27조상 은행의 고유업무에는 예·적금 수입, 유가증권 또는 채무증서 발행, 자금의 대출, 어음의 할인, 내국환·외국환 외에 신탁업이 포함된다.",
+        "answer": "X",
+        "correction": "'신탁업은 고유업무' → '신탁업은 겸영업무(시행령 제18조의2 등)'",
+        "explanation": "은행의 고유업무(법 제27조)는 예·적금 수입, 유가증권 또는 채무증서 발행, 자금의 대출, 어음의 할인, 내국환·외국환입니다. 신탁업은 고유업무가 아니라 '겸영업무'에 해당합니다.",
+        "key_concept": "은행 고유업무(법 제27조) = 예·적금, 채무증서 발행, 대출, 어음할인, 내·외국환 / 신탁업은 반드시 '겸영업무'!"
+      },
+      {
+        "question_id": "DEP-OX-U02-007",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-1. 은행 업무 범위(부수업무)",
+        "question_type": "업무구분",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "「은행법」 제27조의2 등에 따른 은행의 부수업무에는 채무보증·어음인수, 상호부금, 보호예수, 팩토링, 수납·지급대행, 지자체 금고대행, 부동산 임대, 수입인지·복권·상품권 판매대행, 금지금 매매·대여, 알뜰폰 사업 등이 포함된다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 열거된 업무는 모두 「은행법」 제27조의2 등에 따른 은행의 부수업무입니다.",
+        "explanation": "채무보증·어음인수, 상호부금, 보호예수, 팩토링, 수납·지급대행, 지자체 금고대행, 부동산 임대, 수입인지·복권·상품권 판매대행, 금지금 매매·대여, 알뜰폰 사업 등은 모두 은행의 부수업무입니다.",
+        "key_concept": "은행 부수업무 = 채무보증·어음인수, 상호부금, 보호예수, 팩토링, 금고대행, 부동산 임대, 금지금, 알뜰폰 등."
+      },
+      {
+        "question_id": "DEP-OX-U02-008",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-1. 은행 업무 범위(겸영업무)",
+        "question_type": "업무구분",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "「은행법」 시행령 제18조의2 등에 따라 은행은 집합투자업·집합투자증권 투자매매·중개업·투자자문업, 신탁업, 파생상품 매매·중개, 국·공채 인수·매출, RP 매매, 보험대리점업, 퇴직연금사업자업무, 신용카드업, ISA 투자일임업, 본인신용정보관리업(마이데이터) 등을 겸영업무로 영위할 수 있다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 열거된 업무는 모두 은행의 겸영업무에 해당합니다.",
+        "explanation": "은행은 고유업무·부수업무 외에 법령이 정한 신탁업, 집합투자 관련 업무, 파생상품 매매·중개, 국·공채 인수·매출, RP 매매, 보험대리점업, 퇴직연금사업자업무, 신용카드업, ISA 투자일임업, 마이데이터 등을 겸영업무로 영위할 수 있습니다.",
+        "key_concept": "은행 겸영업무 = 신탁업, 펀드·파생·국공채·RP, 보험대리점, 퇴직연금, 신용카드, ISA 투자일임, 마이데이터 등."
+      },
+      {
+        "question_id": "DEP-OX-U02-009",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-2. 비은행 금융회사(상호저축은행)",
+        "question_type": "법령·비교",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "비은행예금취급기관은 「은행법」의 적용을 받으면서 고객의 예금을 바탕으로 여·수신 업무를 수행하며, 상호저축은행은 1972년 「상호신용금고법」(2001년 「상호저축은행법」 개정)에 의해 설립되어 일반 은행보다 대출·예금 금리가 낮은 편이다.",
+        "answer": "X",
+        "correction": "'「은행법」의 적용을 받으면서' → '「은행법」의 적용을 받지 않으면서' / '금리가 낮은 편' → '은행보다 대출·예금 금리가 높은 편'",
+        "explanation": "비은행예금취급기관은 「은행법」의 적용을 받지 않으면서 여·수신 업무를 수행합니다. 또한 상호저축은행은 1972년 사금융 양성화 목적의 「상호신용금고법」(2001년 「상호저축은행법」 개정)으로 설립되었으며 은행보다 대출·예금 금리가 '높은' 편입니다.",
+        "key_concept": "비은행예금취급기관 = 은행법 미적용 / 상호저축은행(1972→2001) = 은행보다 예·대금리 높음."
+      },
+      {
+        "question_id": "DEP-OX-U02-010",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-2. 비은행 금융회사(상호저축은행 의무)",
+        "question_type": "의무·규제",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "stem": "상호저축은행은 사금융 양성화 목적으로 설립되어 지역 서민과 중소기업 대상 여·수신 업무를 수행하며, 총여신의 일정 비율 이상을 영업구역 내 개인 및 중소기업에 운용해야 한다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 상호저축은행의 설립 목적과 영업구역 내 의무 대출 규정이 정확합니다.",
+        "explanation": "상호저축은행은 지역 서민과 중소기업을 대상으로 여·수신 업무를 수행하며, 총여신의 일정 비율 이상을 영업구역 내 개인 및 중소기업에 운용해야 합니다.",
+        "key_concept": "상호저축은행 = 사금융 양성화 목적, 총여신의 일정 비율 이상 영업구역 내 개인·중소기업 의무 운용."
+      },
+      {
+        "question_id": "DEP-OX-U02-011",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-2. 비은행 금융회사(신용협동기구·신협)",
+        "question_type": "분류·업무",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "신용협동기구(상호금융)에는 신용협동조합(신협), 새마을금고, 농·수협 단위조합, 산림조합이 있으며, 신협은 조합원 예탁금·적금 수입 및 대출, 내국환, 국가·공공단체·중앙회·금융기관 업무 대리, 보호예수, 어음할인 등의 업무를 수행한다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 신용협동기구 4개 종류와 신협의 업무 범위가 정확합니다.",
+        "explanation": "신용협동기구(상호금융)는 조합원 상호 간 공동 이익 추구를 목적으로 조합원 대상 여·수신 업무를 수행하며 신협·새마을금고·농·수협 단위조합·산림조합이 해당합니다. 신협의 업무도 교재 내용과 모두 일치합니다.",
+        "key_concept": "신용협동기구(상호금융) = 신협 · 새마을금고 · 농·수협 단위조합 · 산림조합 (조합원 공동 이익 추구)."
+      },
+      {
+        "question_id": "DEP-OX-U02-012",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-2. 비은행 금융회사(종합금융회사·우체국)",
+        "question_type": "연도·업무",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "우체국예금과 종합금융회사는 기타 비은행예금취급기관에 해당하며, 종합금융회사는 1996년 「종합금융회사에 관한 법률」에 의해 설립되어 어음발행, CMA, 팩토링, CD·공개시장조작 대상증권 인수·매매·중개 업무를 수행한다.",
+        "answer": "X",
+        "correction": "종합금융회사 설립 연도 '1996년' → '1975년' (1996년은 예금보험공사 설립 연도)",
+        "explanation": "우체국예금과 종합금융회사가 기타 비은행예금취급기관이고 종금사의 업무(어음발행, CMA, 팩토링, CD·공개시장조작 대상증권 인수·매매·중개)도 맞지만, 종합금융회사는 1975년 「종합금융회사에 관한 법률」에 의해 설립되었습니다.",
+        "key_concept": "기타 비은행예금취급기관 = 우체국예금 · 종합금융회사(1975년 설립, 어음·CMA·팩토링·CD 등)."
+      },
+      {
+        "question_id": "DEP-OX-U02-013",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-3. 보험회사(생명·손해보험)",
+        "question_type": "개념·연도",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "stem": "생명보험회사는 생존·사망 시 약정보험금을 지급하며 2001년 변액보험제도 도입 이후 자산운용 성격이 확대되었고, 손해보험회사는 자동차·화재·해상사고 등 재산상 손해를 보장한다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 생명보험(2001년 변액보험제도 도입)과 손해보험의 핵심 성격이 정확합니다.",
+        "explanation": "보험회사는 다수 계약자로부터 보험료를 수취·운용해 노후·사망·질병·사고 시 보험금을 지급하며, 생명보험은 2001년 변액보험제도 도입 이후 자산운용 성격이 확대되었고 손해보험은 재산상 손해를 보장합니다.",
+        "key_concept": "생명보험 = 생존·사망 보장(2001년 변액보험 도입 후 자산운용 확대) / 손해보험 = 재산상 손해 보장."
+      },
+      {
+        "question_id": "DEP-OX-U02-014",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-3. 보험회사(겸업 제한 및 제3보험 예외)",
+        "question_type": "예외조항",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "생명보험과 손해보험은 상호 겸업할 수 없으므로, 질병보험·상해보험·간병보험(제3보험) 역시 생명보험회사에서만 취급할 수 있고 손해보험회사는 취급할 수 없다.",
+        "answer": "X",
+        "correction": "'제3보험 역시 생명보험회사에서만 취급 가능' → '질병·상해·간병보험(제3보험)은 생·손보 양 업권 모두 자유롭게 취급 가능'",
+        "explanation": "생명보험과 손해보험은 원칙적으로 상호 겸업할 수 없으나, 예외적으로 질병보험·상해보험·간병보험(제3보험)은 생명보험회사와 손해보험회사 양 업권 모두 자유롭게 취급할 수 있습니다.",
+        "key_concept": "생·손보 상호 겸업 불가! 단, 제3보험(질병·상해·간병보험)은 양 업권 모두 취급 가능."
+      },
+      {
+        "question_id": "DEP-OX-U02-015",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-3. 보험회사(보증보험·기타)",
+        "question_type": "주체·역할",
+        "difficulty": "하",
+        "target_time_sec": 25,
+        "stem": "보증보험 분야에는 일반 보증보험의 SGI서울보증, 기술혁신형 기업 보증의 기술보증기금, 주택분양·전세보증금반환·모기지 보증 등의 주택도시보증공사가 있으며, 기타 보험기관으로 우체국보험과 공제기관이 있다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 보증보험 3대 기관의 역할과 기타 보험기관이 정확합니다.",
+        "explanation": "보증보험은 SGI서울보증(일반 보증보험), 기술보증기금(기술혁신형 기업 보증), 주택도시보증공사(주택분양·전세보증금반환·모기지 보증 등)가 담당하며, 기타로 우체국보험·공제기관이 있습니다.",
+        "key_concept": "보증보험 = SGI서울보증(일반) · 기술보증기금(기술혁신형 기업) · 주택도시보증공사(분양·전세·모기지)."
+      },
+      {
+        "question_id": "DEP-OX-U02-016",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-3. 보험회사(재보험)",
+        "question_type": "예외·주체",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "재보험은 보험회사가 인수한 보험위험의 일부 또는 전부를 다른 보험회사에 다시 보험에 드는 위험 분산 제도로, 전업재보험사(코리안리 등)만 영위할 수 있고 원수보험사는 영위할 수 없다.",
+        "answer": "X",
+        "correction": "'전업재보험사만 영위할 수 있고 원수보험사는 영위할 수 없다' → '전업재보험사(코리안리 등)와 일부 원수보험사가 함께 영위'",
+        "explanation": "재보험은 위험 분산을 위해 인수한 보험위험의 일부 또는 전부를 다른 보험회사에 재가입하는 제도로, 전업재보험사(코리안리 등)뿐 아니라 일부 원수보험사도 영위합니다.",
+        "key_concept": "재보험 = 보험회사의 보험(위험 분산 목적) → 전업재보험사(코리안리 등) + 일부 원수보험사 영위."
+      },
+      {
+        "question_id": "DEP-OX-U02-017",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-4. 금융투자회사(투자매매업 vs 투자중개업)",
+        "question_type": "주체반전",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "「자본시장과 금융투자업에 관한 법률」 제6조상 투자매매업은 타인(고객)의 계산으로 금융투자상품의 매도·매수를 중개하는 업이며, 투자중개업은 자기자금(자기계산)으로 금융투자상품을 매도·매수하거나 증권을 발행·인수하는 업이다.",
+        "answer": "X",
+        "correction": "투자매매업과 투자중개업의 계산 주체가 반대로 바뀌었습니다. 투자매매업 = 자기자금(자기계산) / 투자중개업 = 타인(고객)의 계산",
+        "explanation": "투자매매업은 '자기자금(자기계산)'으로 금융투자상품을 매도·매수하거나 증권을 발행·인수하는 업이고, 투자중개업은 '타인(고객)의 계산'으로 매도·매수를 중개(직접금융 중개)하는 업입니다. 대표 회사는 둘 다 증권회사·선물회사입니다.",
+        "key_concept": "투자매매업 = 자기계산(매도·매수·발행·인수) / 투자중개업 = 타인(고객) 계산 중개."
+      },
+      {
+        "question_id": "DEP-OX-U02-018",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-4. 금융투자회사(집합투자업)",
+        "question_type": "정의",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "stem": "자본시장법상 집합투자업은 2인 이상에게 투자를 권유하여 모은 금전 등을 일상적 운용지시 없이 운용하고 그 결과를 배분하는 금융투자업이며, 대표 회사는 자산운용회사이다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 집합투자업의 3요소(2인 이상, 일상적 운용지시 없음, 결과 배분)와 대표 회사(자산운용회사)가 정확합니다.",
+        "explanation": "집합투자업은 2인 이상에게 투자를 권유해 모은 금전 등을 일상적 운용지시 없이 운용하고 결과를 배분하는 업으로, 자산운용회사가 대표적입니다.",
+        "key_concept": "집합투자업(자산운용회사) = 2인 이상 + 일상적 운용지시 없이 운용 + 결과 배분."
+      },
+      {
+        "question_id": "DEP-OX-U02-019",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-4. 금융투자회사(6개 업종·자문·일임·신탁)",
+        "question_type": "분류·정의",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "자본시장법상 금융투자업은 투자매매업·투자중개업·집합투자업·투자자문업·투자일임업·신탁업의 6가지 업종으로 구분되며, 투자자문업은 가치·투자판단에 관한 자문을 제공하고 투자일임업은 투자판단의 전부·일부를 일임받아 투자자별로 구분해 자산을 운용하며 신탁업은 신탁겸업사(은행·증권·보험) 및 부동산신탁사가 영위한다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 자본시장법상 금융투자업 6가지 업종과 투자자문·투자일임·신탁업의 정의 및 대표 회사가 정확합니다.",
+        "explanation": "자본시장법 제6조는 금융투자업을 6개 업종으로 구분합니다. 투자자문업과 투자일임업은 전문회사 외에 증권·자산운용사도 영위하며, 신탁업은 은행·증권·보험(신탁겸업사) 및 부동산신탁사가 수행합니다.",
+        "key_concept": "금융투자업 6종 = 투자매매 · 투자중개 · 집합투자 · 투자자문(조언) · 투자일임(투자자별 구분 운용) · 신탁."
+      },
+      {
+        "question_id": "DEP-OX-U02-020",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-5. 기타금융회사(여전사·할부금융사)",
+        "question_type": "주체·제한",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "여신전문금융회사에 속하는 할부금융사('○○캐피탈')는 고객 예금을 수취해 대출 재원을 조달하며, 소비자에게 상품 구매액을 초과하여 직접 대금을 지급할 수 있다.",
+        "answer": "X",
+        "correction": "'고객 예금 수취' → '예금을 수취하지 않고 자체 조달 자금으로 여신' / '소비자에게 구매액 초과 지급 가능' → '상품 구매액 초과 대출 불가, 소비자가 아닌 판매자에게 직접 대금 지급'",
+        "explanation": "여신전문금융회사는 예금을 수취하지 않고 자체 조달 자금으로 여신을 영위합니다. 특히 할부금융사는 상품 구매액을 초과해 대출할 수 없으며, 소비자가 아니라 '판매자'에게 대금을 직접 지급합니다.",
+        "key_concept": "여전사 = 예금 미수취 / 할부금융사 = 상품 구매액 초과 대출 불가 + 소비자가 아닌 '판매자'에게 직접 대금 지급."
+      },
+      {
+        "question_id": "DEP-OX-U02-021",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-5. 기타금융회사(금융지주회사)",
+        "question_type": "숫자·주체반전",
+        "difficulty": "상",
+        "target_time_sec": 25,
+        "stem": "금융지주회사는 1개 이상의 금융기관을 지배(주식 소유)하는 것을 주된 사업으로 하는 자산총액 1천억 원 이상의 회사로, 금융감독원의 인가를 받아 설립한다.",
+        "answer": "X",
+        "correction": "'자산총액 1천억 원 이상' → '자산총액 5천억 원 이상' / '금융감독원 인가' → '금융위원회 인가'",
+        "explanation": "금융지주회사는 1개 이상의 금융기관을 지배(주식 소유)하는 것을 주된 사업으로 하는 '자산총액 5천억 원 이상'의 회사이며, 인가 주체는 금융감독원이 아니라 '금융위원회'입니다.",
+        "key_concept": "금융지주회사 = 1개 이상 금융기관 지배 + 자산총액 5천억 원 이상 + 금융위원회 인가."
+      },
+      {
+        "question_id": "DEP-OX-U02-022",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-5. 기타금융회사(여전사·대부업자)",
+        "question_type": "분류·정의",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "stem": "여신전문금융회사에는 리스회사(시설대여), 할부금융사, 신용카드사, 신기술사업금융사가 포함되며, 대부업자는 금전의 대부 또는 대부계약 채권 추심을 업으로 하는 자(대부중개업자 포함)를 말한다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 여신전문금융회사 4가지 업종과 대부업자의 정의(대부중개업자 포함)가 정확합니다.",
+        "explanation": "기타금융회사에는 여신전문금융회사(리스·할부금융·신용카드·신기술사업금융), 금융지주회사, 대부업자(금전의 대부 또는 대부계약 채권 추심을 업으로 하는 자, 대부중개업자 포함)가 속합니다.",
+        "key_concept": "여전사 4종 = 리스(시설대여)·할부금융·신용카드·신기술사업금융 / 대부업자 = 대부·채권추심(대부중개업자 포함)."
+      },
+      {
+        "question_id": "DEP-OX-U02-023",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-6. 금융유관기관(한국은행·금통위)",
+        "question_type": "용어·숫자·기출함정",
+        "difficulty": "상",
+        "target_time_sec": 25,
+        "stem": "우리나라 중앙은행이자 독점적 발권은행인 한국은행은 통화정책 운영체제로 '통화량안정목표제'를 채택하고 있으며, 기준금리를 결정하는 금융통화위원회는 총재·부총재를 포함해 총 9인으로 구성된다.",
+        "answer": "X",
+        "correction": "'통화량안정목표제' → '물가안정목표제' / '총 9인' → '총재·부총재 포함 총 7인'",
+        "explanation": "한국은행의 통화정책 운영체제는 통화량안정목표제가 아니라 '물가안정목표제'입니다. 또한 기준금리를 결정하는 금융통화위원회(금통위)는 총재·부총재를 포함하여 '총 7인'으로 구성됩니다.",
+        "key_concept": "한국은행 = 물가안정목표제(❌통화량안정목표제) / 금융통화위원회 = 총재·부총재 포함 '총 7인'."
+      },
+      {
+        "question_id": "DEP-OX-U02-024",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-6. 금융유관기관(한국은행 기능)",
+        "question_type": "역할·연도",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "한국은행은 통화신용정책 수립·집행 및 금융안정 역할과 함께 은행의 은행(지급준비금·대출), 정부의 은행(국고금) 기능을 수행하며, 2003년 9월 개정 「한국은행법」에 따라 지급결제제도 운영·감시 기능도 수행한다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 한국은행의 핵심 기능과 지급결제제도 운영·감시 법령 개정 시점(2003.9.)이 정확합니다.",
+        "explanation": "한국은행은 독점적 발권은행으로서 통화신용정책, 금융안정, 은행의 은행(지급준비금·대출), 정부의 은행(국고금) 역할과 함께 2003년 9월 개정 한은법에 따른 지급결제제도 운영·감시 기능을 수행합니다.",
+        "key_concept": "한국은행 5대 역할 = 독점 발권 · 통화신용정책/금융안정 · 은행의 은행 · 정부의 은행 · 지급결제 운영/감시(2003.9.)."
+      },
+      {
+        "question_id": "DEP-OX-U02-025",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-6. 금융유관기관(금융감독원 지위)",
+        "question_type": "주체·지위",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "금융감독원은 시스템 감독·건전성 감독·영업행위 감독 및 임점검사·상시감시·분쟁조정·민원처리 업무를 수행하는 행정부(정부조직) 소속 기관이다.",
+        "answer": "X",
+        "correction": "'행정부(정부조직) 소속 기관' → '정부조직과 독립된 특수법인'",
+        "explanation": "금융감독원의 감독·검사·분쟁조정 업무 설명은 맞지만, 법적 지위는 행정부(정부조직) 소속이 아니라 중립성·전문성 확보를 위해 정부조직과 독립된 '특수법인'입니다.",
+        "key_concept": "금융감독원 = 정부조직(행정부) 소속 아님! 중립성·전문성 확보를 위한 '독립된 특수법인'."
+      },
+      {
+        "question_id": "DEP-OX-U02-026",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-6. 금융유관기관(예금보험공사 한도)",
+        "question_type": "숫자·기간",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "예금보험공사는 1996년 「예금자보호법」에 의해 설립된 공적 보험기관으로, 2025년 9월 1일부터 보호한도가 1인당 최고 1억 원(세전, 원금+소정이자)으로 상향되었으며 법인과 외화예금(원화 환산 기준)도 보호대상에 포함된다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 예금보험공사 설립연도(1996), 2025.9.1. 시행 1억 원 한도(세전, 법인·외화예금 포함)가 모두 정확합니다.",
+        "explanation": "예금보험공사는 1996년 「예금자보호법」에 의해 설립되어 부보금융회사 파산 시 예금보험금 대지급 및 부실금융회사 구조조정을 담당하며, 2025년 9월 1일부터 보호한도가 1인당 최고 1억 원(세전, 법인·외화예금 원화 환산 포함)으로 상향되었습니다.",
+        "key_concept": "예금보험공사(1996) = 2025.9.1.부터 1인당 최고 1억 원(세전, 원금+소정이자, 법인·외화예금 포함)."
+      },
+      {
+        "question_id": "DEP-OX-U02-027",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-6. 금융유관기관(예금자보호 주체 구분)",
+        "question_type": "주체·기출함정",
+        "difficulty": "상",
+        "target_time_sec": 25,
+        "stem": "농·수협 지역조합, 신협, 새마을금고의 예금은 예금보험공사가 보호하며, 우체국예금·보험 역시 「예금자보호법」에 따라 1인당 최고 1억 원 한도로 보호된다.",
+        "answer": "X",
+        "correction": "'지역조합·신협·새마을금고는 예금보험공사 보호' → '각 중앙회 자체 기금/준비금으로 1억 원 보호' / '우체국예금·보험은 예금자보호법 1억 원' → '「우체국예금·보험에 관한 법률」에 의해 국가가 전액 보장'",
+        "explanation": "농·수협 지역조합, 신협, 새마을금고는 예금보험공사가 아니라 각 중앙회 자체 기금/준비금으로 1억 원을 보호합니다. 또한 우체국예금·보험은 「예금자보호법」이 아니라 「우체국예금·보험에 관한 법률」에 의해 국가가 '전액' 지급 보장합니다.",
+        "key_concept": "지역조합·신협·새마을금고 = 각 중앙회 자체기금(1억) / 우체국예금·보험 = 우체국예금·보험법(국가 전액 보장)."
+      },
+      {
+        "question_id": "DEP-OX-U02-028",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-6. 금융유관기관(예금자보호 제외 대상)",
+        "question_type": "예외·기출함정",
+        "difficulty": "상",
+        "target_time_sec": 25,
+        "stem": "은행(농·수협은행 포함), 투자매매·중개업자, 보험사, 저축은행, 종금사는 예금보험공사 보호대상 금융회사이며, 부보금융회사에 예치된 정부·지자체·한국은행·금융감독원·예금보험공사·부보금융회사의 예금도 1억 원 한도로 보호된다.",
+        "answer": "X",
+        "correction": "'정부·지자체·한국은행·금융감독원·예금보험공사·부보금융회사의 예금도 보호' → '모두 예금자보호 제외 대상'",
+        "explanation": "보호대상 금융회사 목록(은행[농·수협은행 포함], 투자매매·중개업자, 보험사, 저축은행, 종금사)은 맞지만, 정부, 지자체, 한국은행, 금융감독원, 예금보험공사, 부보금융회사의 예금은 예금자보호 '제외' 대상입니다.",
+        "key_concept": "예금자보호 제외 대상 = 정부 · 지자체 · 한국은행 · 금융감독원 · 예금보험공사 · 부보금융회사의 예금."
+      },
+      {
+        "question_id": "DEP-OX-U02-029",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-6. 금융유관기관(한국거래소 KRX)",
+        "question_type": "연도·역할",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "한국거래소(KRX)는 2005년 4개 기관(증권·선물·코스닥위·코스닥증권시장)이 통합 설립된 주식회사로, 유가증권·코스닥·코넥스·파생상품시장 개설·운영, 상장, 매매체결·청산·결제, 이상거래 감시 및 분쟁조정 업무를 수행한다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 한국거래소의 통합 설립연도(2005), 법인형태(주식회사), 4개 시장 및 핵심 기능이 정확합니다.",
+        "explanation": "한국거래소(KRX)는 2005년 4개 기관을 통합해 설립된 주식회사이며, 유가증권·코스닥·코넥스·파생상품시장을 개설·운영하고 상장·매매체결·청산·결제·이상거래 감시·분쟁조정을 수행합니다.",
+        "key_concept": "한국거래소(KRX) = 2005년 4개 기관 통합 '주식회사' (유가증권·코스닥·코넥스·파생상품시장)."
+      },
+      {
+        "question_id": "DEP-OX-U02-030",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-6. 금융유관기관(대체거래소 넥스트레이드)",
+        "question_type": "예외·숫자",
+        "difficulty": "상",
+        "target_time_sec": 25,
+        "stem": "2025년 3월 국내 최초로 출범한 대체거래소(ATS) 넥스트레이드(NXT)는 Pre마켓(08:00~08:50)과 After마켓(15:30~20:00) 도입으로 주식거래시간을 12시간으로 확대하고 중간호가·스톱지정호가를 추가하였으며, IPO 종목도 상장 첫날부터 KRX와 NXT에서 모두 거래할 수 있다.",
+        "answer": "X",
+        "correction": "'IPO 종목도 상장 첫날부터 KRX와 NXT 모두 거래 가능' → '단, IPO 종목 상장 첫날은 KRX에서만 거래 가능'",
+        "explanation": "넥스트레이드(NXT)의 출범 시기(2025.3.), Pre(08:00~08:50)·After(15:30~20:00) 마켓, 12시간 거래, 중간호가·스톱지정호가 추가는 모두 맞으나, IPO 종목 상장 첫날에는 KRX에서만 거래할 수 있습니다.",
+        "key_concept": "넥스트레이드(2025.3.): Pre(08:00~08:50)+After(15:30~20:00) 총 12시간, 중간·스톱지정호가. 단, IPO 상장 첫날은 KRX만!"
+      },
+      {
+        "question_id": "DEP-OX-U02-031",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "1-6. 금융유관기관(금융결제원)",
+        "question_type": "연도·역할",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "stem": "금융결제원은 5대 국가전산망 중 금융전산망 구축 목적으로 1986년 6월 비영리 사단법인으로 출범한 지급결제전문기관이며, CD공동망, 타행환공동망, 전자금융공동망, 어음교환, 지로, 금융인증 등을 운영한다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 금융결제원의 설립 배경·연도(1986.6.)·법인형태(비영리 사단법인) 및 운영 공동망이 정확합니다.",
+        "explanation": "금융결제원은 5대 국가전산망 중 금융전산망 구축 목적으로 1986년 6월 비영리 사단법인으로 출범했으며, CD공동망·타행환공동망·전자금융공동망·어음교환·지로·금융인증 등을 운영합니다.",
+        "key_concept": "금융결제원 = 1986.6. 비영리 사단법인(5대 국가전산망 중 금융전산망), 공동망·어음교환·지로·금융인증 운영."
+      },
+      {
+        "question_id": "DEP-OX-U02-032",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-1-1. 요구불성 예금(보통·저축·자립예탁금)",
+        "question_type": "비교·정의",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "stem": "보통예금과 저축예금은 입출금 제한이 없는 요구불성 예금으로 저축예금이 보통예금보다 금리가 높은 가계우대성 상품이며, 신용협동기구의 유사 상품인 자립예탁금은 대월약정 시 자동대출이 가능하다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 보통예금·저축예금 비교와 신용협동기구 자립예탁금의 특징이 정확합니다.",
+        "explanation": "보통예금·저축예금 모두 입출금 제한이 없으나 저축예금이 보통예금보다 금리가 높은 가계우대성 상품이며, 신용협동기구의 유사 상품인 자립예탁금은 대월약정 시 자동대출이 가능합니다.",
+        "key_concept": "저축예금 > 보통예금(가계우대성) / 신용협동기구 유사 상품 = 자립예탁금(대월약정 시 자동대출 가능)."
+      },
+      {
+        "question_id": "DEP-OX-U02-033",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-1-1. 요구불성 예금(가계당좌예금)",
+        "question_type": "조건·제재",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "가계당좌예금은 일반 당좌예금과 마찬가지로 무이자이며 여러 은행에 복수 계좌를 개설할 수 있고, 대월한도를 초과해 가계수표를 발행하더라도 거래정지처분은 받지 않는다.",
+        "answer": "X",
+        "correction": "'무이자' → '이자 지급(일반 당좌예금이 무이자)' / '복수 계좌 가능' → '전 은행 통틀어 1인 1계좌만 개설 가능' / '거래정지처분 없음' → '대월한도 초과 발행 시 거래정지처분'",
+        "explanation": "가계당좌예금은 가계수표 발행이 가능하고 이자가 지급됩니다(일반 당좌예금은 무이자). 전 은행 통틀어 1인 1계좌만 개설 가능하며, 대월한도 초과 발행 시 거래정지처분을 받습니다.",
+        "key_concept": "가계당좌예금 = 가계수표 발행 + 이자 지급(일반 당좌 무이자) + 전 은행 1인 1계좌 + 대월한도 초과 시 거래정지처분."
+      },
+      {
+        "question_id": "DEP-OX-U02-034",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-1-1. 단기금융상품(MMDA)",
+        "question_type": "비교·숫자",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "시장금리부 수시입출금식예금(MMDA)은 은행(우체국 포함)이 취급하는 확정금리(금액별 차등) 상품으로 예금자보호 대상이며, 이체 및 결제가 가능하고 통상 500만 원 이상 초단기 운용에 유리하다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. MMDA의 취급기관, 예금자보호, 확정금리(금액별 차등), 결제 가능, 500만 원 이상 유리 조건이 모두 정확합니다.",
+        "explanation": "MMDA는 은행(우체국 포함) 취급, 예금자보호 대상, 금액별 차등 확정금리, 이체 및 결제 가능, 통상 500만 원 이상 초단기 운용에 유리한 상품입니다.",
+        "key_concept": "MMDA = 은행(우체국 포함) · 예금자보호 O · 확정금리(금액별 차등) · 이체/결제 O · 500만 원 이상 유리."
+      },
+      {
+        "question_id": "DEP-OX-U02-035",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-1-1. 단기금융상품(MMF)",
+        "question_type": "비교·기출함정",
+        "difficulty": "상",
+        "target_time_sec": 25,
+        "stem": "단기금융상품펀드(MMF)는 자산운용사가 운용하고 은행·증권·보험사가 판매하는 실적배당 상품으로 채권 AA 이상·CP A2 이상(상위 2개 등급)에 투자하며 듀레이션 제한과 당일 가입·환매가 적용되고, 이체·결제가 가능하며 예금자보호 대상이다.",
+        "answer": "X",
+        "correction": "'이체·결제 가능 및 예금자보호 대상' → '이체·결제 불가능 및 예금자보호 비보호'",
+        "explanation": "MMF의 운용/판매 주체, 실적배당, 채권 AA 이상·CP A2 이상(상위 2개 등급), 듀레이션 제한, 당일 가입·환매는 모두 맞지만, MMF는 펀드이므로 예금자보호 '비보호'이며 이체 및 결제도 '불가능'합니다.",
+        "key_concept": "MMF = 자산운용사 운용(은행·증권·보험 판매) · 비보호 · 실적배당 · 이체/결제 X · 채권 AA/CP A2 이상 · 당일 가입/환매."
+      },
+      {
+        "question_id": "DEP-OX-U02-036",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-1-1. 단기금융상품(CMA)",
+        "question_type": "비교·기출함정",
+        "difficulty": "상",
+        "target_time_sec": 25,
+        "stem": "어음관리계좌(CMA)는 종금사와 증권사가 취급하는 확정금리 상품으로 통장으로만 거래하며 1~6개월 여유자금에 적합하고, 종금형과 증권형 모두 예금자보호 대상이며 이체·결제가 가능하다.",
+        "answer": "X",
+        "correction": "'확정금리 상품' → '실적배당 상품' / '종금형과 증권형 모두 보호' → '종금형만 예금자보호(증권형 비보호)'",
+        "explanation": "CMA는 종금사·증권사가 취급하고 이체·결제가 가능하며 통장으로만 거래(1~6개월 여유자금 적합)하는 것은 맞으나, 이율 방식은 '실적배당'이며 예금자보호는 '종금형만 보호(증권형 비보호)'됩니다.",
+        "key_concept": "CMA = 종금·증권사 · 종금형만 보호(증권형 X) · 실적배당 · 이체/결제 O · 통장 거래 · 1~6개월 여유자금."
+      },
+      {
+        "question_id": "DEP-OX-U02-037",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-1-2. 적립식 예금(정기적금 담보대출·만기후이율)",
+        "question_type": "비율·조건",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "정기적금은 일정 금액을 정기적으로 납입하여 만기에 계약액을 지급받는 상품으로, 납입잔액의 통상 95% 이내에서 담보대출이 가능하며 만기 후 이율은 가입 또는 만기 당시 약정이율의 1/2 이하로 하락한다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 정기적금의 담보대출 한도(95% 이내)와 만기 후 이율 하락(약정이율의 1/2 이하)이 정확합니다.",
+        "explanation": "정기적금은 납입잔액의 통상 95% 이내 담보대출이 가능하고, 만기 경과 후에는 가입/만기 당시 약정이율의 1/2 이하로 이율이 하락합니다.",
+        "key_concept": "정기적금 = 납입잔액 통상 95% 이내 담보대출 / 만기 후 이율은 약정이율의 1/2 이하로 하락."
+      },
+      {
+        "question_id": "DEP-OX-U02-038",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-1-2. 적립식 예금(정기적금 세전이자 계산)",
+        "question_type": "수리계산",
+        "difficulty": "상",
+        "target_time_sec": 45,
+        "stem": "월저축금 10만 원을 연이율 6%, 계약기간 12개월 정기적금에 납입할 때, 정기적금 세전이자 공식에 따른 세전이자는 3만 9천 원이고 만기 계약액은 123만 9천 원이다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 공식 10만 × 0.06 × (12×13/2) × (1/12) = 39,000원, 계약액 = 120만 + 3.9만 = 1,239,000원입니다.",
+        "explanation": "정기적금 세전이자 = 월저축금 × 연이율 × [n(n+1)/2] × (1/12) = 100,000 × 0.06 × (12×13/2) × (1/12) = 100,000 × 0.06 × 6.5 = 39,000원입니다. 계약액 = (100,000 × 12) + 39,000 = 1,239,000원입니다.",
+        "key_concept": "정기적금 세전이자 = 월저축금 × 연이율 × n(n+1)/2 × 1/12 / 계약액 = 원금합계 + 세전이자."
+      },
+      {
+        "question_id": "DEP-OX-U02-039",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-1-2. 적립식 예금(자유적금 입금제한)",
+        "question_type": "비율·예외",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "자유적금은 금액과 횟수 제한 없이 입금할 수 있으므로 금리 하락기에도 계약기간 중 입금한도 제한이 전혀 적용되지 않는다.",
+        "answer": "X",
+        "correction": "'입금한도 제한이 전혀 적용되지 않는다' → '금리 하락기 역선택(금리 리스크) 방지를 위해 입금한도 제한 적용(예: 월 1천만 원 한도, 계약기간 2/3 경과 시 기적립액의 1/2 이내)'",
+        "explanation": "자유적금은 금액·횟수 제한 없이 입금할 수 있으나, 금리 하락기 역선택(금리 리스크)을 막기 위해 월 1천만 원 한도 또는 계약기간 2/3 경과 시 기적립액의 1/2 이내 등으로 입금한도를 제한합니다.",
+        "key_concept": "자유적금 = 금리 하락기 역선택 방지 입금한도 제한 (예: 월 1천만 원, 계약기간 2/3 경과 시 기적립액의 1/2 이내)."
+      },
+      {
+        "question_id": "DEP-OX-U02-040",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-1-3. 거치식 예금(정기예금·정기예탁금·금리연동형)",
+        "question_type": "비율·개념",
+        "difficulty": "하",
+        "target_time_sec": 25,
+        "stem": "정기예금은 전체 예금 잔액의 50% 이상을 차지하고 통상 예금 잔액의 95% 이내 담보대출이 가능하며, 신용협동기구의 유사 상품은 정기예탁금이고, 금리연동형 정기예금은 일정 기간마다 시장금리를 반영해 금리가 변경되므로 금리 상승기에 유리하다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 정기예금 비중(50% 이상)·담보대출(95% 이내), 정기예탁금(신용협동기구), 금리연동형(금리 상승기 유리)이 모두 정확합니다.",
+        "explanation": "정기예금은 전체 예금 잔액의 50% 이상을 차지하며 통상 95% 이내 담보대출이 가능합니다. 정기예탁금은 신용협동기구(조합원·회원 대상) 상품이며, 금리연동형 정기예금은 금리 상승기에 유리합니다.",
+        "key_concept": "정기예금(50% 이상·95% 담보대출) / 정기예탁금(신용협동기구) / 금리연동형 정기예금(금리 상승기 유리)."
+      },
+      {
+        "question_id": "DEP-OX-U02-041",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-1-3. 거치식 예금(ELD vs ELS/ELF)",
+        "question_type": "비교·예금자보호",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "주가지수연동 정기예금(ELD)은 원금을 안전자산에 운용해 만기 시 원금을 보장하고 이자의 일부·전부를 KOSPI200 등 주가지수 연계 파생상품에 투자하는 상품으로, 증권사 ELS·운용사 ELF와 마찬가지로 예금자보호 대상에서 제외된다.",
+        "answer": "X",
+        "correction": "'ELD도 예금자보호 대상에서 제외' → '은행이 취급하는 ELD는 예금자보호 대상(증권사 ELS·운용사 ELF만 비보호)'",
+        "explanation": "주가지수연동 정기예금(ELD)은 은행이 취급하는 정기예금 상품으로 만기 시 원금이 보장되며 '예금자보호 대상'입니다. 예금자보호가 되지 않는 상품은 증권사의 ELS와 운용사의 ELF입니다.",
+        "key_concept": "ELD(은행 취급) = 만기 시 원금 보장 + 예금자보호 O / ELS(증권사)·ELF(운용사) = 예금자보호 X."
+      },
+      {
+        "question_id": "DEP-OX-U02-042",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-1-3. 거치식 예금(CD·RP)",
+        "question_type": "비교·기출함정",
+        "difficulty": "상",
+        "target_time_sec": 25,
+        "stem": "양도성예금증서(CD)는 기명 이표식으로 발행되어 중도해지가 가능하고 예금자보호 대상이며, 환매조건부채권(RP)은 만기 후에도 약정이자가 지급되고 30일 이내 중도환매 시 약정금리가 그대로 적용된다.",
+        "answer": "X",
+        "correction": "CD: '기명 이표식·중도해지 가능·보호' → '무기명 할인식·중도해지 불가(유통시장 매각)·만기 후 별도 이자 없음·비보호' / RP: '만기 후 이자·30일 이내 약정금리' → '비보호·만기 후 별도 이자 없음·30일 이내 중도환매 시 낮은 금리 적용'",
+        "explanation": "CD는 무기명 할인식으로 발행되며 중도해지가 불가해 만기 전 현금화 시 유통시장에서 매각해야 하고 예금자보호 제외입니다. RP 역시 일정 기간 후 이자를 가산해 재매입하는 조건으로 채권을 매도하는 상품이며 예금자보호 제외, 만기 후 별도 이자 없음, 30일 이내 중도환매 시 낮은 금리가 적용됩니다.",
+        "key_concept": "CD = 무기명 할인식 · 중도해지 불가 · 만기 후 이자 X · 비보호 / RP = 비보호 · 만기 후 이자 X · 30일 이내 중도환매 낮은 금리."
+      },
+      {
+        "question_id": "DEP-OX-U02-043",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-1-4. 주택청약종합저축(가입·보호·1순위)",
+        "question_type": "조건·기간·예외",
+        "difficulty": "상",
+        "target_time_sec": 25,
+        "stem": "주택청약종합저축은 무주택 세대주만 1인 1계좌로 가입할 수 있는 예금자보호 대상 상품이며, 1순위 요건은 수도권과 수도권 외 지역 모두 가입 후 1년이 경과해야 한다.",
+        "answer": "X",
+        "correction": "'무주택 세대주만 가입' → '주택소유·세대주·연령 무관 누구나 가입(전 취급은행 1인 1계좌)' / '예금자보호 대상' → '예금자보호 제외(주택도시기금으로 정부 별도 관리)' / '수도권 외도 1년' → '수도권 1년 경과, 수도권 외 6~12개월(시·도지사 결정)'",
+        "explanation": "주택청약종합저축은 주택소유·세대주·연령과 무관하게 누구나 전 취급은행 통틀어 1인 1계좌 가입할 수 있으며, 주택도시기금으로 정부 별도 관리되어 예금자보호 제외입니다. 1순위 요건은 수도권 1년 경과, 수도권 외는 6~12개월(시·도지사 결정)입니다.",
+        "key_concept": "주택청약종합저축 = 자격 무관 1인 1계좌 · 예금자보호 제외(주택도시기금) · 1순위(수도권 1년 / 외 6~12개월)."
+      },
+      {
+        "question_id": "DEP-OX-U02-044",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-1-4. 주택청약종합저축(납입·소득공제)",
+        "question_type": "숫자·비율",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "주택청약종합저축은 월 2만 원~50만 원(10원 단위) 납입이 가능하고 잔액 1,500만 원 미만 시 1,500만 원까지 일시 예치할 수 있으며, 총급여 7천만 원 이하 무주택 세대주 근로소득자는 월 납입 인정한도 25만 원(연 300만 원)의 40%(최대 120만 원)를 소득공제받을 수 있다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 월 납입한도(2만~50만, 10원 단위), 일시예치(1,500만 원 미만 시 1,500만 원까지), 소득공제 요건·한도(총급여 7천만, 연 300만×40%=120만)가 모두 정확합니다.",
+        "explanation": "주택청약종합저축의 납입 금액(월 2만~50만 원, 10원 단위), 일시 예치 한도(잔액 1,500만 원 미만 시 1,500만 원까지), 소득공제 요건(총급여 7천만 원 이하 무주택 세대주 근로소득자, 월 25만/연 300만 원의 40%, 최대 120만 원)이 교재와 정확히 일치합니다.",
+        "key_concept": "청약저축 납입 = 월 2~50만(10원 단위), 1,500만 일시예치 / 소득공제 = 총급여 7천만 이하 무주택 세대주, 연 300만×40%(최대 120만)."
+      },
+      {
+        "question_id": "DEP-OX-U02-045",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-1-4. 주택청약종합저축(민영주택 예치금)",
+        "question_type": "숫자·표암기",
+        "difficulty": "상",
+        "target_time_sec": 30,
+        "stem": "지역별 민영주택 청약 예치금 기준에서 전용면적 85㎡ 이하는 서울·부산 300만 원, 기타 광역시 250만 원, 기타 시·군 200만 원이며, 모든 면적 청약 시에는 서울·부산 1,000만 원, 기타 광역시 700만 원, 기타 시·군 400만 원이 필요하다.",
+        "answer": "X",
+        "correction": "'모든 면적: 1,000만·700만·400만 원' → 이는 '135㎡ 이하' 기준! '모든 면적' 기준은 '서울·부산 1,500만 원, 기타 광역시 1,000만 원, 기타 시·군 500만 원'",
+        "explanation": "민영주택 청약 예치금 기준은 [서울·부산 / 기타 광역시 / 기타 시·군] 순으로 85㎡ 이하(300/250/200만), 102㎡ 이하(600/400/300만), 135㎡ 이하(1,000/700/400만), 모든 면적(1,500/1,000/500만)입니다.",
+        "key_concept": "민영주택 예치금(서울부산/광역시/시군): 85㎡(300/250/200) · 102㎡(600/400/300) · 135㎡(1,000/700/400) · 모든면적(1,500/1,000/500)."
+      },
+      {
+        "question_id": "DEP-OX-U02-046",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-2-1. 펀드(특징 및 4자 분리 구조)",
+        "question_type": "구조·역할",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "펀드(집합투자증권)는 2인 이상으로부터 자금을 모아 분산투자하는 간접투자·실적배당 상품(예금자보호 제외)으로, 집합투자업자(운용)·신탁업자(재산 보관·관리 및 운용 감시)·판매사(판매·환매)·일반사무관리회사(기준가격 산출·명의개서 등)의 4자 분리 구조 덕분에 운용사가 파산해도 펀드 자산이 보호된다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 펀드의 핵심 성격과 4자 분리 운용 구조(특히 신탁업자의 재산 보관·운용 감시 역할)가 정확합니다.",
+        "explanation": "펀드는 간접투자·실적배당 상품(예금자보호 제외)이지만, 집합투자업자·신탁업자·판매사·일반사무관리회사의 4자 분리 구조로 신탁업자가 펀드재산을 별도 보관·관리하므로 자산운용사가 파산해도 펀드 자산이 보호됩니다.",
+        "key_concept": "펀드 4자 분리 = 집합투자업자(운용) + 신탁업자(보관·감시→운용사 파산 시 보호) + 판매사 + 일반사무관리회사(기준가·명의개서)."
+      },
+      {
+        "question_id": "DEP-OX-U02-047",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-2-1. 펀드(개방/폐쇄·단위/추가·공모/사모)",
+        "question_type": "분류·숫자",
+        "difficulty": "상",
+        "target_time_sec": 25,
+        "stem": "펀드는 환매가 불가능하고 첫 모집 시에만 자금을 모집하는 개방형과 환매·추가입금이 가능한 폐쇄형으로 나뉘며, 추가입금이 불가능한 단위형과 수시 추가입금이 가능한 추가형으로 구분되고, 사모형 펀드는 100인 이하(일반투자자 50인 이하)로 자금을 모집한다.",
+        "answer": "X",
+        "correction": "'개방형·폐쇄형 설명 반전' → '개방형=환매·추가입금 가능 / 폐쇄형=환매 불가·첫 모집 시에만 자금 모집' 및 '일반투자자 50인 이하' → '일반투자자 49인 이하(전체 100인 이하)'",
+        "explanation": "개방형은 환매·추가입금이 가능하고 폐쇄형은 환매가 불가하며 첫 모집 시에만 자금을 모집합니다. 단위형(추가입금 불가·기간 정해짐)과 추가형(수시 추가입금 가능) 구분은 맞지만, 사모형(공모형은 불특정 다수)의 일반투자자 기준은 '49인 이하'(전체 100인 이하)입니다.",
+        "key_concept": "개방형(환매 O) vs 폐쇄형(환매 X) / 단위형(추가입금 X) vs 추가형(수시 가능) / 사모형 = 100인 이하(일반투자자 49인 이하)."
+      },
+      {
+        "question_id": "DEP-OX-U02-048",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-2-1. 펀드(투자대상 5종·증권형 기준)",
+        "question_type": "분류·비율",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "자본시장법상 펀드는 투자대상에 따라 증권·부동산·특별자산·단기금융(MMF)·혼합자산의 5종으로 구분되며, 증권형 펀드 중 주식형은 주식 60% 이상, 채권형은 채권 60% 이상, 혼합형은 주식·채권이 각각 50% 미만인 펀드이다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 자본시장법상 펀드 5종과 증권형 펀드의 비율 기준(60% / 60% / 각각 50% 미만)이 정확합니다.",
+        "explanation": "자본시장법상 펀드 투자대상 5종은 증권·부동산·특별자산·단기금융(MMF)·혼합자산이며, 증권형 펀드는 주식형(주식 60% 이상), 채권형(채권 60% 이상), 혼합형(주식·채권 각각 50% 미만)으로 세분됩니다.",
+        "key_concept": "펀드 5종 = 증권·부동산·특별자산·단기금융(MMF)·혼합자산 / 주식형 60%↑ · 채권형 60%↑ · 혼합형 각각 50%↓."
+      },
+      {
+        "question_id": "DEP-OX-U02-049",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-2-1. 펀드(ETF vs 인덱스펀드 vs ETN)",
+        "question_type": "비교·기간",
+        "difficulty": "상",
+        "target_time_sec": 25,
+        "stem": "인덱스펀드는 하루 1회 기준가로 거래되는 반면 ETF는 거래소에 상장되어 장중 매매(주식 거래비용 발생)가 가능하며, ETF와 ETN(상장지수증권)은 모두 외부 수탁기관에 자금을 보관하므로 발행기관 신용위험이 없고 만기도 존재하지 않는다.",
+        "answer": "X",
+        "correction": "'ETF와 ETN 모두 신용위험 없음·만기 없음' → 'ETF만 외부 수탁기관 보관(신용위험 없음)·만기 없음 / ETN은 증권사 발행 파생결합증권으로 발행기관 신용위험 노출 및 만기 1~20년'",
+        "explanation": "ETF와 인덱스펀드의 비교(둘 다 인덱스 추종, ETF는 상장·장중 매매·주식 거래비용 발생, 인덱스펀드는 일반 펀드와 동일하게 하루 1회 기준가)는 맞지만, ETN은 증권사 발행 파생결합증권으로 발행기관의 신용위험에 노출되며 만기가 1~20년입니다.",
+        "key_concept": "ETF = 외부 수탁(신용위험 X) · 만기 X / ETN = 증권사 발행 파생결합증권(신용위험 O) · 만기 1~20년."
+      },
+      {
+        "question_id": "DEP-OX-U02-050",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-2-1. 정액분할투자(Cost Averaging)",
+        "question_type": "수리계산·기출함정",
+        "difficulty": "상",
+        "target_time_sec": 35,
+        "stem": "매월 50만 원씩 정액분할투자(Cost Averaging)하되 '1주 미만 소수점 매수 불가, 잔여금액은 투자금액에서 제외' 조건에서 주가가 3만 원인 달에 16주를 매수했다면, 평균 매입단가 산출 시 분자인 총 투자금액에는 매수하지 못한 잔여금액 2만 원을 포함하여 50만 원 전액을 반영해야 한다.",
+        "answer": "X",
+        "correction": "'잔여금액 2만 원을 포함하여 50만 원 전액 반영' → '실제 집행된 금액 48만 원(16주×3만 원)만 반영하고 잔여금액 2만 원은 제외'",
+        "explanation": "정액분할투자는 주가가 낮을 때 더 많은 주식을 매수해 평균 매입단가를 낮추는 효과가 있습니다. 단, '1주 미만 소수점 매수 불가, 잔여금액은 투자금액에서 제외' 조건이 주어지면 '실제 집행된 금액의 합 ÷ 총 매수 주식 수'로 계산해야 하므로 50만 원이 아니라 48만 원(16주×3만 원)만 반영하고 잔여 2만 원은 제외합니다.",
+        "key_concept": "정액분할투자 함정: 1주 미만 불가·잔여금액 제외 조건 → 분자는 반드시 '실제 집행 금액(매수주식수×주가) 합계'만!"
+      },
+      {
+        "question_id": "DEP-OX-U02-051",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-2-2. 파생상품(장내 vs 장외)",
+        "question_type": "분류반전",
+        "difficulty": "중",
+        "target_time_sec": 20,
+        "stem": "파생상품 중 선도와 스왑은 거래소에서 표준화된 조건으로 거래되는 장내파생상품이며, 선물과 옵션은 비표준화된 조건으로 거래되는 장외파생상품이다.",
+        "answer": "X",
+        "correction": "장내·장외 파생상품이 반대로 바뀌었습니다. 장내파생상품(표준화) = 선물·옵션 / 장외파생상품(비표준화) = 선도·스왑",
+        "explanation": "거래소에서 표준화되어 거래되는 장내파생상품은 '선물·옵션'이고, 비표준화된 장외파생상품은 '선도·스왑'입니다.",
+        "key_concept": "장내파생상품(표준화) = 선물 · 옵션 / 장외파생상품(비표준화) = 선도 · 스왑."
+      },
+      {
+        "question_id": "DEP-OX-U02-052",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-2-2. 파생상품(선도거래 vs 선물거래)",
+        "question_type": "비교",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "선도거래는 장외에서 특정 상대방과 1:1 상대매매로 계약조건을 자유롭게 합의하고 만기일에 정산하는 반면, 선물거래는 거래소에서 불특정 상대방과 경쟁방식(공개호가)으로 표준화된 계약을 거래하며 일일정산한다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 선도거래와 선물거래의 거래장소·방식·계약조건·상대방·정산 방식 비교가 모두 정확합니다.",
+        "explanation": "선도거래(Forwards)는 장외·상대매매(1:1)·자유 합의·특정 상대방·만기일 정산이며, 선물거래(Futures)는 거래소·경쟁방식(공개호가)·표준화·불특정 상대방·일일정산입니다.",
+        "key_concept": "선도 = 장외 · 1:1 상대매매 · 자유합의 · 특정 · 만기일 정산 / 선물 = 거래소 · 경쟁방식 · 표준화 · 불특정 · 일일정산."
+      },
+      {
+        "question_id": "DEP-OX-U02-053",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-2-2. 파생상품(선물 기능 및 종류)",
+        "question_type": "역할·분류",
+        "difficulty": "하",
+        "target_time_sec": 25,
+        "stem": "선물거래는 가격변동 위험 회피(헤징, 예: 농부와 제빵업자), 현물시장 유동성 확대, 미래 현물가격 예시, 레버리지·차익·스프레드 거래 수단 제공 기능을 수행하며, 상품선물(농축산물·금·에너지 등)과 금융선물(3·5·10년 국채 등 금리선물, KOSPI200 등 주식관련선물, 통화선물)로 구분된다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 선물거래의 4대 기능과 상품선물·금융선물 분류가 교재 내용과 정확히 일치합니다.",
+        "explanation": "선물거래는 헤징·유동성 확대·미래 현물가격 예시·레버리지/차익/스프레드 거래 수단 제공 기능을 하며, 기초자산에 따라 상품선물과 금융선물(금리·주식관련·통화선물)로 나뉩니다.",
+        "key_concept": "선물 기능 = 헤징 · 유동성 확대 · 미래 현물가격 예시 · 레버리지/차익/스프레드 / 종류 = 상품선물 · 금융선물(금리·주식·통화)."
+      },
+      {
+        "question_id": "DEP-OX-U02-054",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-2-2. 파생상품(옵션 콜/풋·유럽식/미국식)",
+        "question_type": "개념반전",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "콜옵션은 약정 행사가격에 팔 수 있는 권리이고 풋옵션은 살 수 있는 권리이며, 유럽식 옵션은 만기일까지 언제든 권리를 행사할 수 있고 미국식 옵션은 만기일에만 권리를 행사할 수 있다.",
+        "answer": "X",
+        "correction": "콜/풋 및 유럽식/미국식이 모두 반대로 바뀌었습니다. 콜옵션=살 수 있는 권리, 풋옵션=팔 수 있는 권리 / 유럽식=만기일에만 행사, 미국식=만기일까지 언제든 행사",
+        "explanation": "콜옵션(Call)은 약정 행사가격에 '살 수 있는 권리', 풋옵션(Put)은 '팔 수 있는 권리'입니다. 행사 시기는 유럽식 옵션이 '만기일에만', 미국식 옵션이 '만기일까지 언제든' 행사 가능합니다.",
+        "key_concept": "콜옵션 = 살 권리 / 풋옵션 = 팔 권리 / 유럽식 = 만기일에만 / 미국식 = 만기일까지 언제든."
+      },
+      {
+        "question_id": "DEP-OX-U02-055",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-2-2. 파생상품(옵션 프리미엄·증거금·권리의무)",
+        "question_type": "주체반전·기출함정",
+        "difficulty": "상",
+        "target_time_sec": 25,
+        "stem": "옵션거래에서는 옵션매도자가 옵션매수자에게 옵션프리미엄을 지급하며, 선물거래와 마찬가지로 매수자와 매도자 모두 증거금을 예탁해야 한다.",
+        "answer": "X",
+        "correction": "'옵션매도자가 매수자에게 프리미엄 지급' → '옵션매수자가 옵션매도자에게 지급' / '매수·매도자 모두 증거금 예탁' → '옵션은 매도자만 증거금 예탁(선물은 양쪽 모두 예탁)'",
+        "explanation": "선물거래는 매수·매도자 모두 권리와 의무를 지며 증거금도 모두 예탁하고 프리미엄이 없습니다. 반면 옵션거래는 매수자가 권리만, 매도자가 의무만 지므로 '옵션매수자가 옵션매도자에게' 프리미엄을 지급하고 증거금은 의무를 지는 '매도자만' 예탁합니다.",
+        "key_concept": "옵션: 매수자(권리만) → 매도자(의무만)에게 프리미엄 지급! 증거금은 매도자만 예탁(선물은 양쪽 모두)."
+      },
+      {
+        "question_id": "DEP-OX-U02-056",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-2-2. 파생상품(선물 vs 옵션 손익구조)",
+        "question_type": "비교",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "선물거래는 매수자와 매도자 모두 위험과 이익이 무한대인 반면, 옵션거래는 매수자의 경우 손실이 프리미엄에 한정되고 이익은 무한대이며 매도자의 경우 이익이 프리미엄에 한정되고 손실은 무한대이다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 선물(양방향 무한대)과 옵션(비대칭 손익구조)의 손익 비교가 정확합니다.",
+        "explanation": "선물거래는 매수·매도자 모두 위험과 이익이 무한대입니다. 옵션거래는 매수자(손실 프리미엄 한정·이익 무한대)와 매도자(이익 프리미엄 한정·손실 무한대)의 비대칭적 손익 구조를 가집니다.",
+        "key_concept": "선물 = 양쪽 모두 손익 무한대 / 옵션 매수자 = 손실 프리미엄 한정·이익 무한대 / 옵션 매도자 = 이익 프리미엄 한정·손실 무한대."
+      },
+      {
+        "question_id": "DEP-OX-U02-057",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-2-3. 구조화상품",
+        "question_type": "개념·특징",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "stem": "구조화상품은 예금·주식·채권·파생상품 등을 혼합해 중위험·중수익 수요에 대응하여 만든 상품으로 ELS(주가지수연계증권), DLS(원유·금·이자율 등 연계 파생결합증권), ELD(주가연계예금), ABCP 등이 있으며, 구조가 복잡하고 해지 시 높은 환매수수료 등 유동성이 부족한 경우가 많다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 구조화상품의 취지(중위험·중수익), 대표 상품 4종 및 위험 특성(복잡성·유동성 부족)이 정확합니다.",
+        "explanation": "구조화상품은 중위험·중수익 수요에 대응해 ELS·DLS·ELD·ABCP 등으로 설계되며, 구조가 복잡하고 중도 해지 시 높은 환매수수료가 부과되는 등 유동성이 부족한 경우가 많습니다.",
+        "key_concept": "구조화상품 = 중위험·중수익 (ELS·DLS·ELD·ABCP) / 단점 = 구조 복잡 + 유동성 부족(높은 환매수수료)."
+      },
+      {
+        "question_id": "DEP-OX-U02-058",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-3. 기타상품(신탁상품)",
+        "question_type": "금지·반전",
+        "difficulty": "중",
+        "target_time_sec": 25,
+        "stem": "위탁자가 수탁자에게 재산권을 이전하는 신탁상품 중 수탁자에게 운용을 일임하는 불특정금전신탁은 현재도 신규수탁이 허용되지만, 위탁자가 운용방법을 지정하는 특정금전신탁은 펀드와 유사해 신규수탁이 금지되어 있다.",
+        "answer": "X",
+        "correction": "'특정금전신탁 신규수탁 금지' → '불특정금전신탁이 펀드와 유사해 신규수탁 금지(특정금전신탁은 위탁자가 운용방법 지정)'",
+        "explanation": "신탁은 위탁자가 수탁자에게 재산권을 이전해 관리·운용·처분하는 상품입니다. 금전신탁 중 수탁자에게 일임하는 '불특정금전신탁'이 펀드와 유사해 신규수탁이 금지되었으며, 금전 외 재산(금전채권·유가증권·부동산 등)은 재산신탁, 금전+금전 외 재산 포괄 신탁은 종합재산신탁입니다.",
+        "key_concept": "특정금전신탁(위탁자 지정) vs 불특정금전신탁(일임·펀드 유사→신규수탁 금지) / 재산신탁 · 종합재산신탁."
+      },
+      {
+        "question_id": "DEP-OX-U02-059",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-3. 기타상품(랩어카운트)",
+        "question_type": "비율·개념",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "stem": "랩어카운트(Wrap Account)는 개인투자자 자금을 한꺼번에 싸서(wrap) 운용·컨설팅을 포괄 제공하는 계약으로, 매매 시마다 수수료를 내지 않고 자산잔액의 일정 비율(연 1~3%)을 연간 보수로 일괄 지급한다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 랩어카운트의 포괄 운용·컨설팅 개념과 연간 일괄 보수(자산잔액의 연 1~3%)가 정확합니다.",
+        "explanation": "랩어카운트는 개인투자자 자금을 포괄 운용·컨설팅하는 계약으로, 개별 매매 시마다 수수료를 내는 대신 자산잔액의 일정 비율(연 1~3%)을 연간 보수로 일괄 지급합니다.",
+        "key_concept": "랩어카운트(Wrap Account) = 포괄 운용·컨설팅 / 매매별 수수료 X → 자산잔액의 연 1~3% 연간 보수 일괄 지급."
+      },
+      {
+        "question_id": "DEP-OX-U02-060",
+        "unit": "제1편 제2장 금융회사와 금융상품",
+        "sub_topic": "2-3. 기타상품(외화예금)",
+        "question_type": "숫자·예금자보호",
+        "difficulty": "하",
+        "target_time_sec": 20,
+        "stem": "USD, JPY, EUR 등 외국통화로 가입하는 외화예금도 예금자보호 대상에 해당하며, 원화 환산 기준 1인당 최고 1억 원 한도 내에 포함된다.",
+        "answer": "O",
+        "correction": "옳은 지문입니다. 외화예금 역시 원화 환산 기준 1인당 1억 원 예금자보호 한도 내에 포함됩니다.",
+        "explanation": "USD, JPY, EUR 등 외국통화로 가입하는 외화예금은 예금자보호 대상이며, 원화 예금 등과 합산해 원화 환산 기준 1인당 최고 1억 원 한도 내에서 보호됩니다.",
+        "key_concept": "외화예금(USD·JPY·EUR 등) = 예금자보호 O (원화 환산 기준 1인당 최고 1억 원 한도 내 포함)."
+      }
+    ];
+    /* ===================== [데이터 영역 끝] ===================== */
+
+    (function () {
+      const THEME_KEY = "dep_quiz_theme_pref";
+
+      const state = {
+        mode: "all", // "all" | "wrong"
+        currentIndex: 0,
+        allAnswers: {}, // question_id -> "O" | "X"
+        wrongAnswers: {}, // question_id -> "O" | "X"
+        wrongIds: loadWrongIds(),
+        wrongSessionIds: [],
+        allTimes: {},
+        wrongTimes: {},
+        showSummary: false,
+        questionStartAt: Date.now(),
+        timerHandle: null,
+        removedOnThisRetry: {}
+      };
+
+      const el = {
+        appTitle: document.getElementById("appTitle"),
+        appSubtitle: document.getElementById("appSubtitle"),
+        themeToggle: document.getElementById("themeToggle"),
+        tabAll: document.getElementById("tabAll"),
+        tabWrong: document.getElementById("tabWrong"),
+        allCount: document.getElementById("allCount"),
+        wrongCount: document.getElementById("wrongCount"),
+        progressFill: document.getElementById("progressFill"),
+        mainContent: document.getElementById("mainContent"),
+        bottomNav: document.getElementById("bottomNav"),
+        prevBtn: document.getElementById("prevBtn"),
+        nextBtn: document.getElementById("nextBtn"),
+        jumpBtn: document.getElementById("jumpBtn"),
+        sheetBackdrop: document.getElementById("sheetBackdrop"),
+        closeSheetBtn: document.getElementById("closeSheetBtn"),
+        qGrid: document.getElementById("qGrid")
+      };
+
+      function loadWrongIds() {
+        try {
+          const raw = localStorage.getItem(QUIZ_META.storageKey);
+          const parsed = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(parsed)) return [];
+          const validIds = new Set(questions.map(q => q.question_id));
+          return parsed.filter((id, idx) => validIds.has(id) && parsed.indexOf(id) === idx);
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveWrongIds() {
+        try {
+          localStorage.setItem(QUIZ_META.storageKey, JSON.stringify(state.wrongIds));
+        } catch (e) {
+          // private mode 등 localStorage 제한 시 무시
+        }
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        el.themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch (e) {}
+      }
+
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(THEME_KEY);
+        } catch (e) {}
+        if (saved === "dark" || saved === "light") {
+          applyTheme(saved);
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          applyTheme(prefersDark ? "dark" : "light");
+        }
+      }
+
+      function getQuestionById(id) {
+        return questions.find(q => q.question_id === id);
+      }
+
+      function getActiveList() {
+        if (state.mode === "all") return questions;
+        return state.wrongSessionIds.map(getQuestionById).filter(Boolean);
+      }
+
+      function getAnswerMap() {
+        return state.mode === "all" ? state.allAnswers : state.wrongAnswers;
+      }
+
+      function getTimeMap() {
+        return state.mode === "all" ? state.allTimes : state.wrongTimes;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatSeconds(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        if (m === 0) return `${r}초`;
+        return `${m}분 ${String(r).padStart(2, "0")}초`;
+      }
+
+      function difficultyClass(diff) {
+        if (diff === "상") return "diff-high";
+        if (diff === "하") return "diff-low";
+        return "diff-mid";
+      }
+
+      function answerLabel(val) {
+        return val === "O" ? "O (맞다)" : "X (틀리다)";
+      }
+
+      function stopTimer() {
+        if (state.timerHandle) {
+          clearInterval(state.timerHandle);
+          state.timerHandle = null;
+        }
+      }
+
+      function startTimerForCurrent() {
+        stopTimer();
+        const list = getActiveList();
+        if (state.showSummary || list.length === 0) return;
+        const q = list[state.currentIndex];
+        if (!q) return;
+        const answers = getAnswerMap();
+        if (answers[q.question_id] !== undefined) return;
+
+        state.questionStartAt = Date.now();
+        state.timerHandle = setInterval(() => {
+          const pill = document.getElementById("timerPill");
+          if (!pill) return;
+          const elapsed = Math.floor((Date.now() - state.questionStartAt) / 1000);
+          pill.textContent = `⏱ ${elapsed}초 / 목표 ${q.target_time_sec}초`;
+          pill.classList.toggle("over", elapsed > q.target_time_sec);
+        }, 500);
+      }
+
+      function updateHeaderCounts() {
+        el.allCount.textContent = questions.length;
+        el.wrongCount.textContent = state.wrongIds.length;
+        el.tabAll.classList.toggle("active", state.mode === "all");
+        el.tabAll.setAttribute("aria-selected", String(state.mode === "all"));
+        el.tabWrong.classList.toggle("active", state.mode === "wrong");
+        el.tabWrong.setAttribute("aria-selected", String(state.mode === "wrong"));
+
+        const list = getActiveList();
+        const answers = getAnswerMap();
+        const answeredCount = list.filter(q => answers[q.question_id] !== undefined).length;
+        const pct = list.length === 0 ? 0 : Math.round((answeredCount / list.length) * 100);
+        el.progressFill.style.width = `${pct}%`;
+      }
+
+      function renderExplanationHtml(q, selectedVal) {
+        const isCorrect = selectedVal === q.answer;
+        const isSaved = state.wrongIds.includes(q.question_id);
+        const autoRemoved = state.mode === "wrong" && isCorrect && state.removedOnThisRetry[q.question_id];
+
+        let bannerText = isCorrect
+          ? `정답입니다! · 정답 ${answerLabel(q.answer)}`
+          : `오답입니다 · 정답은 ${answerLabel(q.answer)}`;
+        if (autoRemoved && !isSaved) {
+          bannerText = `정답! 오답노트에서 자동 제거됨 · 정답 ${q.answer}`;
+        } else if (!isCorrect && state.mode === "all" && isSaved) {
+          bannerText = `오답 (오답노트 자동 저장) · 정답 ${answerLabel(q.answer)}`;
+        }
+
+        const bookmarkLabel = isSaved ? "오답노트 빼기" : "오답노트 담기";
+        const isFalseStmt = q.answer === "X";
+        const correctionTitle = isFalseStmt
+          ? "틀린 키워드 교정 (함정 → 원래 맞는 내용)"
+          : "옳은 지문 확인 포인트";
+
+        return `
+          <section class="explanation-box" aria-live="polite">
+            <div class="result-banner ${isCorrect ? "correct" : "wrong"}">
+              <span>${escapeHtml(bannerText)}</span>
+              <button type="button" class="bookmark-btn ${isSaved ? "saved" : ""}" id="toggleWrongBtn">
+                ${isSaved ? "★ " : "☆ "}${bookmarkLabel}
+              </button>
+            </div>
+            <div class="correction-box ${isFalseStmt ? "" : "is-true-point"}">
+              <span class="correction-label">${correctionTitle}</span>
+              <div class="correction-body">${escapeHtml(q.correction)}</div>
+            </div>
+            <h3 class="exp-section-title">교재 근거 해설</h3>
+            <div class="exp-lines">
+              <div class="exp-line ${isFalseStmt ? "is-no" : "is-ok"}">${escapeHtml(q.explanation)}</div>
+            </div>
+            <div class="key-concept-box">
+              <div class="key-concept-title">핵심 한 줄 요약</div>
+              ${escapeHtml(q.key_concept)}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderSummary() {
+        stopTimer();
+        const list = getActiveList();
+        const answers = getAnswerMap();
+        const times = getTimeMap();
+
+        let correctCount = 0;
+        let answeredCount = 0;
+        let totalTime = 0;
+
+        list.forEach(q => {
+          const sel = answers[q.question_id];
+          if (sel !== undefined) {
+            answeredCount += 1;
+            if (sel === q.answer) correctCount += 1;
+          }
+          if (times[q.question_id] !== undefined) {
+            totalTime += times[q.question_id];
+          }
+        });
+
+        const wrongNow = answeredCount - correctCount;
+        const rate = list.length > 0 ? Math.round((correctCount / list.length) * 100) : 0;
+        const modeTitle = state.mode === "all"
+          ? `전체 ${questions.length}문항 O/X 풀이 완료!`
+          : "오답노트 재풀이 완료!";
+
+        el.mainContent.innerHTML = `
+          <div class="state-card">
+            <div class="state-emoji">${rate >= 85 ? "🎉" : rate >= 60 ? "💪" : "📚"}</div>
+            <h2 class="state-title">${modeTitle}</h2>
+            <p class="state-desc">
+              ${answeredCount < list.length
+                ? `총 ${list.length}문항 중 ${answeredCount}문항을 풀었습니다. 미풀이 문항도 확인해 보세요.`
+                : `수고하셨습니다! 아래 성적과 오답노트를 확인하고 틀린 개념을 집중 복습하세요.`}
+              <br/>총 소요 시간: <strong>${formatSeconds(totalTime)}</strong>
+            </p>
+            <div class="stat-grid">
+              <div class="stat-item">
+                <div class="stat-value ok-val">${correctCount}/${list.length}</div>
+                <div class="stat-label">정답 수</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">${rate}%</div>
+                <div class="stat-label">정답률</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value wrong-val">${state.wrongIds.length}</div>
+                <div class="stat-label">오답노트</div>
+              </div>
+            </div>
+            <div class="btn-stack">
+              ${state.wrongIds.length > 0
+                ? `<button type="button" class="primary-btn" id="retryWrongFromSummary">틀린 문제만 다시 풀기 (${state.wrongIds.length}문항)</button>`
+                : ""}
+              <button type="button" class="secondary-btn" id="restartModeBtn">
+                ${state.mode === "all" ? "전체 문제 처음부터 다시 풀기" : "전체 풀기 탭으로 돌아가기"}
+              </button>
+              ${wrongNow === 0 && answeredCount === list.length && state.mode === "wrong"
+                ? `<div style="font-size: 13px; color: var(--correct); font-weight: 700; margin-top: 4px;">이번 재풀이에서 모든 문제를 맞혔습니다!</div>`
+                : ""}
+            </div>
+          </div>
+        `;
+
+        el.bottomNav.classList.add("hidden");
+
+        const retryBtn = document.getElementById("retryWrongFromSummary");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", () => switchMode("wrong"));
+        }
+        document.getElementById("restartModeBtn").addEventListener("click", () => {
+          if (state.mode === "all") {
+            state.allAnswers = {};
+            state.allTimes = {};
+            state.currentIndex = 0;
+            state.showSummary = false;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            switchMode("all");
+          }
+        });
+      }
+
+      function renderEmptyWrongState() {
+        stopTimer();
+        el.bottomNav.classList.add("hidden");
+        el.mainContent.innerHTML = `
+          <div class="state-card">
+            <div class="state-emoji">✨</div>
+            <h2 class="state-title">저장된 오답이 없습니다</h2>
+            <p class="state-desc">
+              [전체 풀기] 탭에서 O/X 지문을 풀고 틀리면 자동으로 이 오답노트에 저장됩니다.<br/>
+              맞힌 문항도 해설 화면의 <strong>☆ 오답노트 담기</strong> 버튼으로 직접 추가할 수 있습니다.
+            </p>
+            <button type="button" class="primary-btn" id="goAllBtn">전체 문제 풀러 가기</button>
+          </div>
+        `;
+        document.getElementById("goAllBtn").addEventListener("click", () => switchMode("all"));
+      }
+
+      function buildOxButtonHtml(q, optVal, labelText, selectedVal) {
+        const isAnswered = selectedVal !== undefined;
+        let cls = `ox-btn ${optVal === "O" ? "btn-o" : "btn-x"}`;
+        let badge = "";
+
+        if (isAnswered) {
+          if (optVal === q.answer) {
+            cls += " is-correct";
+            badge = "✓ 정답";
+          } else if (optVal === selectedVal) {
+            cls += " is-wrong";
+            badge = "✕ 내 선택";
+          } else {
+            cls += " is-dimmed";
+          }
+        }
+
+        return `
+          <button type="button" class="${cls}" data-ox="${optVal}" ${isAnswered ? "disabled" : ""} aria-label="${optVal} (${labelText})">
+            ${badge ? `<span class="ox-badge">${badge}</span>` : ""}
+            <span class="ox-symbol">${optVal}</span>
+            <span class="ox-label">${labelText}</span>
+          </button>
+        `;
+      }
+
+      function render() {
+        updateHeaderCounts();
+
+        if (state.showSummary) {
+          renderSummary();
+          return;
+        }
+
+        const list = getActiveList();
+        if (state.mode === "wrong" && list.length === 0) {
+          renderEmptyWrongState();
+          return;
+        }
+
+        el.bottomNav.classList.remove("hidden");
+
+        if (state.currentIndex >= list.length) {
+          state.currentIndex = Math.max(0, list.length - 1);
+        }
+
+        const q = list[state.currentIndex];
+        const answers = getAnswerMap();
+        const times = getTimeMap();
+        const selectedVal = answers[q.question_id];
+        const isAnswered = selectedVal !== undefined;
+        const savedElapsed = times[q.question_id];
+
+        const wrongToolbarHtml = state.mode === "wrong"
+          ? `
+            <div class="wrong-toolbar">
+              <span>오답 재풀이 모드 · 현재 저장 ${state.wrongIds.length}문항</span>
+              <button type="button" class="text-action-btn" id="clearWrongAllBtn">오답 전체 비우기</button>
+            </div>
+          `
+          : "";
+
+        const timerText = isAnswered
+          ? `⏱ ${savedElapsed !== undefined ? savedElapsed : 0}초 / 목표 ${q.target_time_sec}초`
+          : `⏱ 0초 / 목표 ${q.target_time_sec}초`;
+        const timerOver = isAnswered && savedElapsed > q.target_time_sec;
+
+        el.mainContent.innerHTML = `
+          ${wrongToolbarHtml}
+          <article class="card">
+            <div class="meta-row">
+              <div class="chip-group">
+                <span class="chip type">${escapeHtml(q.question_type)}</span>
+                <span class="chip ${difficultyClass(q.difficulty)}">난이도 ${escapeHtml(q.difficulty)}</span>
+              </div>
+              <span class="timer-pill ${timerOver ? "over" : ""}" id="timerPill">${timerText}</span>
+            </div>
+            <div class="q-number-line">
+              <span class="q-index-label">Q${String(state.currentIndex + 1).padStart(2, "0")} · ${escapeHtml(q.question_id)}</span>
+              <span class="q-subtopic">${escapeHtml(q.sub_topic)}</span>
+            </div>
+            <p class="stem">${escapeHtml(q.stem)}</p>
+            <div class="ox-choices" role="group" aria-label="O 또는 X 선택">
+              ${buildOxButtonHtml(q, "O", "맞다", selectedVal)}
+              ${buildOxButtonHtml(q, "X", "틀리다", selectedVal)}
+            </div>
+          </article>
+          ${isAnswered ? renderExplanationHtml(q, selectedVal) : ""}
+        `;
+
+        // Navigation buttons
+        el.prevBtn.disabled = state.currentIndex === 0;
+        el.jumpBtn.textContent = `${state.currentIndex + 1} / ${list.length}`;
+        el.nextBtn.textContent = state.currentIndex === list.length - 1 ? "결과 보기" : "다음 →";
+
+        // Attach O/X listeners
+        el.mainContent.querySelectorAll(".ox-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-ox");
+            handleAnswer(q, val);
+          });
+        });
+
+        // Attach wrong-note toggle listener
+        const toggleBtn = document.getElementById("toggleWrongBtn");
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            const exists = state.wrongIds.includes(q.question_id);
+            if (exists) {
+              state.wrongIds = state.wrongIds.filter(id => id !== q.question_id);
+            } else {
+              state.wrongIds = [...state.wrongIds, q.question_id];
+            }
+            saveWrongIds();
+            render();
+          });
+        }
+
+        // Attach clear-all wrong button
+        const clearBtn = document.getElementById("clearWrongAllBtn");
+        if (clearBtn) {
+          clearBtn.addEventListener("click", () => {
+            if (!confirm("저장된 오답노트를 모두 비울까요?")) return;
+            state.wrongIds = [];
+            state.wrongSessionIds = [];
+            state.wrongAnswers = {};
+            state.wrongTimes = {};
+            state.removedOnThisRetry = {};
+            state.currentIndex = 0;
+            saveWrongIds();
+            render();
+          });
+        }
+
+        if (!isAnswered) {
+          startTimerForCurrent();
+        } else {
+          stopTimer();
+        }
+      }
+
+      function handleAnswer(q, selectedVal) {
+        const answers = getAnswerMap();
+        if (answers[q.question_id] !== undefined) return;
+
+        const times = getTimeMap();
+        const elapsed = Math.max(1, Math.round((Date.now() - state.questionStartAt) / 1000));
+        times[q.question_id] = elapsed;
+        answers[q.question_id] = selectedVal;
+        stopTimer();
+
+        const isCorrect = selectedVal === q.answer;
+        if (!isCorrect) {
+          if (!state.wrongIds.includes(q.question_id)) {
+            state.wrongIds = [...state.wrongIds, q.question_id];
+            saveWrongIds();
+          }
+          delete state.removedOnThisRetry[q.question_id];
+        } else if (state.mode === "wrong" && state.wrongIds.includes(q.question_id)) {
+          state.wrongIds = state.wrongIds.filter(id => id !== q.question_id);
+          state.removedOnThisRetry[q.question_id] = true;
+          saveWrongIds();
+        }
+
+        render();
+      }
+
+      function switchMode(newMode) {
+        stopTimer();
+        state.mode = newMode;
+        state.currentIndex = 0;
+        state.showSummary = false;
+
+        if (newMode === "wrong") {
+          state.wrongSessionIds = [...state.wrongIds];
+          state.wrongAnswers = {};
+          state.wrongTimes = {};
+          state.removedOnThisRetry = {};
+        }
+
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function openSheet() {
+        const list = getActiveList();
+        if (list.length === 0) return;
+        const answers = getAnswerMap();
+
+        el.qGrid.innerHTML = list.map((q, idx) => {
+          const sel = answers[q.question_id];
+          let cls = "q-cell";
+          if (idx === state.currentIndex && !state.showSummary) cls += " current";
+          if (sel !== undefined) {
+            cls += sel === q.answer ? " correct" : " wrong";
+          }
+          if (state.wrongIds.includes(q.question_id)) cls += " saved";
+          return `<button type="button" class="${cls}" data-jump="${idx}">${idx + 1}</button>`;
+        }).join("");
+
+        el.qGrid.querySelectorAll(".q-cell").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.currentIndex = Number(btn.getAttribute("data-jump"));
+            state.showSummary = false;
+            closeSheet();
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+
+        el.sheetBackdrop.classList.add("open");
+      }
+
+      function closeSheet() {
+        el.sheetBackdrop.classList.remove("open");
+      }
+
+      function goNext() {
+        const list = getActiveList();
+        if (list.length === 0) return;
+        if (state.currentIndex < list.length - 1) {
+          state.currentIndex += 1;
+          state.showSummary = false;
+        } else {
+          state.showSummary = true;
+        }
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function goPrev() {
+        if (state.currentIndex > 0) {
+          state.currentIndex -= 1;
+          state.showSummary = false;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      // Wire static controls
+      el.appTitle.textContent = QUIZ_META.title;
+      el.appSubtitle.textContent = QUIZ_META.subtitle;
+      document.title = `${QUIZ_META.title} · 전 범위 ${questions.length}제`;
+
+      el.themeToggle.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      el.tabAll.addEventListener("click", () => switchMode("all"));
+      el.tabWrong.addEventListener("click", () => switchMode("wrong"));
+      el.prevBtn.addEventListener("click", goPrev);
+      el.nextBtn.addEventListener("click", goNext);
+      el.jumpBtn.addEventListener("click", openSheet);
+      el.closeSheetBtn.addEventListener("click", closeSheet);
+      el.sheetBackdrop.addEventListener("click", (e) => {
+        if (e.target === el.sheetBackdrop) closeSheet();
+      });
+
+      // Desktop keyboard support (optional convenience)
+      document.addEventListener("keydown", (e) => {
+        if (el.sheetBackdrop.classList.contains("open")) {
+          if (e.key === "Escape") closeSheet();
+          return;
+        }
+        if (state.showSummary) return;
+        const list = getActiveList();
+        const q = list[state.currentIndex];
+        if (!q) return;
+
+        const key = e.key.toLowerCase();
+        if (key === "o" || key === "1") {
+          handleAnswer(q, "O");
+        } else if (key === "x" || key === "2") {
+          handleAnswer(q, "X");
+        } else if (e.key === "ArrowRight") {
+          goNext();
+        } else if (e.key === "ArrowLeft") {
+          goPrev();
+        }
+      });
+
+      initTheme();
+      render();
+    })();
+  </script>
+</body>
+</html>

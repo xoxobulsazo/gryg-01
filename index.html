@@ -123,7 +123,63 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+    }
+
+    /* Mode Segmented Tabs */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-muted);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      min-height: 40px;
+      padding: 6px 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-count {
+      font-size: 11.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active .tab-count {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .chip.ox-tag {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: transparent;
     }
 
     .brand {
@@ -409,17 +465,27 @@
       <div class="header-row">
         <div class="brand">
           <div class="brand-title">예금일반 기출유형 학습</div>
-          <div class="brand-sub">전 단원(제1편~부록) 총 220제</div>
+          <div class="brand-sub" id="brandSub">4지선다 220제 · O/X 개념 660제</div>
         </div>
         <button type="button" class="icon-btn" id="themeToggle" aria-label="화면 테마 전환">🌙</button>
       </div>
+      <div class="segmented" role="tablist" aria-label="학습 유형 선택">
+        <button type="button" class="tab-btn active" id="tabQuiz" role="tab" aria-selected="true">
+          <span>4지선다 기출</span>
+          <span class="tab-count">220제</span>
+        </button>
+        <button type="button" class="tab-btn" id="tabOx" role="tab" aria-selected="false">
+          <span>O/X 개념</span>
+          <span class="tab-count">660제</span>
+        </button>
+      </div>
       <div class="summary-bar" aria-label="전체 학습 요약">
         <div class="summary-pill">
-          <span class="summary-label">전체 문항</span>
+          <span class="summary-label" id="totalQuestionsLabel">4지선다 문항</span>
           <span class="summary-value" id="totalQuestionsBadge">220제</span>
         </div>
         <div class="summary-pill wrong-pill" id="totalWrongPill">
-          <span class="summary-label">전체 오답노트</span>
+          <span class="summary-label" id="totalWrongLabel">4지선다 오답노트</span>
           <span class="summary-value" id="totalWrongBadge">0문항</span>
         </div>
       </div>
@@ -431,10 +497,12 @@
   <script>
     (function () {
       const THEME_KEY = "dep_quiz_theme_pref";
-      const TOTAL_UNIT_QUESTIONS = 220;
+      const TAB_KEY = "dep_index_active_tab";
+      const TOTAL_QUIZ_QUESTIONS = 220;
+      const TOTAL_OX_QUESTIONS = 660;
 
-      // 각 HTML 파일의 실제 파일명 및 QUIZ_META.storageKey와 1:1 매칭
-      const SECTIONS = [
+      // 4지선다 기출: 각 HTML 파일의 실제 파일명 및 QUIZ_META.storageKey와 1:1 매칭
+      const QUIZ_SECTIONS = [
         {
           id: "integrated",
           label: "전 단원 통합 랜덤",
@@ -558,13 +626,160 @@
         }
       ];
 
+      // O/X 개념: 폴더 내 ox01.html ~ ox10.html, ox_예금부록_약관및법령.html 및 각 storageKey와 1:1 매칭
+      const OX_SECTIONS = [
+        {
+          id: "ox_part1",
+          label: "제1편 · O/X",
+          meta: "4개 단원 · 232제",
+          items: [
+            {
+              partLabel: "제1편 제1장",
+              title: "금융경제 일반",
+              count: 62,
+              href: "ox01.html",
+              storageKey: "dep_ox_wrong_u1_01",
+              isOx: true
+            },
+            {
+              partLabel: "제1편 제2장",
+              title: "금융회사와 금융상품",
+              count: 60,
+              href: "ox02.html",
+              storageKey: "dep_ox_wrong_u1_02",
+              isOx: true
+            },
+            {
+              partLabel: "제1편 제3장",
+              title: "저축과 금융투자에 대한 이해",
+              count: 62,
+              href: "ox03.html",
+              storageKey: "dep_ox_wrong_u1_03",
+              isOx: true
+            },
+            {
+              partLabel: "제1편 제4장",
+              title: "우체국금융 일반현황",
+              count: 48,
+              href: "ox04.html",
+              storageKey: "dep_ox_wrong_u1_04",
+              isOx: true
+            }
+          ]
+        },
+        {
+          id: "ox_part2",
+          label: "제2편 · O/X",
+          meta: "3개 단원 · 186제",
+          items: [
+            {
+              partLabel: "제2편 제5장",
+              title: "예금업무 개론",
+              count: 64,
+              href: "ox05.html",
+              storageKey: "dep_ox_wrong_u1_05",
+              isOx: true
+            },
+            {
+              partLabel: "제2편 제6장",
+              title: "내부통제 및 금융소비자 보호",
+              count: 62,
+              href: "ox06.html",
+              storageKey: "dep_ox_wrong_u1_06",
+              isOx: true
+            },
+            {
+              partLabel: "제2편 제7장",
+              title: "예금관련법",
+              count: 60,
+              href: "ox07.html",
+              storageKey: "dep_ox_wrong_u1_07",
+              isOx: true
+            }
+          ]
+        },
+        {
+          id: "ox_part3",
+          label: "제3편 · O/X",
+          meta: "3개 단원 · 182제",
+          items: [
+            {
+              partLabel: "제3편 제8장",
+              title: "우체국금융 상품",
+              count: 62,
+              href: "ox08.html",
+              storageKey: "dep_ox_wrong_u1_08",
+              isOx: true
+            },
+            {
+              partLabel: "제3편 제9장",
+              title: "우체국금융 서비스",
+              count: 60,
+              href: "ox09.html",
+              storageKey: "dep_ox_wrong_u1_09",
+              isOx: true
+            },
+            {
+              partLabel: "제3편 제10장",
+              title: "전자금융",
+              count: 60,
+              href: "ox10.html",
+              storageKey: "dep_ox_wrong_u1_010",
+              isOx: true
+            }
+          ]
+        },
+        {
+          id: "ox_appendix",
+          label: "부록 · O/X",
+          meta: "1개 단원 · 60제",
+          items: [
+            {
+              partLabel: "부록",
+              title: "약관 및 법령",
+              count: 60,
+              href: "ox_예금부록_약관및법령.html",
+              storageKey: "dep_ox_wrong_u1_011",
+              isOx: true
+            }
+          ]
+        }
+      ];
+
+      let activeTab = loadActiveTab();
+
       const el = {
         themeToggle: document.getElementById("themeToggle"),
+        tabQuiz: document.getElementById("tabQuiz"),
+        tabOx: document.getElementById("tabOx"),
+        totalQuestionsLabel: document.getElementById("totalQuestionsLabel"),
         totalQuestionsBadge: document.getElementById("totalQuestionsBadge"),
+        totalWrongLabel: document.getElementById("totalWrongLabel"),
         totalWrongPill: document.getElementById("totalWrongPill"),
         totalWrongBadge: document.getElementById("totalWrongBadge"),
         mainContent: document.getElementById("mainContent")
       };
+
+      function loadActiveTab() {
+        try {
+          const saved = localStorage.getItem(TAB_KEY);
+          if (saved === "ox" || saved === "quiz") return saved;
+        } catch (e) {}
+        return "quiz";
+      }
+
+      function saveActiveTab(tab) {
+        try {
+          localStorage.setItem(TAB_KEY, tab);
+        } catch (e) {}
+      }
+
+      function setActiveTab(tab) {
+        activeTab = tab === "ox" ? "ox" : "quiz";
+        saveActiveTab(activeTab);
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
 
       function escapeHtml(str) {
         return String(str)
@@ -609,13 +824,26 @@
       }
 
       function render() {
+        const isOxMode = activeTab === "ox";
+        const sections = isOxMode ? OX_SECTIONS : QUIZ_SECTIONS;
+        const totalQuestions = isOxMode ? TOTAL_OX_QUESTIONS : TOTAL_QUIZ_QUESTIONS;
+
+        el.tabQuiz.classList.toggle("active", !isOxMode);
+        el.tabQuiz.setAttribute("aria-selected", String(!isOxMode));
+        el.tabOx.classList.toggle("active", isOxMode);
+        el.tabOx.setAttribute("aria-selected", String(isOxMode));
+
         const uniqueWrongIds = new Set();
 
-        const sectionsHtml = SECTIONS.map(section => {
+        const sectionsHtml = sections.map(section => {
           const cardsHtml = section.items.map(item => {
             const wrongIds = readWrongIds(item.storageKey);
             wrongIds.forEach(id => uniqueWrongIds.add(id));
             const wrongCount = wrongIds.length;
+
+            const oxTagHtml = item.isOx
+              ? `<span class="chip ox-tag">O/X</span>`
+              : "";
 
             const wrongBadgeHtml = wrongCount > 0
               ? `<span class="chip wrong">오답 ${wrongCount}</span>`
@@ -630,6 +858,7 @@
                 <div class="unit-body">
                   <div class="badge-row">
                     <span class="chip chapter">${escapeHtml(item.partLabel)}</span>
+                    ${oxTagHtml}
                     <span class="chip count">${item.count}제</span>
                     ${wrongBadgeHtml}
                   </div>
@@ -659,7 +888,9 @@
         }).join("");
 
         const totalWrong = uniqueWrongIds.size;
-        el.totalQuestionsBadge.textContent = `${TOTAL_UNIT_QUESTIONS}제`;
+        el.totalQuestionsLabel.textContent = isOxMode ? "O/X 문항" : "4지선다 문항";
+        el.totalQuestionsBadge.textContent = `${totalQuestions}제`;
+        el.totalWrongLabel.textContent = isOxMode ? "O/X 오답노트" : "4지선다 오답노트";
         el.totalWrongBadge.textContent = `${totalWrong}문항`;
         el.totalWrongPill.classList.toggle("has-wrong", totalWrong > 0);
 
@@ -676,6 +907,9 @@
         const cur = document.documentElement.getAttribute("data-theme");
         applyTheme(cur === "dark" ? "light" : "dark");
       });
+
+      el.tabQuiz.addEventListener("click", () => setActiveTab("quiz"));
+      el.tabOx.addEventListener("click", () => setActiveTab("ox"));
 
       // iOS Safari 뒤로가기(bfcache) 및 다른 탭 변경 시 테마·오답 개수 즉시 동기화
       window.addEventListener("pageshow", () => {
